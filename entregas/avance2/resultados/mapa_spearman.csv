@@ -1,0 +1,4 @@
+puntaje,spearman_frac_ref,spearman_frac_dnbr
+VAE: error total,0.5439304605227082,0.6560518711263034
+VAE: error NBR,0.7220707156921702,0.787825001699771
+Base: distancia a la media,0.6811748060511922,0.6426738616553683

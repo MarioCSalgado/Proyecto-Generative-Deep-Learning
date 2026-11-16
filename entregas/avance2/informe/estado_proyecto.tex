@@ -1,0 +1,825 @@
+% Estado del proyecto (avance 2) y cómo seguir. Compila con pdfLaTeX (Overleaf) o con tectonic (XeTeX).
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}   % XeLaTeX o LuaLaTeX (p. ej. tectonic): Latin Modern en Unicode
+\fi
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{microtype}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,babel}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{hyperref}
+
+\definecolor{azul}{HTML}{2A78D6}
+\definecolor{naranja}{HTML}{EB6834}
+\definecolor{aqua}{HTML}{1BAF7A}
+\definecolor{amarillo}{HTML}{EDA100}
+\definecolor{violeta}{HTML}{6250D6}
+\definecolor{cafe}{HTML}{9A3A12}
+\definecolor{rojo}{HTML}{C0392B}
+\definecolor{gris}{HTML}{8A8985}
+\hypersetup{colorlinks=true, linkcolor=azul, urlcolor=azul, citecolor=azul}
+
+\tikzset{
+  caja/.style={draw=#1!75!black, fill=#1!12, rounded corners=3pt, align=center, font=\small,
+               minimum height=1cm, inner sep=4pt, line width=0.6pt},
+  caja/.default=gris,
+  flecha/.style={-{Stealth[length=2.2mm]}, thick, draw=black!65},
+}
+\setlist{itemsep=2pt, topsep=3pt}
+\renewcommand{\arraystretch}{1.15}
+
+\title{\textbf{Detección generativa de daño en plantaciones de pino}\\[3pt]
+\large Avance 2: estado del proyecto, métodos, comparativas y cómo seguir}
+\author{Mario Salgado \\ \small Generative Deep Learning (UdeC) --- documento de estado del avance 2}
+\date{16 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Este documento resume todo lo hecho en el \textbf{avance 2}: la primera parte con el VAE
+(diagnóstico de la oscilación, E8, E9 y E15, sobre la base E1--E7 del avance 1) y la segunda, con otras arquitecturas
+y las talas (E11--E13b). Incluye los datos, la idea de detectar daño como
+``anomalía'' con modelos entrenados solo con bosque sano, los modelos probados (VAE, autoencoder espacial, MemAE y
+VQ-VAE), cómo funciona cada uno, y los resultados de los experimentos E1--E13b. Termina con lo aprendido, las
+limitaciones y una lista de opciones para seguir, con su costo y lo que responde cada una. Todos los números salen del
+notebook \texttt{pipeline\_vae\_pino.ipynb} y de los CSV de \texttt{entregas/avance2/resultados/} del repositorio; las diferencias de AUROC menores a 0,03
+se describen como ``parecidas'', según la regla del proyecto.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=====================================================================================================
+\section{Resumen en una página}
+
+\textbf{Objetivo.} Detectar daño (incendio y, en lo posible, degradación de suelo) en plantaciones forestales del
+Biobío usando imágenes Sentinel-2 y modelos generativos entrenados \emph{solo con parches sanos}. Si un modelo aprendió
+cómo se ve el bosque sano, un parche dañado lo reconstruye mal y su error de reconstrucción sirve de puntaje de daño.
+Se valida con los incendios de enero--marzo de 2023.
+
+\textbf{Dónde estamos.}
+\begin{itemize}
+  \item El VAE (primera parte del avance 2) detecta con AUROC 0,965 usando solo el error del canal NBR, pero queda
+        \emph{parecido} a un índice simple sin modelo ($-$NDVI medio: 0,986).
+  \item En el benchmark E11, \textbf{MemAE} es el mejor y más estable: 0,990 $\pm$ 0,002 (etiqueta dNBR) y
+        0,976 $\pm$ 0,001 (etiqueta MODIS, independiente). Casi toda la mejora sobre el VAE viene de usar un latente en
+        \emph{grilla} $4\times4$ en vez de un vector.
+  \item El sesgo estacional que mostraba MemAE es solo \emph{verano contra otoño}: comparando otoño con otoño, todos los
+        modelos y el índice quedan en $\approx$0,55.
+  \item E13 mostró que MemAE \emph{no marca las talas rasas} (las aprendió como normales porque estaban en el train),
+        y por eso, \textbf{sin ninguna etiqueta de causa}, su puntaje separa incendio de tala (0,979; misma edad 0,882)
+        mucho mejor que cualquier índice ($\leq$0,76).
+  \item E13b: al sacar del train las talas y quemas recientes, la tala casi no se vuelve más visible, pero el detector
+        de incendio mejora: error total 0,934 $\pm$ 0,025 $\rightarrow$ \textbf{0,969 $\pm$ 0,005}. \textbf{Es el
+        MemAE de referencia actual.}
+\end{itemize}
+
+\textbf{Mensaje para la presentación del avance 2.} El modelo no le gana al índice en ``¿hay daño?'' (quedan parecidos), pero sí aporta
+algo que el índice no da: \emph{sin supervisión}, distingue incendio de cosecha. La propuesta natural es un mapa de dos
+capas: el índice dice dónde se perdió vegetación y el MemAE dice si fue fuego.
+
+\textbf{Preguntas abiertas para el avance 3} (sección~\ref{sec:seguir}): el objetivo principal (incendio o
+degradación), cuánto peso darle a la parte \emph{generativa} (MemAE no es generativo en sentido estricto) y cuándo
+lanzar el export de otoños 2024--2026 para E14.
+
+%=====================================================================================================
+\section{Problema y datos}
+
+\subsection{Zona y compuestos}
+La zona piloto es un rectángulo del Biobío (lon $-73{,}20$ a $-72{,}40$; lat $-37{,}60$ a $-36{,}80$), que incluye
+Santa Juana y parte de las grandes quemas de 2023. Desde Google Earth Engine se exportaron compuestos de
+\emph{mediana} de Sentinel-2 L2A (máscara de nubes SCL, escenas con $<$40\,\% de nubes) en tres fechas:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Compuesto & Fechas & Escenas \\
+\midrule
+\texttt{preV} (verano, antes del incendio) & 2022-12-01 a 2023-01-25 & 51 \\
+\texttt{preO} (otoño del año anterior) & 2022-03-01 a 2022-04-30 & 49 \\
+\texttt{post} (otoño, después del incendio) & 2023-03-01 a 2023-04-30 & 41 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+De cada compuesto se guardan tres índices: NDVI (verdor), NBR (sensible a quemado:
+$(\mathrm{NIR}-\mathrm{SWIR_2})/(\mathrm{NIR}+\mathrm{SWIR_2})$) y BSI (suelo desnudo). Además, la pendiente (DEM
+Copernicus), la máscara de árboles de ESA WorldCover 2021 y dos etiquetas de quemado:
+
+\begin{itemize}
+  \item \textbf{dNBR}: píxel quemado si $\mathrm{NBR}_{\text{preV}}-\mathrm{NBR}_{\text{post}}\geq 0{,}25$. Es un proxy
+        espectral, en parte circular con el canal NBR que ve el modelo.
+  \item \textbf{MODIS MCD64A1} (enero--marzo 2023): área quemada a 500\,m, \emph{independiente} de Sentinel-2.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/f01_zona.jpg}
+  \caption{Uno de los seis archivos de la zona: NDVI post-incendio, máscara de árboles (WorldCover; mezcla pino y
+  eucalipto) y las dos etiquetas de quemado. MODIS es más grueso (500\,m) que dNBR (10\,m).}
+\end{figure}
+
+\subsection{Parches, etiquetas y división}
+\begin{itemize}
+  \item Parches de $64\times64$ píxeles (640\,m) con al menos 80\,\% de árboles: 6.814 lugares, 29.656 muestras. Cada
+        parche tiene 4 canales: NDVI, NBR, BSI y pendiente.
+  \item \textbf{Sano}: $\leq$2\,\% quemado según \emph{ambas} etiquetas. \textbf{Quemado}: $\geq$50\,\% según la
+        etiqueta elegida. Los intermedios se excluyen de la evaluación.
+  \item División espacial por bloques de $8\times8$ parches ($\approx$5\,km): 70/15/15 (train/val/test), para que
+        parches vecinos no queden en train y test a la vez.
+  \item \textbf{Entrenamiento}: 10.188 parches sanos de verano (\texttt{preV}, train; con solape de paso 32).
+        \textbf{Test}: 564 sanos contra 312 quemados (dNBR) o 409 quemados (MODIS), todos de otoño 2023 (\texttt{post}).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figuras/f02_parches.jpg}
+  \caption{Un parche sano (antes) y uno quemado (después), en sus cuatro canales.}
+\end{figure}
+
+%=====================================================================================================
+\section{Idea general: el daño como anomalía}
+
+\subsection{Flujo completo}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=7mm and 7mm]
+  \node[caja=gris, text width=3.4cm] (gee) {\textbf{Google Earth Engine}\\ Sentinel-2, WorldCover,\\ MODIS, DEM};
+  \node[caja=gris, text width=3.4cm, right=of gee] (comp) {\textbf{Compuestos de mediana}\\ preV, preO, post\\ 13 bandas, 10\,m};
+  \node[caja=gris, text width=3.4cm, right=of comp] (par) {\textbf{Parches $64\times64$}\\ $\geq$80\,\% árboles\\ split por bloques};
+  \node[caja=azul, text width=3.4cm, below=of par] (ent) {\textbf{Entrenamiento}\\ solo parches sanos\\ (verano, train)};
+  \node[caja=naranja, text width=3.4cm, left=of ent] (mod) {\textbf{Modelo}\\ VAE, MemAE o VQ-VAE\\ aprende ``lo normal''};
+  \node[caja=naranja, text width=3.4cm, left=of mod] (punt) {\textbf{Puntaje de daño}\\ error de reconstrucción\\ (canal NBR)};
+  \node[caja=aqua, text width=3.4cm, below=of punt] (eval) {\textbf{Evaluación}\\ AUROC con dNBR y MODIS,\\ contra índices sin modelo};
+  \node[caja=aqua, text width=3.4cm, right=of eval] (mapa) {\textbf{Mapa}\\ puntaje por parche};
+  \draw[flecha] (gee) -- (comp);
+  \draw[flecha] (comp) -- (par);
+  \draw[flecha] (par) -- (ent);
+  \draw[flecha] (ent) -- (mod);
+  \draw[flecha] (mod) -- (punt);
+  \draw[flecha] (punt) -- (eval);
+  \draw[flecha] (eval) -- (mapa);
+\end{tikzpicture}
+\caption{Del satélite al mapa. El modelo nunca ve un parche quemado al entrenar: solo aprende cómo se ve el bosque sano.}
+\end{figure}
+
+\subsection{Por qué el error de reconstrucción detecta daño}
+Un autoencoder comprime el parche a un código chico (el \emph{latente}) y lo vuelve a armar. Si solo vio bosque sano, lo
+que sabe reconstruir es bosque sano. Ante un parche quemado, tiende a devolver ``la versión sana más parecida'', y la
+diferencia entre lo que entra y lo que sale es grande.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm and 8mm]
+  \node[caja=azul, text width=2.3cm] (xs) {parche\\ \textbf{sano}};
+  \node[caja=naranja, text width=2.6cm, right=of xs, minimum height=2.6cm, yshift=-9mm] (m) {modelo entrenado\\ solo con sano\\[2pt] \footnotesize encoder $\rightarrow$ latente\\ \footnotesize $\rightarrow$ decoder};
+  \node[caja=azul, text width=2.6cm, right=of xs, xshift=4.0cm] (rs) {reconstrucción\\ parecida};
+  \node[caja=azul, text width=2.3cm, right=of rs] (es) {error \textbf{bajo}\\ $\Rightarrow$ sano};
+  \node[caja=rojo, text width=2.3cm, below=8mm of xs] (xq) {parche\\ \textbf{quemado}};
+  \node[caja=rojo, text width=2.6cm, below=8mm of rs] (rq) {reconstrucción\\ ``sana''};
+  \node[caja=rojo, text width=2.3cm, right=of rq] (eq) {error \textbf{alto}\\ $\Rightarrow$ daño};
+  \draw[flecha] (xs.east) -- (m.west |- xs.east);
+  \draw[flecha] (xq.east) -- (m.west |- xq.east);
+  \draw[flecha] (m.east |- rs.west) -- (rs.west);
+  \draw[flecha] (m.east |- rq.west) -- (rq.west);
+  \draw[flecha] (rs) -- (es);
+  \draw[flecha] (rq) -- (eq);
+\end{tikzpicture}
+\caption{Principio de detección de anomalías. El problema que apareció con el VAE (diagnóstico 7b): también aprendió a
+reconstruir bastante bien lo quemado, y eso le quita contraste.}
+\end{figure}
+
+\subsection{Puntajes}
+Para un parche $x$ con reconstrucción $\hat x$ (cuatro canales $c$, píxeles $p$):
+\[
+  \text{error total}(x)=\frac{1}{4\,HW}\sum_{c,p}\left(x_{c,p}-\hat x_{c,p}\right)^2,
+  \qquad
+  \text{error NBR}(x)=\frac{1}{HW}\sum_{p}\left(x_{\mathrm{NBR},p}-\hat x_{\mathrm{NBR},p}\right)^2 .
+\]
+Además, cada modelo tiene un puntaje de su latente (KL en el VAE, distancia a la memoria en MemAE, error de
+cuantización en VQ-VAE) y una combinación ``NBR + latente'' estandarizada con los sanos de train. \textbf{El puntaje de
+cada modelo se elige por AUROC de validación}; en todos los modelos ganó el error NBR.
+
+\subsection{Comparaciones sin modelo (baselines)}
+\begin{itemize}
+  \item \textbf{$-$NDVI medio}: menos verdor promedio $\Rightarrow$ más daño. No aprende nada.
+  \item \textbf{Distancia a la media}: qué tan lejos está el parche (normalizado) del promedio de los sanos de train.
+  \item \textbf{PCA de 64 componentes}: un ``autoencoder lineal''. Queda muy abajo (0,717) y no se repite.
+\end{itemize}
+
+\subsection{Métricas}
+\begin{itemize}
+  \item \textbf{AUROC}: probabilidad de que un parche quemado al azar tenga más puntaje que uno sano al azar
+        (0,5 = azar, 1 = perfecto). Se reporta en test con \textbf{IC 95\,\%} por bootstrap estratificado (2000
+        remuestreos) y, cuando hay 5 semillas, media $\pm$ desviación.
+  \item \textbf{Sesgo estacional}: AUROC entre parches \emph{sanos} de dos fechas (por ejemplo, verano 2022--23 contra
+        otoño 2023). Si es 0,5, el puntaje no ``ve'' la estación; si es alto, la estación se confunde con daño.
+  \item \textbf{Spearman 7b}: correlación, época por época, entre el error de validación sana y el AUROC de validación.
+        Si es positiva, las épocas que reconstruyen \emph{peor} detectan \emph{mejor}: el modelo también aprende a
+        reconstruir lo quemado y elegir la época por error de validación castiga la detección.
+\end{itemize}
+
+\subsection{Reglas de trabajo}
+Un cambio por experimento; todo se elige con validación y el test solo se reporta; AUROC con IC 95\,\%; diferencias
+menores a 0,03 = ``parecidas''; siempre contra los baselines, con ambas etiquetas; ningún número inventado.
+
+%=====================================================================================================
+\section{Los modelos y cómo funcionan}
+
+Todos comparten la misma \emph{columna vertebral}: un encoder de 4 capas convolucionales (32, 64, 128 y 256 filtros,
+cada una reduce el tamaño a la mitad: $64\rightarrow32\rightarrow16\rightarrow8\rightarrow4$) y un decoder espejo con
+convoluciones transpuestas. Se entrenan 50 épocas con AdamW (tasa 0,001, lote 64), y la época que se guarda es la de
+menor error en los sanos de validación. Lo único que cambia entre modelos es el \textbf{cuello}: qué pasa con el código
+entre el encoder y el decoder.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[caja=gris, text width=1.9cm, minimum height=1.6cm] (x) at (0,0) {entrada\\ $64\times64\times4$};
+  \node[caja=gris, text width=2.1cm, minimum height=7.8cm] (enc) at (2.7,0) {\textbf{encoder}\\ 4 conv\\ $32\rightarrow256$\\ filtros};
+  \node[caja=azul, text width=4.5cm, minimum height=1.5cm] (b1) at (6.75,3.0) {\textbf{VAE}: vector de 64 con media $\mu$ y desviación $\sigma$; se muestrea $z=\mu+\sigma\varepsilon$};
+  \node[caja=amarillo, text width=4.5cm, minimum height=1.5cm] (b2) at (6.75,1.0) {\textbf{AE espacial} (control): grilla $4\times4\times64$, sin restricción};
+  \node[caja=naranja, text width=4.5cm, minimum height=1.5cm] (b3) at (6.75,-1.0) {\textbf{MemAE}: cada vector de la grilla se arma con pocos de $N$ prototipos};
+  \node[caja=aqua, text width=4.5cm, minimum height=1.5cm] (b4) at (6.75,-3.0) {\textbf{VQ-VAE}: cada vector de la grilla se cambia por el más cercano de $K$ códigos};
+  \node[caja=gris, text width=2.1cm, minimum height=7.8cm] (dec) at (10.8,0) {\textbf{decoder}\\ 4 conv\\ transpuestas};
+  \node[caja=gris, text width=2.4cm, minimum height=1.6cm] (xr) at (13.75,0) {reconstrucción\\ $\hat x$};
+  \draw[flecha] (x) -- (enc);
+  \foreach \nodo in {b1,b2,b3,b4} {
+    \draw[flecha] (enc.east |- \nodo) -- (\nodo.west);
+    \draw[flecha] (\nodo.east) -- (dec.west |- \nodo);
+  }
+  \draw[flecha] (dec) -- (xr);
+\end{tikzpicture}
+\caption{Los cuatro modelos del benchmark. Misma entrada, mismo encoder y decoder; solo cambia el cuello. El AE
+espacial es el \emph{control}: tiene la misma grilla que MemAE y VQ-VAE pero sin memoria ni diccionario, así se puede
+saber si una mejora viene de la memoria o solo de la forma del latente.}
+\end{figure}
+
+\subsection{VAE (autoencoder variacional)}
+El encoder entrega, para cada parche, una media $\mu$ y una desviación $\sigma$ de 64 dimensiones. Se muestrea
+$z=\mu+\sigma\odot\varepsilon$ con $\varepsilon\sim\mathcal N(0,I)$ y el decoder reconstruye. La pérdida es
+\[
+  \mathcal L_{\text{VAE}} = \frac{1}{D}\lVert x-\hat x\rVert^2 + \beta\,\frac{1}{D}\,
+  \mathrm{KL}\!\left(\mathcal N(\mu,\sigma^2)\,\Vert\,\mathcal N(0,I)\right).
+\]
+El término KL ordena el latente para que se parezca a una normal: eso permite \textbf{generar} (muestrear $z$ del
+prior) e interpolar. Con $\beta$ bajo reconstruye mejor (y detecta mejor); con $\beta$ alto genera mejor (lo mostró la
+distancia de Fréchet, sección 8b del notebook). Se eligió $\beta=0{,}1$ por validación.
+
+\subsection{AE espacial (control)}
+En vez de aplanar a un vector, deja una \textbf{grilla de $4\times4$ vectores de 64}: cada vector describe una zona de
+$16\times16$ píxeles del parche. No tiene término KL ni ninguna restricción. Tiene menos parámetros que el VAE (1,42 M
+contra 2,17 M).
+
+\subsection{MemAE (autoencoder con memoria; Gong et al., 2019)}
+Idea: obligar al decoder a reconstruir \emph{solo con piezas de bosque sano}. Hay una memoria $M$ con $N$ prototipos
+$m_i\in\mathbb R^{64}$ que se aprenden durante el entrenamiento (con datos sanos). Para cada vector $z$ de la grilla:
+\[
+  w_i=\frac{\exp(z^\top m_i)}{\sum_j\exp(z^\top m_j)},\qquad
+  \hat w_i=\frac{\max(w_i-\lambda,0)\,w_i}{|w_i-\lambda|+\epsilon},\qquad
+  \hat w\leftarrow\frac{\hat w}{\lVert\hat w\rVert_1},\qquad
+  \hat z=\sum_i \hat w_i\, m_i .
+\]
+El \emph{encogimiento duro} (umbral $\lambda=2/N$) apaga los prototipos poco parecidos, así que $\hat z$ es una mezcla
+de \emph{pocos} prototipos. La pérdida es el error de reconstrucción más $\alpha=0{,}0002$ veces la entropía de los
+pesos (empuja a usar pocos prototipos). Puntaje del latente: distancia a la memoria $\lVert z-\hat z\rVert^2$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm and 6mm]
+  \node[caja=gris, text width=1.8cm] (z) {celda de la\\ grilla\\ $z\in\mathbb R^{64}$};
+  \node[caja=naranja, text width=2.7cm, right=of z] (att) {similitud con\\ los $N$ prototipos\\ $w=\mathrm{softmax}(Mz)$};
+  \node[caja=naranja, text width=2.7cm, right=of att] (shr) {encogimiento duro\\ $w_i<\lambda\Rightarrow 0$\\ y renormalizar};
+  \node[caja=naranja, text width=2.2cm, right=of shr] (sum) {$\hat z=\sum_i \hat w_i\, m_i$\\ (pocos prototipos)};
+  \node[caja=gris, text width=1.4cm, right=of sum] (dec) {decoder};
+  \node[caja=naranja, text width=3.2cm, below=9mm of att] (mem) {memoria $M$\\ $N$ prototipos de 64\\ (aprendidos con sanos)};
+  \draw[flecha] (z) -- (att);
+  \draw[flecha] (att) -- (shr);
+  \draw[flecha] (shr) -- (sum);
+  \draw[flecha] (sum) -- (dec);
+  \draw[flecha] (mem) -- (att);
+  \draw[flecha] (mem.east) -| (sum.south);
+\end{tikzpicture}
+\caption{El cuello de MemAE, aplicado a cada una de las 16 celdas de la grilla. Si un parche quemado no se parece a
+ningún prototipo sano, la reconstrucción sale ``sana'' y el error sube.}
+\end{figure}
+
+\subsection{VQ-VAE (autoencoder con cuantización vectorial; van den Oord et al., 2017)}
+Hay un diccionario de $K$ códigos $e_k\in\mathbb R^{64}$. Cada vector $z$ de la grilla se reemplaza por el código más
+cercano:
+\[
+  k^*=\arg\min_k\lVert z-e_k\rVert^2,\qquad z_q=e_{k^*},\qquad
+  \mathcal L=\lVert x-\hat x\rVert^2+0{,}25\,\lVert z-\mathrm{sg}(z_q)\rVert^2 ,
+\]
+donde $\mathrm{sg}$ detiene el gradiente. Como elegir el más cercano no es derivable, el gradiente del decoder se copia
+directo al encoder (\emph{straight-through}). Los códigos se actualizan con un promedio móvil (0,99), con suavizado de
+Laplace, y los que casi no se usan ($<$0,01) se reinician con vectores del lote. Puntaje del latente: error de
+cuantización $\lVert z-z_q\rVert^2$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm]
+  \node[caja=gris, text width=1.8cm] (z) {celda\\ $z\in\mathbb R^{64}$};
+  \node[caja=aqua, text width=3.6cm, right=of z] (nn) {código más cercano\\ $k^*=\arg\min_k\lVert z-e_k\rVert^2$};
+  \node[caja=aqua, text width=1.8cm, right=of nn] (zq) {$z_q=e_{k^*}$};
+  \node[caja=gris, text width=1.4cm, right=of zq] (dec) {decoder};
+  \node[caja=aqua, text width=3.6cm, below=9mm of nn] (cb) {diccionario\\ $K$ códigos de 64\\ (promedio móvil 0,99)};
+  \draw[flecha] (z) -- (nn);
+  \draw[flecha] (nn) -- (zq);
+  \draw[flecha] (zq) -- (dec);
+  \draw[flecha] (cb) -- (nn);
+  \draw[-{Stealth[length=2.2mm]}, thick, dashed, draw=rojo] (dec.north) to[bend right=22]
+     node[above, font=\footnotesize, text=rojo] {gradiente directo (\emph{straight-through})} (z.north);
+\end{tikzpicture}
+\caption{El cuello de VQ-VAE. El parche queda descrito por 16 índices de un diccionario: eso lo vuelve
+\emph{discreto} y permite, en el futuro, entrenar un modelo generativo (un \emph{prior}) sobre esos 16 índices.}
+\end{figure}
+
+\subsection{¿Cuáles son generativos?}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+Modelo & ¿Genera muestras nuevas? & Ventaja principal & Desventaja principal \\
+\midrule
+VAE & Sí: muestrear $z\sim\mathcal N(0,I)$; tiene verosimilitud aproximada (ELBO). & Generativo de verdad; interpolación en el latente. & Detecta peor; reconstruye también lo quemado. \\
+AE espacial & No. & Nítido y simple; casi tan bueno como MemAE. & Sin restricción: mucho sesgo estacional (0,81). \\
+MemAE & No (no hay prior sobre la memoria). & El mejor detector y el más estable. & No es generativo en sentido estricto; ignora lo que haya en el train (talas). \\
+VQ-VAE & Solo si se le entrena un prior sobre los códigos (PixelCNN o transformer chico). & Latente discreto; base para un modelo generativo. & Peor detector con el error total (0,857). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent Esto importa para el curso: si la evaluación pide un componente generativo fuerte, MemAE como detector debería
+ir acompañado del VAE (muestras, interpolación) o de un prior sobre el VQ-VAE.
+
+%=====================================================================================================
+\section{Avance 2, primera parte: el VAE}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+Id & Pregunta & Resultado (AUROC de test) \\
+\midrule
+E1 & VAE base ($\beta=0{,}5$), error total. & 0,806 [0,774; 0,834]. \\
+E2--E3 & Efecto de $\beta$ y del calentamiento de $\beta$. & $\beta=0{,}1$ elegido por validación: 0,834 [0,806; 0,861]. Los IC de $\beta=0$; 0,1; 0,5 se solapan. \\
+E4 & ¿Sobreajuste? & No: error de val 0,205 $\approx$ train 0,209. \\
+E5--E6 & Entrenar con otoño previo; etiqueta MODIS; sin canal NBR. & Sesgo estacional 0,57 $\rightarrow$ 0,54; MODIS 0,814; sin NBR cae a 0,615. \\
+E7 & 5 semillas. & 0,820 $\pm$ 0,025 (una semilla da 0,776). \\
+7b & ¿Por qué oscila el AUROC de validación? & En 16 de 16 corridas, Spearman 7b positivo (+0,51 a +0,79): \textbf{el VAE también reconstruye lo quemado}. \\
+E8 & Estabilizar (EMA de pesos, tasa coseno, latente chico). & Estabiliza pero no mejora (0,795; 0,809). \\
+E9 & Otros puntajes sin reentrenar y baselines. & \textbf{Error NBR 0,965} [0,951; 0,977] (MODIS 0,948). Pero \textbf{$-$NDVI medio 0,986} (MODIS 0,957). \\
+E15 & ¿Depende de la pendiente? & El error total sube con la pendiente incluso en sanos ($\rho=+0{,}28$); el error NBR no. \\
+Fréchet & ¿Qué tan bien genera? & $\beta$ bajo detecta mejor; $\beta$ alto genera mejor. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figuras/f03_diagnostico_7b.jpg}
+  \caption{Diagnóstico 7b. Izquierda: en el VAE $\beta=0{,}1$, las épocas con más error en sanos de validación son las
+  que mejor detectan. Derecha: pasa en todas las corridas. Esto motivó probar MemAE y VQ-VAE.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figuras/f04_E9.jpg}
+  \caption{E9: con el error del canal NBR el VAE llega a 0,965, pero un índice sin modelo ($-$NDVI medio) llega a 0,986.}
+\end{figure}
+
+%=====================================================================================================
+\section{Avance 2, segunda parte: MemAE, VQ-VAE y talas (10--12 de noviembre)}
+
+\subsection{Mapa de los experimentos}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=6mm and 5mm]
+  \node[caja=azul, text width=3.3cm] (n1) {\textbf{E1--E9} (VAE)\\ VAE: error NBR 0,965;\\ $-$NDVI 0,986};
+  \node[caja=naranja, text width=3.3cm, right=of n1] (n2) {\textbf{E11} benchmark\\ MemAE 0,990 / 0,976;\\ la grilla explica casi todo};
+  \node[caja=naranja, text width=3.3cm, right=of n2] (n3) {\textbf{Sesgo vs. otoño}\\ todos $\approx$0,55:\\ es de estación, no de año};
+  \node[caja=naranja, text width=3.3cm, right=of n3] (n4) {\textbf{E11b}\\ entrenar con otoño\\ no baja el sesgo};
+  \node[caja=naranja, text width=3.3cm, below=of n4] (n5) {\textbf{E11c}\\ $N=5000\approx N=2000$:\\ la memoria satura};
+  \node[caja=cafe, text width=3.3cm, left=of n5] (n6) {\textbf{E13} Hansen\\ MemAE ignora talas;\\ separa incendio/tala};
+  \node[caja=violeta, text width=3.3cm, left=of n6] (n7) {\textbf{E13b}\\ sin talas en el train:\\ error total 0,969};
+  \node[caja=aqua, text width=3.3cm, left=of n7] (n8) {\textbf{Siguiente}\\ mapa de dos capas,\\ E14, severidad\ldots};
+  \draw[flecha] (n1) -- (n2);
+  \draw[flecha] (n2) -- (n3);
+  \draw[flecha] (n3) -- (n4);
+  \draw[flecha] (n4) -- (n5);
+  \draw[flecha] (n5) -- (n6);
+  \draw[flecha] (n6) -- (n7);
+  \draw[flecha] (n7) -- (n8);
+\end{tikzpicture}
+\caption{Cómo se llegó al MemAE de referencia actual. Se entrenaron 34 modelos nuevos (19 de E11 y 5 en cada uno de
+E11b, E11c y E13b).}
+\end{figure}
+
+\subsection{E11: benchmark VAE vs.\ MemAE vs.\ VQ-VAE (sección 7f)}
+Cada modelo eligió su hiperparámetro por AUROC de validación: MemAE $N=2000$ (entre 100, 500 y 2000) y VQ-VAE $K=512$
+(entre 32, 128 y 512). Luego, 5 semillas de la configuración elegida.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{Error NBR (5 semillas)} & Error total & Spearman 7b & Parámetros \\
+Modelo & dNBR & MODIS & dNBR & (mediana) & \\
+\midrule
+VAE $\beta=0{,}1$ & 0,960 $\pm$ 0,010 & 0,946 $\pm$ 0,008 & 0,820 $\pm$ 0,025 & +0,69 & 2,17 M \\
+AE espacial (control) & 0,984 $\pm$ 0,001 & 0,972 $\pm$ 0,000 & 0,936 $\pm$ 0,015 & +0,64 & 1,42 M \\
+\textbf{MemAE $N=2000$} & \textbf{0,990 $\pm$ 0,002} & \textbf{0,976 $\pm$ 0,001} & 0,933 $\pm$ 0,011 & \textbf{+0,20} & 1,54 M \\
+VQ-VAE $K=512$ & 0,971 $\pm$ 0,006 & 0,955 $\pm$ 0,004 & 0,857 $\pm$ 0,026 & +0,69 & 1,45 M \\
+\midrule
+$-$NDVI medio & 0,986 & 0,957 & --- & --- & 0 \\
+Distancia a la media & 0,983 & 0,940 & --- & --- & 0 \\
+\bottomrule
+\end{tabular}
+\caption{E11. Semilla 0 de MemAE con IC: 0,987 [0,978; 0,993] (dNBR) y 0,977 [0,968; 0,985] (MODIS).}
+\end{table}
+
+\noindent\textbf{Lectura.}
+\begin{enumerate}
+  \item \textbf{La forma del latente pesa más que la memoria o el diccionario}: pasar del vector a la grilla (AE
+        espacial) sube el error total de 0,820 a 0,936 con menos parámetros. MemAE queda parecido a su control.
+  \item \textbf{MemAE es el más alto y el más estable}. Con MODIS supera al $-$NDVI medio en las 5 semillas, pero por
+        0,020: parecidos.
+  \item \textbf{La memoria no impide reconstruir lo quemado} (figura~\ref{fig:rec}), pero corta la correlación de 7b
+        (+0,64 $\rightarrow$ +0,20): elegir la época por error de validación casi deja de castigar la detección.
+  \item \textbf{Los puntajes del latente no sirven}: distancia a la memoria 0,883 y error de cuantización 0,919 (dNBR),
+        ambos bajo el error NBR.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/f05_E11_benchmark.jpg}
+  \caption{E11: AUROC de test (punto lleno, con IC 95\,\%) y de validación (círculo) de cada puntaje de cada modelo. El
+  anillo negro marca el puntaje elegido por validación; la línea punteada, el $-$NDVI medio.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figuras/f06_E11_semillas.jpg}
+  \caption{E11: variación entre semillas. MemAE es el más estable con el puntaje elegido (error NBR).}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{figuras/f07_E11_reconstrucciones.jpg}
+  \caption{E11: NBR original y reconstruido por cada modelo en 3 parches sanos y 3 quemados. Todos reconstruyen algo
+  del NBR bajo de lo quemado; MemAE reconstruye mejor lo sano.}
+  \label{fig:rec}
+\end{figure}
+
+\subsection{Sesgo estacional: verano vs.\ otoño, y otoño vs.\ otoño}
+En E11, MemAE y el AE espacial separaban mucho los sanos de verano de los sanos de otoño (0,72 y 0,81). Se midió
+también contra los sanos de \emph{otoño 2022} (la misma estación, un año antes):
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Error NBR, 5 semillas & vs.\ sano verano 2022--23 & vs.\ sano otoño 2022 \\
+\midrule
+VAE $\beta=0{,}1$ & 0,589 & 0,550 \\
+AE espacial & 0,809 & 0,556 \\
+MemAE $N=2000$ & 0,718 & 0,555 \\
+VQ-VAE & 0,576 & 0,549 \\
+$-$NDVI medio & 0,402 & 0,562 \\
+Distancia a la media & 0,589 & 0,498 \\
+\bottomrule
+\end{tabular}
+\caption{Sesgo estacional (0,5 = sin sesgo). Contra el otoño anterior, todos quedan parecidos.}
+\end{table}
+
+\noindent El sesgo es de \textbf{estación, no de año}: para un mapa que compare otoño con otoño (E14) no es un costo de
+MemAE. El $\approx$0,55 que queda también lo muestra el $-$NDVI, así que no lo pone el modelo: los sanos de otoño 2023
+tienen un NDVI algo más bajo que los de otoño 2022 (hipótesis sin comprobar: sequía o humo del verano 2023).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figuras/f08_sesgo_estacional.jpg}
+  \caption{Sesgo estacional con el error NBR: a la izquierda los modelos se separan mucho; a la derecha todos se juntan
+  cerca de 0,55.}
+\end{figure}
+
+\subsection{E11b: MemAE con sanos de verano y otoño (sección 7g)}
+Hipótesis: si la memoria también guarda prototipos de otoño, el sesgo baja. Resultado: \textbf{no baja} (0,718
+$\rightarrow$ 0,744 contra verano; 0,555 $\rightarrow$ 0,559 contra otoño). La detección con error NBR queda parecida
+(0,984 / 0,972), pero el error total empeora (0,933 $\rightarrow$ 0,895) y la correlación de 7b vuelve a subir (+0,46).
+Se descartó.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/f09_E11b.jpg}
+  \caption{E11b: entrenar con ambas estaciones no baja el sesgo ni mejora la detección.}
+\end{figure}
+
+\subsection{E11c: MemAE con \texorpdfstring{$N=5000$}{N = 5000} prototipos (sección 7h)}
+En el barrido de E11 la validación seguía subiendo con $N$. Con la regla del barrido (validación, semilla 0) ganó
+$N=5000$ (0,944 contra 0,930), pero con 5 semillas quedan iguales (0,937 $\pm$ 0,016 contra 0,940 $\pm$ 0,006). La
+detección es idéntica (0,989 / 0,976), usa el doble de prototipos (654 contra 331, igual una fracción chica) y la
+correlación de 7b desaparece ($-0{,}015$). \textbf{El tamaño de la memoria ya no es una palanca.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figuras/f10_E11c.jpg}
+  \caption{E11c: $N=2000$ y $N=5000$ quedan parecidos en todo.}
+\end{figure}
+
+\subsection{E13: incendio vs.\ tala rasa con Hansen (sección 7i)}
+Se bajaron dos capas nuevas a la misma grilla de 10\,m: el año de pérdida de bosque de \textbf{Hansen Global Forest
+Change v1.13} (pérdida por cualquier causa, 2001--2025) y el fuego \textbf{MODIS 2021--2022} (para distinguir una tala
+de un incendio anterior). Con ellas se definieron cuatro clases de parches de otoño 2023, con umbrales fijados antes de
+mirar los puntajes:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[caja=gris, text width=2.3cm] (p) at (0,0) {parche post\\ (otoño 2023)};
+  \node[caja=rojo, text width=3.8cm] (i23) at (4.75,1.9) {\textbf{quemado} según ambas etiquetas ($\geq$50\,\%)};
+  \node[caja=azul, text width=3.8cm] (san) at (4.75,-1.3) {\textbf{sano} según las etiquetas ($\leq$2\,\% ambas)};
+  \node[caja=rojo, text width=4.6cm] (l0) at (10.4,1.9) {\textbf{incendio 2023} (1388)\\ sin fuego previo};
+  \node[caja=azul, text width=4.6cm] (l1) at (10.4,0.3) {\textbf{sano sin pérdida} (1719)\\ Hansen 2017--2025 $<$5\,\%, sin fuego};
+  \node[caja=amarillo, text width=4.6cm] (l2) at (10.4,-1.3) {\textbf{tala 2021--22} (71)\\ Hansen 2021--22 $\geq$50\,\%, sin fuego};
+  \node[caja=naranja, text width=4.6cm] (l3) at (10.4,-2.9) {\textbf{incendio 2021--22} (32)\\ Hansen 2021--22 $\geq$50\,\% y fuego $\geq$50\,\%};
+  \draw[flecha] (p.east) -- (i23.west);
+  \draw[flecha] (p.east) -- (san.west);
+  \draw[flecha] (i23) -- (l0);
+  \draw[flecha] (san.east) -- (l1.west);
+  \draw[flecha] (san.east) -- (l2.west);
+  \draw[flecha] (san.east) -- (l3.west);
+\end{tikzpicture}
+\caption{Clases de E13 (número de parches entre paréntesis). La tala y el incendio 2021--22 son ``sanos'' para las
+etiquetas del proyecto porque el daño ya estaba en el compuesto de verano y el dNBR no cambia. De 108 candidatos a tala,
+37 tenían fuego MODIS en 2021--22: eran incendios, no cosechas.}
+\end{figure}
+
+\noindent\textbf{Auditoría de etiquetas.}
+\begin{itemize}
+  \item \textbf{La etiqueta dNBR está limpia}: de 1430 ``quemados'' según dNBR, solo 9 (0,6\,\%) no tienen fuego MODIS.
+  \item \textbf{Los sanos no}: 37 de los 564 sanos de test (6,6\,\%) y el 5,3\,\% del train tienen pérdida o fuego
+        2019--2022. Al sacarlos del test, el AUROC sube más en el $-$NDVI (MODIS 0,957 $\rightarrow$ 0,973) que en
+        MemAE (0,978 $\rightarrow$ 0,983): con sanos limpios, ambos quedan parecidos con las dos etiquetas.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Puntaje (sin entrenar) & tala vs.\ sano & incendio 2023 vs.\ tala & incendio 2021--22 vs.\ tala \\
+\midrule
+MemAE: error NBR & 0,656 & \textbf{0,979} [0,949; 0,996] & \textbf{0,882} [0,812; 0,941] \\
+MemAE: error total & 0,530 & 0,898 & 0,718 \\
+VAE: error NBR & 0,758 & 0,945 & 0,748 \\
+$-$NDVI medio & \textbf{0,989} & 0,721 & 0,546 \\
+$-$NBR medio & 0,990 & 0,761 [0,720; 0,802] & 0,702 [0,604; 0,796] \\
+Distancia a la media & 0,985 & 0,723 & 0,532 \\
+\bottomrule
+\end{tabular}
+\caption{E13 con el MemAE $N=5000$ (semilla 0). Todos los splits; ningún modelo vio parches post al entrenar.}
+\end{table}
+
+\noindent\textbf{Lectura.}
+\begin{enumerate}
+  \item \textbf{MemAE casi no ve la tala}: la reconstruye como si fuera sana (figura~\ref{fig:ej}), porque el train
+        tenía talas y la memoria aprendió esos prototipos.
+  \item \textbf{Por eso, sin ninguna etiqueta de causa, su puntaje separa incendio de tala}, incluso con daños de la
+        misma edad; los índices no pueden, porque ambos tienen poca vegetación.
+  \item \textbf{Con etiquetas de causa, los índices bastan}: una regresión logística (validación cruzada anidada por
+        bloques espaciales) sobre estadísticas de los índices da 0,995 y 0,960; el encoder de MemAE da 0,983 y 0,931;
+        juntos, 0,999 y 0,984 (parecido). La representación del modelo no agrega información para un clasificador
+        supervisado.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/f11_E13.jpg}
+  \caption{E13: AUROC (IC 95\,\%) de cada puntaje (círculo) y de cada sonda supervisada (rombo).}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{figuras/f12_E13_ejemplos.jpg}
+  \caption{NDVI de otoño 2023 de parches al azar de cada clase, con el error NBR de MemAE. Las talas (bordes rectos)
+  tienen el mismo error que un sano; los incendios, de 2 a 6 veces más.}
+  \label{fig:ej}
+\end{figure}
+
+\subsection{E13b: MemAE sin talas ni quemas recientes en el train (sección 7j)}
+Único cambio: se sacan de train y validación los parches con $\geq$10\,\% de pérdida Hansen 2019--2022 o con fuego
+MODIS 2021--22. El umbral es 10\,\% y no 50\,\% porque la memoria aprende por celda de $16\times16$ píxeles: con 50\,\%
+salían 544 parches pero solo el 37\,\% de los píxeles de tala; con 10\,\% salen 2048 (20\,\% del train) y el 84\,\% de
+esos píxeles.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Medida (5 semillas) & MemAE $N=5000$ & \textbf{MemAE sin talas} & $-$NDVI medio \\
+\midrule
+Detección dNBR (error NBR) & 0,989 $\pm$ 0,003 & 0,993 $\pm$ 0,002 & 0,986 \\
+Detección MODIS (error NBR) & 0,976 $\pm$ 0,002 & 0,978 $\pm$ 0,003 & 0,957 \\
+Detección dNBR (error total) & 0,934 $\pm$ 0,025 & \textbf{0,969 $\pm$ 0,005} & --- \\
+Detección MODIS (error total) & 0,923 $\pm$ 0,019 & 0,952 $\pm$ 0,004 & --- \\
+Validación, error total (criterio) & 0,944 & \textbf{0,966} & --- \\
+Tala vs.\ sano & 0,744 $\pm$ 0,097 & 0,817 $\pm$ 0,065 & 0,989 \\
+Incendio 2023 vs.\ tala & 0,977 & 0,987 & 0,721 \\
+Incendio 2021--22 vs.\ tala & 0,862 & 0,869 & 0,546 \\
+Sesgo vs.\ verano / vs.\ otoño & 0,702 / 0,556 & 0,697 / 0,554 & 0,402 / 0,562 \\
+Spearman 7b & $-0{,}02$ & $-0{,}33$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{E13b. Semilla 0: 0,994 [0,991; 0,997] (dNBR) y 0,976 [0,967; 0,984] (MODIS).}
+\end{table}
+
+\noindent\textbf{Lectura.} La hipótesis se cumplió solo en parte: la tala se vuelve algo más anómala (+0,07), pero
+MemAE sigue lejos del índice para detectar talas. Lo inesperado es que \textbf{mejora el detector de incendio}: el
+error total sube 0,035 y queda cinco veces más estable, y la correlación de 7b se vuelve negativa (ahora elegir la
+época por error de validación \emph{ayuda}). Con menos prototipos de NBR bajo en la memoria, lo quemado se reconstruye
+peor. Por el criterio de validación, \textbf{MemAE sin talas es la nueva referencia}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figuras/f13_E13b.jpg}
+  \caption{E13b (violeta) contra el MemAE $N=5000$ (café). Izquierda: detección de incendio. Derecha: comparaciones de
+  E13. La línea punteada es el $-$NDVI medio.}
+\end{figure}
+
+%=====================================================================================================
+\section{Comparativa global}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Error NBR} & Error total & \multicolumn{2}{c}{Sesgo (error NBR)} & Spearman \\
+Modelo (5 semillas) & dNBR & MODIS & dNBR & vs.\ verano & vs.\ otoño & 7b \\
+\midrule
+VAE $\beta=0{,}1$ & 0,960 & 0,946 & 0,820 & 0,589 & 0,550 & +0,69 \\
+AE espacial & 0,984 & 0,972 & 0,936 & 0,809 & 0,556 & +0,64 \\
+VQ-VAE $K=512$ & 0,971 & 0,955 & 0,857 & 0,576 & 0,549 & +0,69 \\
+MemAE $N=2000$ (E11) & 0,990 & 0,976 & 0,933 & 0,718 & 0,555 & +0,20 \\
+MemAE verano + otoño (E11b) & 0,984 & 0,972 & 0,895 & 0,744 & 0,559 & +0,46 \\
+MemAE $N=5000$ (E11c) & 0,989 & 0,976 & 0,934 & 0,702 & 0,556 & $-0{,}02$ \\
+\textbf{MemAE sin talas (E13b)} & \textbf{0,993} & \textbf{0,978} & \textbf{0,969} & 0,697 & 0,554 & $\mathbf{-0{,}33}$ \\
+\midrule
+$-$NDVI medio & 0,986 & 0,957 & --- & 0,402 & 0,562 & --- \\
+Distancia a la media & 0,983 & 0,940 & --- & 0,589 & 0,498 & --- \\
+\bottomrule
+\end{tabular}
+\caption{Todos los modelos en la misma tabla (medias de 5 semillas). En detección con error NBR, todos los MemAE y el
+$-$NDVI medio quedan parecidos ($<$0,03). Lo que separa a E13b es el error total y su estabilidad.}
+\end{table}
+
+%=====================================================================================================
+\section{Lo que aprendimos}
+\begin{enumerate}
+  \item \textbf{Detectar ``hay daño'' es fácil con un índice}: el $-$NDVI medio llega a 0,986. Ningún modelo le gana
+        por más de 0,03 en esa pregunta. No conviene vender el modelo como ``mejor detector''.
+  \item \textbf{La forma del latente importa más que el tipo de modelo}: grilla $4\times4$ $\gg$ vector de 64.
+  \item \textbf{MemAE es el detector más alto y estable} y, con el train limpio, también el mejor con el error total.
+  \item \textbf{El modelo aprende como ``normal'' todo lo que hay en el train}. Si el train tiene talas, las ignora. Esto
+        es una propiedad útil (atribuir causa sin etiquetas) y un riesgo (puntos ciegos).
+  \item \textbf{El aporte real del modelo es no supervisado}: separar incendio de tala sin haber visto nunca una
+        etiqueta de causa (0,979 / 0,882 contra $\leq$0,76 de los índices).
+  \item \textbf{El sesgo estacional es de estación}: comparar siempre la misma estación (otoño contra otoño).
+  \item \textbf{Las etiquetas tienen ruido conocido}: los sanos incluyen $\approx$6\,\% de talas o quemas recientes.
+\end{enumerate}
+
+%=====================================================================================================
+\section{Limitaciones}
+\begin{itemize}
+  \item \textbf{Máscara de árboles}: WorldCover mezcla pino y eucalipto (en Santa Juana $\approx$2/3 son eucalipto).
+        Pendiente: E16.
+  \item \textbf{dNBR es en parte circular} con el canal NBR del modelo. Por eso siempre se reporta también MODIS, que es
+        independiente pero grueso (500\,m) y puede no ver incendios chicos.
+  \item \textbf{``Tala'' = pérdida Hansen sin fuego MODIS}: algunos podrían ser incendios chicos que MODIS no vio.
+  \item \textbf{Clases chicas en E13} (71 talas, 32 incendios 2021--22; 10 talas en test): se usó validación cruzada
+        por bloques sobre todos los splits. Los IC son anchos.
+  \item \textbf{Una sola zona y un solo evento} (incendios 2023). No se ha probado en otra zona.
+  \item \textbf{MemAE no es generativo} en sentido estricto (no se puede muestrear ni calcular verosimilitud).
+\end{itemize}
+
+%=====================================================================================================
+\section{Cómo seguir: opciones}\label{sec:seguir}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X}
+\toprule
+Opción & Qué responde & Costo & Comentario \\
+\midrule
+\textbf{A. Mapa de dos capas} (índice + MemAE E13b) & ¿Dónde se perdió vegetación y cuánto de eso fue fuego? & Bajo (solo evaluación) & Entregable visual fuerte para la presentación; usa lo ya entrenado. Umbrales por validación. \\
+\textbf{B. Severidad en intermedios} & ¿El puntaje crece con la fracción quemada? (1278 parches hoy excluidos) & Bajo & Pasa de ``sí/no'' a ``cuánto''; compara con dNBR continuo. \\
+\textbf{C. E14: otoños 2024--2026} & ¿Se recupera lo quemado? ¿Hay nuevas talas? & Medio (export nuevo de GEE) & Comparar otoño contra otoño (sesgo $\approx$0,55). El export puede tardar: conviene lanzarlo pronto. \\
+\textbf{D. E10: latente antes/después} (estilo RaV\AE{}n) & ¿Detectar \emph{cambio} con el latente supera al dNBR? & Medio & El dNBR es un baseline bi-temporal muy fuerte (separa todo por construcción). \\
+\textbf{E. Prior sobre VQ-VAE} (PixelCNN) & Parte generativa: muestras y verosimilitud del bosque sano. & Medio-alto & Refuerza el componente ``generativo'' del curso. \\
+\textbf{F. Limpiar más el train} (E13c) & ¿Sacar también talas 2017--2018 y parches con $<$10\,\%? & Bajo (25 min) & Podría hacer visible la tala; arriesga quedarse con pocos datos. \\
+\textbf{G. E16: pino vs.\ eucalipto} & ¿La especie cambia el puntaje? & Medio-alto (etiquetar a mano) & Necesario para hablar de ``pino'' con propiedad. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{La propuesta del mapa de dos capas}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[caja=rojo, text width=4.2cm, minimum height=1.7cm] (a) at (0,0) {\textbf{incendio}\\ pierde vegetación y\\ MemAE no la reconstruye};
+  \node[caja=amarillo, text width=4.2cm, minimum height=1.7cm] (b) at (5.2,0) {\textbf{tala u otra pérdida}\\ pierde vegetación, pero\\ MemAE la reconstruye};
+  \node[caja=violeta, text width=4.2cm, minimum height=1.7cm] (c) at (0,-2.2) {\textbf{revisar}\\ MemAE marca algo sin\\ pérdida de verdor};
+  \node[caja=azul, text width=4.2cm, minimum height=1.7cm] (d) at (5.2,-2.2) {\textbf{sano}};
+  \node[font=\small\bfseries] at (0,1.35) {MemAE alto};
+  \node[font=\small\bfseries] at (5.2,1.35) {MemAE bajo};
+  \node[font=\small\bfseries, rotate=90] at (-2.85,0) {índice alto};
+  \node[font=\small\bfseries, rotate=90] at (-2.85,-2.2) {índice bajo};
+\end{tikzpicture}
+\caption{Cómo se combinarían las dos capas. El índice ($-$NDVI medio) responde ``¿se perdió vegetación?'' (0,989 en
+tala vs.\ sano); MemAE responde ``¿fue fuego?'' (0,987 en incendio vs.\ tala). Los umbrales se fijarían con
+validación.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/f14_mapa.jpg}
+  \caption{Mapa actual con el VAE (sección 8 del notebook): error total, error NBR y fracción quemada MODIS. El mapa de dos capas
+  reemplazaría estos paneles por ``pérdida'' y ``causa''.}
+\end{figure}
+
+\subsection{Un orden posible}
+\begin{enumerate}
+  \item \textbf{A + B} (una sesión): mapa de dos capas y severidad, con el MemAE sin talas. Es lo más barato y lo que
+        mejor muestra el aporte del modelo.
+  \item \textbf{Lanzar el export de C (E14)} apenas se decida, porque GEE puede tardar horas o días.
+  \item \textbf{E} si la rúbrica del curso pide un componente generativo más fuerte que el que ya da el VAE.
+  \item \textbf{F, D y G} quedan como mejoras si sobra tiempo.
+\end{enumerate}
+
+\subsection{Preguntas abiertas para el avance 3}
+\begin{itemize}
+  \item \textbf{Objetivo principal}: ¿daño por incendio (donde el modelo ya funciona y aporta) o degradación de suelo
+        en general (donde el índice hace la mayor parte del trabajo)?
+  \item \textbf{Peso de lo generativo}: ¿basta con el VAE para la parte generativa, o se suma el prior sobre VQ-VAE?
+  \item \textbf{E14}: ¿cuándo se exportan los otoños 2024--2026?
+\end{itemize}
+
+%=====================================================================================================
+\appendix
+\section{Dónde está cada cosa (repositorio)}
+\begin{itemize}
+  \item \texttt{pipeline\_vae\_pino.ipynb}: notebook principal, con salidas. Secciones 7b (diagnóstico), 7c (E8),
+        7d (E9), 7e (E15), 7f (E11), 7g (E11b), 7h (E11c), 7i (E13), 7j (E13b), 8 (mapa) y 8b (Fréchet).
+  \item \texttt{entregas/avance2/resultados/}: un CSV de resultados por experimento (\texttt{E8\_*} a \texttt{E13b\_*})
+        y la tabla de todas las corridas (\texttt{experimentos\_avance2.csv}).
+  \item \texttt{runs/} (no se sube): modelos (\texttt{.pt} y \texttt{.json}) y figuras (\texttt{runs/figs}).
+  \item \texttt{data/raw/e13/} (no se sube): Hansen y fuego MODIS 2021--22 en la grilla de 10\,m.
+  \item \texttt{data/processed/e13\_parches.npz} (no se sube): fracción de cada parche con pérdida o fuego.
+\end{itemize}
+
+\section{Glosario}
+\begin{description}[style=nextline, leftmargin=1.2cm]
+  \item[AUROC] Área bajo la curva ROC: probabilidad de que un positivo al azar tenga más puntaje que un negativo al azar.
+  \item[dNBR] Diferencia de NBR antes y después del incendio; mide severidad del quemado.
+  \item[Encogimiento duro] En MemAE, poner en cero los pesos de memoria menores que $\lambda$.
+  \item[Hansen GFC] Mapa global de pérdida de bosque (Universidad de Maryland), con el año de la pérdida.
+  \item[Latente] El código comprimido que el encoder entrega al decoder.
+  \item[Prior] Distribución que describe los latentes ``típicos''; permite generar muestras nuevas.
+  \item[Sonda lineal] Clasificador lineal entrenado sobre una representación fija, para medir qué información contiene.
+  \item[Straight-through] Truco para entrenar a través de una operación no derivable copiando el gradiente.
+\end{description}
+
+\section*{Referencias}
+\begin{itemize}
+  \item Gong, D. et al. (2019). \emph{Memorizing Normality to Detect Anomaly: Memory-augmented Deep Autoencoder for
+        Unsupervised Anomaly Detection}. ICCV.
+  \item van den Oord, A., Vinyals, O. y Kavukcuoglu, K. (2017). \emph{Neural Discrete Representation Learning}. NeurIPS.
+  \item Kingma, D. P. y Welling, M. (2014). \emph{Auto-Encoding Variational Bayes}. ICLR.
+  \item Hansen, M. C. et al. (2013). \emph{High-Resolution Global Maps of 21st-Century Forest Cover Change}. Science.
+  \item R\r{u}\v{z}i\v{c}ka, V. et al. (2022). \emph{RaV\AE{}n: unsupervised change detection of extreme events using ML on-board
+        satellites}. Scientific Reports.
+  \item Key, C. H. y Benson, N. C. (2006). \emph{Landscape Assessment (LA): Sampling and Analysis Methods} (FIREMON, dNBR).
+\end{itemize}
+
+\end{document}
