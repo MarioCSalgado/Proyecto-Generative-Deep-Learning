@@ -1,0 +1,9 @@
+alcance,grupo,n,con_foco,con_foco_1km
+toda la zona,fuego en ambas,1861,99.9462654486835,99.9462654486835
+toda la zona,fuego solo sin etiquetas (error NBR de T2),123,56.91056910569105,64.22764227642277
+toda la zona,fuego solo con etiquetas (sonda),107,97.19626168224299,98.13084112149532
+toda la zona,sin fuego en ambas,725,51.724137931034484,66.75862068965517
+fuera del incendio 2023 y quemas parciales,fuego en ambas,159,99.37106918238993,99.37106918238993
+fuera del incendio 2023 y quemas parciales,fuego solo sin etiquetas (error NBR de T2),107,50.467289719626166,58.87850467289719
+fuera del incendio 2023 y quemas parciales,fuego solo con etiquetas (sonda),37,91.8918918918919,94.5945945945946
+fuera del incendio 2023 y quemas parciales,sin fuego en ambas,675,48.148148148148145,64.29629629629629

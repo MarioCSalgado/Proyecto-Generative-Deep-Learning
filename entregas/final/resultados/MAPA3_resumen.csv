@@ -1,0 +1,11 @@
+pregunta,tres_capas,A2
+incendio 2023 marcado como fuego,98.90590809628009,100.0
+quema parcial con algún cambio,98.73417721518987,96.41350210970464
+tala 2022 con cambio sin firma de fuego,59.375,30.46875
+tala 2022 marcada como fuego (error),10.15625,33.59375
+incendio 2023 como fuego con el umbral p95 de sanos (descartado),52.005835156819835,
+sano normal marcado con cambio (falsa alarma),8.548707753479125,5.964214711729622
+bosque ralo marcado con cambio (falsa alarma),6.666666666666667,68.88888888888889
+bosque ralo reconocido como lugar atípico sin cambio,46.666666666666664,
+sano normal en ladera ≥ 30 % marcado con cambio,5.347593582887701,5.347593582887701
+sano normal en plano marcado con cambio,10.443037974683545,6.329113924050633

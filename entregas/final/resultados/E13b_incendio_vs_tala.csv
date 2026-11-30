@@ -1,0 +1,61 @@
+variante,corrida,tarea,puntaje,auroc
+MemAE N = 5000 (7h),E11c_MemAE_N5000,tala vs. sano sin pérdida,error NBR,0.6561544953256478
+MemAE N = 5000 (7h),E11c_MemAE_N5000,tala vs. sano sin pérdida,error total,0.5304263041893009
+MemAE N = 5000 (7h),E11c_MemAE_N5000,incendio 2023 vs. tala,error NBR,0.9792182489751188
+MemAE N = 5000 (7h),E11c_MemAE_N5000,incendio 2023 vs. tala,error total,0.897968502658603
+MemAE N = 5000 (7h),E11c_MemAE_N5000,incendio 2021-22 vs. tala,error NBR,0.8820422535211268
+MemAE N = 5000 (7h),E11c_MemAE_N5000,incendio 2021-22 vs. tala,error total,0.7178697183098591
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed1,tala vs. sano sin pérdida,error NBR,0.695720571245975
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed1,tala vs. sano sin pérdida,error total,0.5181443518586797
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed1,incendio 2023 vs. tala,error NBR,0.9746620935990583
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed1,incendio 2023 vs. tala,error total,0.855380119332711
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed1,incendio 2021-22 vs. tala,error NBR,0.8397887323943662
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed1,incendio 2021-22 vs. tala,error total,0.707306338028169
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed2,tala vs. sano sin pérdida,error NBR,0.7897319928881024
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed2,tala vs. sano sin pérdida,error total,0.5583577087890929
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed2,incendio 2023 vs. tala,error NBR,0.9756463855177173
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed2,incendio 2023 vs. tala,error total,0.8826663148922352
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed2,incendio 2021-22 vs. tala,error NBR,0.8538732394366196
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed2,incendio 2021-22 vs. tala,error total,0.707306338028169
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed3,tala vs. sano sin pérdida,error NBR,0.6850691115863301
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed3,tala vs. sano sin pérdida,error total,0.5526960483084663
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed3,incendio 2023 vs. tala,error NBR,0.9743779680967651
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed3,incendio 2023 vs. tala,error total,0.8240146933474044
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed3,incendio 2021-22 vs. tala,error NBR,0.8411091549295774
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed3,incendio 2021-22 vs. tala,error total,0.692781690140845
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed4,tala vs. sano sin pérdida,error NBR,0.8926087063392573
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed4,tala vs. sano sin pérdida,error total,0.6616932543486632
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed4,incendio 2023 vs. tala,error NBR,0.9832974794009011
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed4,incendio 2023 vs. tala,error total,0.8916162682144742
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed4,incendio 2021-22 vs. tala,error NBR,0.8952464788732395
+MemAE N = 5000 (7h),E11c_MemAE_N5000_seed4,incendio 2021-22 vs. tala,error total,0.7055457746478874
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas,tala vs. sano sin pérdida,error NBR,0.9045793083105965
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas,tala vs. sano sin pérdida,error total,0.6898213012806331
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas,incendio 2023 vs. tala,error NBR,0.9820595039980516
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas,incendio 2023 vs. tala,error total,0.9069793400170475
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas,incendio 2021-22 vs. tala,error NBR,0.8419894366197184
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas,incendio 2021-22 vs. tala,error total,0.7821302816901409
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed1,tala vs. sano sin pérdida,error NBR,0.7267408991470639
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed1,tala vs. sano sin pérdida,error total,0.5926717957541643
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed1,incendio 2023 vs. tala,error NBR,0.9900860494378374
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed1,incendio 2023 vs. tala,error total,0.919501156796688
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed1,incendio 2021-22 vs. tala,error NBR,0.8631161971830986
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed1,incendio 2021-22 vs. tala,error total,0.7491197183098592
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed2,tala vs. sano sin pérdida,error NBR,0.7905349490778295
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed2,tala vs. sano sin pérdida,error total,0.6331555358913223
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed2,incendio 2023 vs. tala,error NBR,0.9881174656005195
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed2,incendio 2023 vs. tala,error total,0.9337784632869262
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed2,incendio 2021-22 vs. tala,error NBR,0.9075704225352113
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed2,incendio 2021-22 vs. tala,error total,0.772007042253521
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed3,tala vs. sano sin pérdida,error NBR,0.8375242730378782
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed3,tala vs. sano sin pérdida,error total,0.7146965563011577
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed3,incendio 2023 vs. tala,error NBR,0.9836018995819296
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed3,incendio 2023 vs. tala,error total,0.928258310670942
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed3,incendio 2021-22 vs. tala,error NBR,0.9194542253521126
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed3,incendio 2021-22 vs. tala,error total,0.7605633802816901
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed4,tala vs. sano sin pérdida,error NBR,0.8231775762193873
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed4,tala vs. sano sin pérdida,error total,0.6662242214192662
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed4,incendio 2023 vs. tala,error NBR,0.9888277793562528
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed4,incendio 2023 vs. tala,error total,0.9268884198563137
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed4,incendio 2021-22 vs. tala,error NBR,0.8138204225352113
+MemAE sin talas (E13b),E13b_MemAE_N5000_sin_talas_seed4,incendio 2021-22 vs. tala,error total,0.7671654929577465

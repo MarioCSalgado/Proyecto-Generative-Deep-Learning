@@ -1,0 +1,43 @@
+pregunta,estrato,puntaje,auroc,ic_lo,ic_hi,n_pos,n_neg
+incendio 2023 vs. sano normal (val + test),todos,−NDVI una fecha,0.9964226312439005,0.9938152630533358,0.9985586843635489,1371,503
+incendio 2023 vs. sano normal (val + test),todos,MemAE una fecha (error NBR),0.999440265772252,0.9988848455583059,0.999830339625268,1371,503
+incendio 2023 vs. sano normal (val + test),todos,caída de NDVI (dos fechas),0.9938342229627342,0.9892896450617956,0.9976160542217156,1371,503
+incendio 2023 vs. sano normal (val + test),todos,caída de NBR corregida,0.9918911041410182,0.986456026786038,0.9965488614628785,1371,503
+incendio 2023 vs. sano normal (val + test),todos,T2: error NBR,0.9971462254916887,0.9945981296756297,0.9990980448454423,1371,503
+incendio 2023 vs. sano normal (val + test),todos,T2ns calibrado (capa de cambio),0.9965386383377343,0.9939629908368898,0.9985209458058361,1371,503
+incendio 2023 vs. sano normal (val + test),todos,KL de referencia (atipicidad),0.6068729852830501,0.5804664717747491,0.6346174412315313,1371,503
+incendio 2023 vs. sano normal (val + test),plantación,−NDVI una fecha,0.9949989246392359,0.991199856445816,0.9979479395828637,1173,329
+incendio 2023 vs. sano normal (val + test),plantación,MemAE una fecha (error NBR),0.9992148570806676,0.9983493212271032,0.9997978840009639,1173,329
+incendio 2023 vs. sano normal (val + test),plantación,caída de NDVI (dos fechas),0.9913608366565868,0.9849149558065594,0.9964013635056242,1173,329
+incendio 2023 vs. sano normal (val + test),plantación,caída de NBR corregida,0.9882409948253121,0.9800181127029906,0.9949160700357849,1173,329
+incendio 2023 vs. sano normal (val + test),plantación,T2: error NBR,0.995649323559211,0.9918734468810652,0.998574887864489,1173,329
+incendio 2023 vs. sano normal (val + test),plantación,T2ns calibrado (capa de cambio),0.9952373178688683,0.9914636437368658,0.9981576349318635,1173,329
+incendio 2023 vs. sano normal (val + test),plantación,KL de referencia (atipicidad),0.5539079646659774,0.5209477685616337,0.586771734595781,1173,329
+incendio 2023 vs. sano normal (val + test),mixto,−NDVI una fecha,1.0,0.9999999999999999,1.0,165,80
+incendio 2023 vs. sano normal (val + test),mixto,MemAE una fecha (error NBR),0.9998484848484849,0.9993181818181819,1.0,165,80
+incendio 2023 vs. sano normal (val + test),mixto,caída de NDVI (dos fechas),1.0,0.9999999999999999,1.0,165,80
+incendio 2023 vs. sano normal (val + test),mixto,caída de NBR corregida,1.0,0.9999999999999999,1.0,165,80
+incendio 2023 vs. sano normal (val + test),mixto,T2: error NBR,0.9998484848484849,0.9993181818181818,1.0,165,80
+incendio 2023 vs. sano normal (val + test),mixto,T2ns calibrado (capa de cambio),0.9998484848484849,0.9993162878787878,1.0,165,80
+incendio 2023 vs. sano normal (val + test),mixto,KL de referencia (atipicidad),0.6316666666666666,0.5567405303030302,0.6998484848484848,165,80
+incendio 2023 vs. sano normal (val + test),nativo,−NDVI una fecha,1.0,0.9999999999999999,1.0,33,94
+incendio 2023 vs. sano normal (val + test),nativo,MemAE una fecha (error NBR),1.0,0.9999999999999999,1.0,33,94
+incendio 2023 vs. sano normal (val + test),nativo,caída de NDVI (dos fechas),1.0,0.9999999999999999,1.0,33,94
+incendio 2023 vs. sano normal (val + test),nativo,caída de NBR corregida,1.0,0.9999999999999999,1.0,33,94
+incendio 2023 vs. sano normal (val + test),nativo,T2: error NBR,1.0,0.9999999999999999,1.0,33,94
+incendio 2023 vs. sano normal (val + test),nativo,T2ns calibrado (capa de cambio),0.9974210186976145,0.9909735654416506,1.0,33,94
+incendio 2023 vs. sano normal (val + test),nativo,KL de referencia (atipicidad),0.5167633784655061,0.398766924564797,0.6392649903288201,33,94
+"sano mixto vs. sano plantación (ideal 0,5)",mixto,−NDVI una fecha,0.5194528875379939,0.45067629179331303,0.5882636778115502,80,329
+"sano mixto vs. sano plantación (ideal 0,5)",mixto,MemAE una fecha (error NBR),0.5398176291793314,0.4666793313069909,0.6124297112462006,80,329
+"sano mixto vs. sano plantación (ideal 0,5)",mixto,caída de NDVI (dos fechas),0.5398176291793313,0.4771267097264437,0.6000531914893615,80,329
+"sano mixto vs. sano plantación (ideal 0,5)",mixto,caída de NBR corregida,0.5537613981762918,0.49167173252279633,0.6145592705167173,80,329
+"sano mixto vs. sano plantación (ideal 0,5)",mixto,T2: error NBR,0.5278115501519757,0.45402450607902733,0.5991375379939209,80,329
+"sano mixto vs. sano plantación (ideal 0,5)",mixto,T2ns calibrado (capa de cambio),0.6549012158054711,0.5990492021276594,0.710913753799392,80,329
+"sano mixto vs. sano plantación (ideal 0,5)",mixto,KL de referencia (atipicidad),0.4596504559270517,0.38573233282674774,0.5357161854103343,80,329
+"sano nativo vs. sano plantación (ideal 0,5)",nativo,−NDVI una fecha,0.5340813554937593,0.4795625040419065,0.5873528746038931,94,329
+"sano nativo vs. sano plantación (ideal 0,5)",nativo,MemAE una fecha (error NBR),0.45156179266636487,0.3855542262174222,0.5133245489232361,94,329
+"sano nativo vs. sano plantación (ideal 0,5)",nativo,caída de NDVI (dos fechas),0.6893390674513354,0.6385201771971805,0.7372304048373537,94,329
+"sano nativo vs. sano plantación (ideal 0,5)",nativo,caída de NBR corregida,0.7105024898143956,0.6586973743775464,0.7601063829787235,94,329
+"sano nativo vs. sano plantación (ideal 0,5)",nativo,T2: error NBR,0.40735950333053095,0.3417496604798551,0.46854022505335313,94,329
+"sano nativo vs. sano plantación (ideal 0,5)",nativo,T2ns calibrado (capa de cambio),0.7843885403867297,0.7379187415119964,0.8289804695078574,94,329
+"sano nativo vs. sano plantación (ideal 0,5)",nativo,KL de referencia (atipicidad),0.19022828687835477,0.14448522278988551,0.23841104572204613,94,329

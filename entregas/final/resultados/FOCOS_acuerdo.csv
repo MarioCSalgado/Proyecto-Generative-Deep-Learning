@@ -1,0 +1,19 @@
+alcance,referencia,capa,n,con_foco,exactitud_balanceada,sensibilidad,especificidad
+toda la zona,foco,sin etiquetas (error NBR de T2),2816,2409,83.42420876667451,80.1162308011623,86.73218673218673
+toda la zona,foco,con etiquetas (sonda),2816,2409,90.27240191623753,81.52760481527605,99.01719901719902
+toda la zona,foco,"sonda (probabilidad, AUROC × 100)",2816,2409,93.5484561885558,,
+toda la zona,foco ensanchado 1 km,sin etiquetas (error NBR de T2),2816,2528,80.5379746835443,76.70094936708861,84.375
+toda la zona,foco ensanchado 1 km,con etiquetas (sonda),2816,2528,88.34388185654008,77.72943037974683,98.95833333333334
+toda la zona,foco ensanchado 1 km,"sonda (probabilidad, AUROC × 100)",2816,2528,91.85099112165963,,
+fuera del incendio 2023 y quemas parciales,foco,sin etiquetas (error NBR de T2),978,571,61.93001630830002,37.127845884413304,86.73218673218673
+fuera del incendio 2023 y quemas parciales,foco,con etiquetas (sonda),978,571,66.32120896569234,33.62521891418564,99.01719901719902
+fuera del incendio 2023 y quemas parciales,foco,"sonda (probabilidad, AUROC × 100)",978,571,73.81506645954983,,
+fuera del incendio 2023 y quemas parciales,foco ensanchado 1 km,sin etiquetas (error NBR de T2),978,690,58.20199275362319,32.028985507246375,84.375
+fuera del incendio 2023 y quemas parciales,foco ensanchado 1 km,con etiquetas (sonda),978,690,63.46467391304348,27.97101449275362,98.95833333333334
+fuera del incendio 2023 y quemas parciales,foco ensanchado 1 km,"sonda (probabilidad, AUROC × 100)",978,690,70.95159017713367,,
+donde las capas no coinciden,foco,sin etiquetas (error NBR de T2),230,174,22.79351395730706,40.229885057471265,5.357142857142857
+donde las capas no coinciden,foco,con etiquetas (sonda),230,174,77.20648604269293,59.77011494252874,94.64285714285714
+donde las capas no coinciden,foco,"sonda (probabilidad, AUROC × 100)",230,174,88.72126436781609,,
+donde las capas no coinciden,foco ensanchado 1 km,sin etiquetas (error NBR de T2),230,184,23.641304347826086,42.934782608695656,4.3478260869565215
+donde las capas no coinciden,foco ensanchado 1 km,con etiquetas (sonda),230,184,76.3586956521739,57.065217391304344,95.65217391304348
+donde las capas no coinciden,foco ensanchado 1 km,"sonda (probabilidad, AUROC × 100)",230,184,89.43761814744802,,

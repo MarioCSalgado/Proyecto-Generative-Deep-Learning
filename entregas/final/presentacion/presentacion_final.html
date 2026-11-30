@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentación final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #f7f5ef;
+    --tinta: #1c2622;
+    --tinta-2: #4f5a55;
+    --tinta-3: #8a918d;
+    --teal: #18877a;
+    --teal-claro: #e2efe9;
+    --naranja: #e0612b;
+    --linea: #d9d6cc;
+    --blanco: #ffffff;
+  }
+  @page { size: 960px 540px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d9d6cc; font-family: "Inter", "Segoe UI", Arial, sans-serif; color: var(--tinta); }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide {
+    width: 960px; height: 540px; background: var(--fondo); position: relative; overflow: hidden;
+    margin: 24px auto; padding: 30px 46px 0 52px; page-break-after: always; break-after: page;
+  }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; width: 7px; height: 150px; background: var(--teal); }
+  @media print { html, body { background: var(--fondo); } .slide { margin: 0; } }
+  .kicker { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; color: var(--teal); text-transform: uppercase; }
+  h1 { font-size: 27px; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; margin-top: 6px; }
+  .sub { font-size: 12.5px; color: var(--tinta-2); margin-top: 5px; }
+  .pie { position: absolute; left: 52px; right: 46px; bottom: 14px; display: flex; justify-content: space-between;
+         font-size: 9.5px; color: var(--tinta-3); }
+  .clave { position: absolute; left: 52px; right: 46px; bottom: 36px; background: var(--teal-claro);
+           border-left: 4px solid var(--teal); padding: 9px 14px; font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+  .clave b { color: var(--teal); }
+  .fig { background: var(--blanco); border: 1px solid var(--linea); display: flex; align-items: center; justify-content: center; padding: 4px; }
+  .fig img { max-width: 100%; max-height: 100%; display: block; }
+  .nota { font-size: 9.5px; color: var(--tinta-2); line-height: 1.35; }
+  .num { font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+  .num.teal { color: var(--teal); } .num.naranja { color: var(--naranja); } .num.tinta { color: var(--tinta); }
+  .dato { border-top: 2px solid var(--tinta); padding-top: 6px; }
+  .dato.teal { border-color: var(--teal); } .dato.naranja { border-color: var(--naranja); }
+  .dato p { font-size: 10.5px; color: var(--tinta-2); margin-top: 4px; line-height: 1.3; }
+  ul.lista { list-style: none; }
+  ul.lista li { font-size: 11.5px; line-height: 1.38; padding-left: 13px; position: relative; margin-bottom: 5px; }
+  ul.lista li::before { content: ""; position: absolute; left: 0; top: 6px; width: 6px; height: 6px; background: var(--teal); }
+  ul.lista li b { font-weight: 700; }
+
+  /* Portada */
+  .portada { padding-top: 62px; }
+  .portada::before { height: 190px; }
+  .portada h1 { font-size: 36px; line-height: 1.08; max-width: 760px; margin-top: 12px; }
+  .portada .raya { width: 230px; height: 2px; background: var(--teal); margin: 18px 0 10px; }
+  .portada .bajada { font-size: 16px; font-weight: 500; }
+  .portada .tres { margin-top: 16px; max-width: 610px; }
+  .portada .tres p { font-size: 11.5px; line-height: 1.4; color: var(--tinta-2); margin-bottom: 5px; }
+  .portada .tres b { color: var(--tinta); }
+  .portada .autor { position: absolute; left: 52px; bottom: 30px; font-size: 11px; color: var(--tinta-2); line-height: 1.5; }
+  .portada .grande { position: absolute; right: 36px; bottom: -32px; font-size: 230px; font-weight: 800; color: #e0e7e2;
+                     letter-spacing: -.04em; line-height: 1; z-index: 0; }
+  .portada > *:not(.grande) { position: relative; z-index: 1; }
+  .portada > .autor { position: absolute; }
+
+  /* Cierre */
+  .cierre { display: flex; flex-direction: column; justify-content: center; padding-top: 0; padding-bottom: 74px; }
+  .cierre h1 { font-size: 66px; line-height: 1; margin-top: 10px; }
+  .cierre .resumen { display: grid; grid-template-columns: repeat(3, 176px); gap: 26px; margin-top: 30px; }
+  .cierre .grande { font-size: 190px; bottom: -26px; }
+  .cierre .resumen .dato p { font-size: 11px; }
+  .cierre .repo { margin-top: 26px; display: inline-flex; align-items: center; gap: 12px; align-self: flex-start;
+                  background: var(--blanco); border: 1px solid var(--linea); border-left: 4px solid var(--teal); padding: 9px 14px; }
+  .cierre .repo span { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+  .cierre .repo code { font-family: "Consolas", "Courier New", monospace; font-size: 12.5px; color: var(--tinta); }
+
+  /* Pipeline */
+  .flujo { display: flex; gap: 0; margin-top: 16px; align-items: stretch; }
+  .paso { flex: 1; background: var(--blanco); border: 1px solid var(--linea); border-top: 3px solid var(--teal); padding: 8px 9px; }
+  .paso h3 { font-size: 11.5px; font-weight: 700; margin-bottom: 4px; }
+  .paso p { font-size: 9.6px; color: var(--tinta-2); line-height: 1.35; }
+  .flecha { width: 16px; display: flex; align-items: center; justify-content: center; color: var(--teal); font-weight: 800; font-size: 14px; }
+
+  /* Arquitectura */
+  .arq { display: flex; align-items: stretch; margin-top: 12px; }
+  .bloque { background: var(--blanco); border: 1px solid var(--linea); padding: 6px 8px; font-size: 9.6px; line-height: 1.3; color: var(--tinta-2); text-align: center; display: flex; flex-direction: column; justify-content: center; }
+  .bloque b { display: block; color: var(--tinta); font-size: 11px; margin-bottom: 2px; }
+  .bloque.mem { background: var(--teal-claro); border-color: var(--teal); }
+  .bloque.mem b { color: var(--teal); }
+  .bloque.io { background: transparent; border: 1px dashed var(--tinta-3); }
+  .formula { font-family: "Cambria Math", "Times New Roman", serif; font-size: 12.5px; background: var(--blanco); border: 1px solid var(--linea); padding: 5px 10px; margin-top: 5px; }
+  .formula small { font-family: "Inter", sans-serif; font-size: 9.3px; color: var(--tinta-2); display: block; margin-top: 2px; }
+  .cols { display: grid; gap: 16px; }
+  h4 { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin-bottom: 5px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Portada y problema (30 s) -->
+<section class="slide portada">
+  <div class="grande">03</div>
+  <div class="kicker">Generative Deep Learning · Entrega final</div>
+  <h1>Detección generativa de degradación del terreno forestal con Sentinel-2</h1>
+  <div class="raya"></div>
+  <div class="bajada">Modelos entrenados solo con bosque sano, aplicados a los incendios de 2023</div>
+  <div class="tres">
+    <p><b>Problema.</b> La temporada 2022-23 quemó 431.657 ha. Para restaurar hay que saber dónde se degradó el terreno, qué lo causó y si se recupera, y no hay etiquetas de daño a 10 m.</p>
+    <p><b>Modelo.</b> Autoencoders generativos (VAE, MemAE y un VAE condicional temporal) entrenados solo con bosque sano de Sentinel-2: lo que no saben reconstruir es anomalía.</p>
+    <p><b>Resultado.</b> Detectan el incendio igual que el mejor índice (AUROC 0,994; 0,997 en otra zona sin reentrenar), separan la causa sin etiquetas y miden la degradación 2022–2026.</p>
+  </div>
+  <div class="autor">Mario César Salgado Orellana<br>Universidad de Concepción · 30 de noviembre de 2026</div>
+</section>
+
+<!-- 2. Dataset y pipeline (45 s) -->
+<section class="slide">
+  <div class="kicker">01 · Datos y preprocesamiento</div>
+  <h1>De Sentinel-2 a parches de bosque sano</h1>
+  <div class="sub">Zona piloto en el Biobío (~70 × 90 km) y una segunda zona en la Araucanía; incendios de febrero de 2023</div>
+  <div class="flujo">
+    <div class="paso"><h3>Earth Engine</h3><p>Sentinel-2 L2A, mediana por estación, máscara de nubes SCL. 9 fechas: otoño 2022 a otoño 2026.</p></div>
+    <div class="flecha">→</div>
+    <div class="paso"><h3>4 canales a 10 m</h3><p>NDVI (vegetación), NBR (quemado), BSI (suelo desnudo) y pendiente (GLO-30).</p></div>
+    <div class="flecha">→</div>
+    <div class="paso"><h3>Parches 64 × 64</h3><p>640 m con ≥ 80 % de árboles (plantación y nativo): 29.656 muestras en 6.814 lugares.</p></div>
+    <div class="flecha">→</div>
+    <div class="paso"><h3>División espacial</h3><p>Bloques de 5 km: 70 / 15 / 15. Los parches cercanos quedan en el mismo grupo.</p></div>
+    <div class="flecha">→</div>
+    <div class="paso"><h3>Normalización</h3><p>Media y desviación por canal, solo del train: los índices van de −1 a 1 y la pendiente hasta 35°.</p></div>
+  </div>
+  <div class="cols" style="grid-template-columns: 1.55fr 1fr; margin-top: 12px;">
+    <div class="fig" style="height:205px"><img src="figuras/02_parches_ejemplo.png" alt="Un parche sano y uno quemado en sus 4 canales"></div>
+    <div style="display:flex; flex-direction:column; gap:9px;">
+      <div class="dato teal"><div class="num teal">8.140</div><p>parches sanos de verano para entrenar (sin talas ni quemas recientes)</p></div>
+      <div class="dato naranja"><div class="num naranja">564 / 312</div><p>sanos / quemados en test; etiquetas dNBR y MODIS (otro satélite), talas de Hansen</p></div>
+      <div class="dato"><div class="num tinta">6.251</div><p>lugares de la segunda zona (30 % bosque nativo), solo para probar sin reentrenar</p></div>
+    </div>
+  </div>
+  <div class="clave">El modelo <b>nunca ve un parche dañado al entrenar</b>: aprende qué es "bosque sano" y todo lo demás aparece como error de reconstrucción.</div>
+  <div class="pie"><span>Generative Deep Learning · Entrega final · M. Salgado</span><span>02 / 08</span></div>
+</section>
+
+<!-- 3. Arquitectura y entrenamiento (60 s) -->
+<section class="slide">
+  <div class="kicker">02 · Arquitectura y entrenamiento</div>
+  <h1>Del VAE al autoencoder con memoria y al modelo temporal</h1>
+  <div class="arq">
+    <div class="bloque io" style="width:70px"><b>x</b>4 × 64 × 64</div>
+    <div class="flecha">→</div>
+    <div class="bloque" style="width:178px"><b>Encoder</b>4 × [conv 4×4, paso 2 · BatchNorm · LeakyReLU]<br>32 → 64 → 128 → 256 canales</div>
+    <div class="flecha">→</div>
+    <div class="bloque" style="width:96px"><b>Grilla</b>conv 1×1<br>4 × 4 × 64</div>
+    <div class="flecha">→</div>
+    <div class="bloque mem" style="width:168px"><b>Memoria</b>5.000 prototipos aprendidos de lo sano; cada celda = mezcla rala (softmax + umbral)</div>
+    <div class="flecha">→</div>
+    <div class="bloque" style="width:168px"><b>Decoder</b>4 × [conv. transpuesta 4×4, paso 2 · BatchNorm · ReLU]</div>
+    <div class="flecha">→</div>
+    <div class="bloque io" style="width:70px"><b>x̂</b>4 × 64 × 64</div>
+  </div>
+  <div class="nota" style="margin-top:5px">Avance 1: VAE con la misma columna y un vector de 64 (μ, σ). Modelo temporal (CVAE): la misma columna recibe además la fecha previa, con un prior condicional.</div>
+  <div class="cols" style="grid-template-columns: 1.15fr 1fr 0.95fr; margin-top: 8px;">
+    <div>
+      <h4>Pérdida</h4>
+      <div class="formula">VAE: ℒ = MSE(x, x̂) + β · KL(q(z|x) ‖ 𝒩(0, I)) / D<small>β = 0,1 elegido por validación; D = 16.384 valores por parche</small></div>
+      <div class="formula">MemAE: ℒ = MSE(x, x̂) + α · H(w)<small>H = entropía de los pesos de la memoria; α = 0,0002</small></div>
+      <div class="formula">CVAE: ℒ = MSE(x<sub>t</sub>, x̂<sub>t</sub>) + β · KL(q(z|x<sub>t</sub>, x<sub>prev</sub>) ‖ p(z|x<sub>prev</sub>, estación))<small>β = 1 con 10 épocas de calentamiento; puntaje = KL o error NBR</small></div>
+    </div>
+    <div>
+      <h4>Por qué</h4>
+      <ul class="lista">
+        <li><b>Grilla 4 × 4</b> en vez de vector: conserva dónde está el daño.</li>
+        <li><b>Memoria:</b> obliga a reconstruir con piezas de lo sano.</li>
+        <li><b>Sin talas en el train:</b> la tala no cuenta como "sano".</li>
+        <li><b>Prior condicional:</b> aprende la transición sana entre dos fechas del mismo lugar.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Entrenamiento</h4>
+      <ul class="lista">
+        <li>AdamW, lr 10⁻³, lote 64, 50 épocas; época elegida con la validación sana; 5 semillas.</li>
+        <li>RTX 3060 Laptop (6 GB), 16 GB RAM · PyTorch.</li>
+        <li>MemAE 1,7 M parámetros, 3,6 min; difusión (UNet 12,8 M) ~2 h.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="clave">Todo se elige con validación; <b>el test solo se usa para reportar</b>, siempre contra índices sin aprendizaje.</div>
+  <div class="pie"><span>Generative Deep Learning · Entrega final · M. Salgado</span><span>03 / 08</span></div>
+</section>
+
+<!-- 4. Resultados cuantitativos (45 s) -->
+<section class="slide">
+  <div class="kicker">03 · Resultados cuantitativos</div>
+  <h1>Detecta como el mejor índice, también en otra zona</h1>
+  <div class="cols" style="grid-template-columns: 1.08fr 1fr; margin-top: 10px; height: 240px;">
+    <div class="fig"><img src="figuras/ppt_final_auroc.png" alt="AUROC en test"></div>
+    <div class="fig"><img src="figuras/ppt_final_fd_epocas.png" alt="Fréchet por época"></div>
+  </div>
+  <div class="cols" style="grid-template-columns: 1fr 1fr 1fr 1fr; margin-top: 10px;">
+    <div class="dato teal"><div class="num teal">0,994</div><p>AUROC del MemAE (MODIS 0,976); índice −NDVI 0,986 / 0,957</p></div>
+    <div class="dato teal"><div class="num teal">0,997</div><p>en la segunda zona, sin reentrenar (MODIS 0,981; −NDVI 0,991 / 0,958)</p></div>
+    <div class="dato"><div class="num tinta">607</div><p>Fréchet de las reconstrucciones sanas (piso real contra real: 562)</p></div>
+    <div class="dato naranja"><div class="num naranja">803 / 951</div><p>Fréchet de las muestras: prior transformer / difusión (VAE: 4.246)</p></div>
+  </div>
+  <div class="clave">Para detectar, el modelo rinde <b>igual que un índice simple</b> (diferencia &lt; 0,03). La pérdida baja sin sobreajuste y la detección ya se alcanza en la época 3.</div>
+  <div class="pie"><span>Generative Deep Learning · Entrega final · M. Salgado</span><span>04 / 08</span></div>
+</section>
+
+<!-- 5. Resultados cualitativos (45 s) -->
+<section class="slide">
+  <div class="kicker">04 · Resultados cualitativos</div>
+  <h1>Cómo aprende y qué genera</h1>
+  <div class="cols" style="grid-template-columns: 1.3fr 1fr; margin-top: 10px; height: 300px;">
+    <div class="fig"><img src="figuras/ppt_final_progresion.png" alt="Progresión de reconstrucciones por época"></div>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <div class="fig" style="height:190px"><img src="figuras/ppt_final_real_vs_generado.png" alt="Parches reales contra generados por difusión"></div>
+      <ul class="lista">
+        <li><b>Época 1:</b> parches lisos con un tablero de ajedrez (convolución transpuesta); <b>época 5:</b> aparecen caminos y bordes de rodal.</li>
+        <li><b>Real contra generado (difusión):</b> caminos y claros nítidos, pero le falta el suelo desnudo (5,5 % contra 12,8 % real).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="clave">Real contra reconstruido: lo sano vuelve con detalle; <b>lo quemado vuelve más verde de lo que es</b>, y esa diferencia es el puntaje.</div>
+  <div class="pie"><span>Generative Deep Learning · Entrega final · M. Salgado</span><span>05 / 08</span></div>
+</section>
+
+<!-- 6. Análisis crítico (45 s) -->
+<section class="slide">
+  <div class="kicker">05 · Análisis crítico y fallos</div>
+  <h1>Tres fallos y su causa</h1>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; margin-top: 8px; height: 188px;">
+    <div class="fig"><img src="figuras/ppt_final_precision_recall.png" alt="Precisión y recall generativos"></div>
+    <div class="fig"><img src="figuras/ppt_final_memoria.png" alt="Uso de la memoria"></div>
+  </div>
+  <div class="cols" style="grid-template-columns: 1fr 1fr 1fr; margin-top: 9px;">
+    <ul class="lista"><li><b>Colapso hacia la media (VAE).</b> Precisión 1, recall 0 y 0 % de suelo desnudo en las muestras: con β bajo, el prior 𝒩(0, I) no calza con lo que usa el encoder. β = 4 recupera la variedad (recall 0,50), pero detecta peor.</li></ul>
+    <ul class="lista"><li><b>Reconstruye lo quemado.</b> El 87,8 % de las celdas quemadas usa prototipos de caminos y claros: detecta por contraste. Y la verosimilitud detecta al revés (AUROC 0,13): lo quemado es homogéneo y parece "más probable".</li></ul>
+    <ul class="lista"><li><b>El cambio de un año confunde al bosque nativo.</b> Marca el 15–31 % del nativo sano por un cambio pasajero de otoño 2023; exigir 4 años de persistencia lo baja a 0–0,1 %. <b>Límites:</b> pino y eucalipto sin separar, suelo no medido, 6 GB de GPU.</li></ul>
+  </div>
+  <div class="clave">β bajo detecta mejor y β alto genera mejor: <b>en este problema, detectar y generar piden cosas opuestas</b>.</div>
+  <div class="pie"><span>Generative Deep Learning · Entrega final · M. Salgado</span><span>06 / 08</span></div>
+</section>
+
+<!-- 7. Conclusiones y trabajo futuro (30 s) -->
+<section class="slide">
+  <div class="kicker">06 · Conclusiones y trabajo futuro</div>
+  <h1>Del daño a la degradación</h1>
+  <div class="cols" style="grid-template-columns: 1.25fr 1fr; margin-top: 10px;">
+    <div class="fig" style="height:262px"><img src="figuras/ppt_final_degradacion.png" alt="Mapa de degradación 2022-2026 en las dos zonas"></div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="dato teal"><div class="num teal">0,985</div><p>separa incendio de tala sin etiquetas en el mapa (otra zona: 0,954; índices de cambio: 0,53–0,94)</p></div>
+      <div class="dato naranja"><div class="num naranja">18,5 %</div><p>de la zona piloto degradado 2022–2026 (51.405 ha): el 23,8 % de la plantación y el 1,7 % del nativo</p></div>
+      <div class="dato"><div class="num tinta">4,7 %</div><p>de lo quemado sigue degradado sin recuperarse; la erosión estimada bajó 74 % en tres años</p></div>
+    </div>
+  </div>
+  <div class="nota" style="margin-top:8px"><b>Trabajo futuro:</b> validar en terreno y medir el suelo (erosión, carbono) · separar la cosecha planificada de la pérdida · otras temporadas y regiones · difusión condicionada a la fecha previa para un contrafactual sano.</div>
+  <div class="clave">No reemplaza al índice para decir dónde: <b>aporta qué lo causó, sin etiquetas</b>. Y la degradación se mide con persistencia, no con el cambio de un año.</div>
+  <div class="pie"><span>Generative Deep Learning · Entrega final · M. Salgado</span><span>07 / 08</span></div>
+</section>
+
+<!-- Cierre -->
+<section class="slide portada cierre">
+  <div class="grande">03</div>
+  <div class="kicker">Gracias</div>
+  <h1>¿Preguntas?</h1>
+  <div class="resumen">
+    <div class="dato teal"><div class="num teal">0,994</div><p>detecta el incendio como el mejor índice, y 0,997 en otra zona sin reentrenar</p></div>
+    <div class="dato teal"><div class="num teal">0,985</div><p>separa incendio de tala sin etiquetas: el aporte propio del modelo</p></div>
+    <div class="dato naranja"><div class="num naranja">18,5 %</div><p>del terreno forestal degradado 2022–2026, casi todo plantación</p></div>
+  </div>
+  <div class="repo"><span>Código, informe y resultados</span><code>github.com/MarioCSalgado/Proyecto-Generative-Deep-Learning</code></div>
+  <div class="autor">Mario César Salgado Orellana<br>Universidad de Concepción · 30 de noviembre de 2026</div>
+</section>
+
+</body>
+</html>

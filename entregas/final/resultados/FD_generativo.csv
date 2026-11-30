@@ -1,0 +1,13 @@
+conjunto,beta,FD
+real sano (test): piso,,562.2745182397839
+real quemado (test): referencia,,33682.30735245116
+reconstrucción,0.1,626.3339993852069
+muestra del prior,0.1,4261.191278077254
+reconstrucción,0.5,601.8245356624818
+muestra del prior,0.5,2639.9122306271593
+reconstrucción,1.0,603.1273596592299
+muestra del prior,1.0,2279.784661840557
+reconstrucción,2.0,590.9370215695141
+muestra del prior,2.0,1922.106798606659
+reconstrucción,4.0,638.5592260810914
+muestra del prior,4.0,1498.1360825987922

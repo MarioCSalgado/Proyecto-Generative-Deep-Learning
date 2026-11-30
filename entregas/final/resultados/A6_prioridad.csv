@@ -1,0 +1,5 @@
+prioridad,parches,hectareas,por_sin_cubierta_verde,por_recuperacion_incompleta,NBR_verano_25_26,NDVI_verano_25_26,pendiente_media
+baja: recuperándose,1218,49889.28,0,0,0.42246494,0.6668078,15.628409
+media: pendiente < 30 %,105,4300.8,56,49,0.20734411,0.46950465,11.204801
+alta: pendiente ≥ 30 %,48,1966.08,6,42,0.3341047,0.60847425,20.463175
+requemado después de 2023,17,696.32,10,0,0.11743719,0.39718542,10.399365

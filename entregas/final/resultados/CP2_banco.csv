@@ -1,0 +1,191 @@
+pregunta,puntaje,auroc,ic_lo,ic_hi,n_pos,n_neg
+"1. incendio vs. sano (MODIS, test)",MemAE: distancia L2 por celda,0.9938485147999792,0.9897212974041515,0.9969573124208847,409,564
+"1. incendio vs. sano (MODIS, test)",VAE: distancia L2 (μ),0.9992543654303006,0.9978188021293936,0.9999696544070471,409,564
+"1. incendio vs. sano (MODIS, test)",Base: caída de NDVI medio,0.9989335691619414,0.9975504603859959,0.9998742825434808,409,564
+"1. incendio vs. sano (MODIS, test)",Base: caída de NBR medio (dNBR),0.9978281225615149,0.9954264856335293,0.9995535946522396,409,564
+"1. incendio vs. sano (MODIS, test)",Base: cambio por píxel (3 índices),0.9962804973209177,0.9923344864658655,0.9987906197437099,409,564
+"1. incendio vs. sano (MODIS, test)",Una fecha: MemAE error NBR posterior,0.9758839237718705,0.9668625041183304,0.9836922783471188,409,564
+"1. incendio vs. sano (MODIS, test)",Una fecha: −NDVI medio posterior,0.9574814891882988,0.9453602672146214,0.9682505982416897,409,564
+"1. incendio vs. sano (MODIS, test)",Base: caída de NDVI corregida por estación,0.9989335691619414,0.9975504603859959,0.9998742825434808,409,564
+"1. incendio vs. sano (MODIS, test)",Base: caída de NBR corregida por estación,0.9978281225615149,0.9954264856335293,0.9995535946522396,409,564
+"1. incendio vs. sano (MODIS, test)","Base: forma del cambio (NBR − NDVI, corregidas)",0.5869487939794343,0.5413153080511194,0.6273692321697967,409,564
+"1. incendio vs. sano (MODIS, test)",T1c sin condición: error NBR,0.9732438571849693,0.9633161880733149,0.9818289505626939,409,564
+"1. incendio vs. sano (MODIS, test)",T1c sin condición: error total,0.9498474050182941,0.9363948785309265,0.9624885120255249,409,564
+"1. incendio vs. sano (MODIS, test)",T1 contexto + estación: error NBR,0.9776526383325531,0.969225125283948,0.9848058532313722,409,564
+"1. incendio vs. sano (MODIS, test)",T1 contexto + estación: error total,0.9380603096984514,0.9226120185888432,0.9520631751894431,409,564
+"1. incendio vs. sano (MODIS, test)",T2 CVAE: error NBR,0.9827420277792228,0.9757395654511087,0.9889156219112522,409,564
+"1. incendio vs. sano (MODIS, test)",T2 CVAE: error total,0.9468648667394961,0.9329221505488217,0.9600919688220708,409,564
+"1. incendio vs. sano (MODIS, test)",T2 CVAE: KL condicional,0.9981575889992891,0.9963020643673377,0.9995145788898716,409,564
+"1. incendio vs. sano (MODIS, test)",T2 CVAE: error vs. esperado NBR,0.993558064124573,0.9893437115261232,0.9968356049177199,409,564
+"1. incendio vs. sano (MODIS, test)",T2 CVAE: error vs. esperado total,0.9962761622362101,0.9936738108862647,0.9982794048795713,409,564
+2. tala ampliada vs. sano (val + test),MemAE: distancia L2 por celda,0.9000570794696995,0.8793875803689702,0.9209637814610191,57,1629
+2. tala ampliada vs. sano (val + test),VAE: distancia L2 (μ),0.9106329359309877,0.893141040138714,0.92733756582986,57,1629
+2. tala ampliada vs. sano (val + test),Base: caída de NDVI medio,0.871614272021367,0.8186902954131798,0.9153559928058327,57,1629
+2. tala ampliada vs. sano (val + test),Base: caída de NBR medio (dNBR),0.8549750681184238,0.7992140803205067,0.9042701905161922,57,1629
+2. tala ampliada vs. sano (val + test),Base: cambio por píxel (3 índices),0.9158670156053117,0.8977943631331243,0.9330557440255026,57,1629
+2. tala ampliada vs. sano (val + test),Una fecha: MemAE error NBR posterior,0.8678017942338966,0.8379115375916772,0.8967841642165574,57,1629
+2. tala ampliada vs. sano (val + test),Una fecha: −NDVI medio posterior,0.8575382593992655,0.8254612128848825,0.8874839800544947,57,1629
+2. tala ampliada vs. sano (val + test),Base: caída de NDVI corregida por estación,0.871614272021367,0.8186902954131798,0.9153559928058327,57,1629
+2. tala ampliada vs. sano (val + test),Base: caída de NBR corregida por estación,0.8549750681184238,0.7992140803205067,0.9042701905161922,57,1629
+2. tala ampliada vs. sano (val + test),"Base: forma del cambio (NBR − NDVI, corregidas)",0.38116162105693946,0.286819758112285,0.47319795806274423,57,1629
+2. tala ampliada vs. sano (val + test),T1c sin condición: error NBR,0.8195750271935209,0.7860128374958267,0.8508893089076282,57,1629
+2. tala ampliada vs. sano (val + test),T1c sin condición: error total,0.7829903180295735,0.7323901758693848,0.8278717435085565,57,1629
+2. tala ampliada vs. sano (val + test),T1 contexto + estación: error NBR,0.8394451444756766,0.8039024048765252,0.8708191980872992,57,1629
+2. tala ampliada vs. sano (val + test),T1 contexto + estación: error total,0.8046482073815601,0.7574378318417284,0.845928779899411,57,1629
+2. tala ampliada vs. sano (val + test),T2 CVAE: error NBR,0.8622123140878594,0.830719255166769,0.8916402808740695,57,1629
+2. tala ampliada vs. sano (val + test),T2 CVAE: error total,0.834006440287336,0.7931423863526219,0.8702470571763972,57,1629
+2. tala ampliada vs. sano (val + test),T2 CVAE: KL condicional,0.9345632343596868,0.9184625160199456,0.9491710014754504,57,1629
+2. tala ampliada vs. sano (val + test),T2 CVAE: error vs. esperado NBR,0.9223826909200563,0.9064413643070228,0.937083616038254,57,1629
+2. tala ampliada vs. sano (val + test),T2 CVAE: error vs. esperado total,0.9247951062432016,0.9087264277944709,0.9395296867090993,57,1629
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,MemAE: distancia L2 por celda,0.8369452288347807,0.810903534418456,0.8614400740582875,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,VAE: distancia L2 (μ),0.7927966327454846,0.7639800002663967,0.8212687809686183,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,Base: caída de NDVI medio,0.07718178912035803,0.06156744498907774,0.09402921706004581,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,Base: caída de NBR medio (dNBR),0.07882012893601152,0.06375189807661567,0.09486062456710535,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,Base: cambio por píxel (3 índices),0.8734981885023178,0.8513284871330385,0.8958851696947093,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,Una fecha: MemAE error NBR posterior,0.5000000000000001,0.4658782850045287,0.5340857514385423,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,Una fecha: −NDVI medio posterior,0.5000000000000001,0.46620087478022276,0.5351999557115457,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,Base: caída de NDVI corregida por estación,0.4788647503862752,0.4439239071074644,0.5146852855772818,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,Base: caída de NBR corregida por estación,0.4772497202834461,0.44211174343332094,0.5113743906175076,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,"Base: forma del cambio (NBR − NDVI, corregidas)",0.4577428206084501,0.4229965301827482,0.4933113611540306,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T1c sin condición: error NBR,0.5000000000000001,0.4663096395652405,0.5345806249667003,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T1c sin condición: error total,0.5000000000000001,0.46509012533965577,0.5345541934173371,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T1 contexto + estación: error NBR,0.5006493420001066,0.4659800568756993,0.5360430596995044,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T1 contexto + estación: error total,0.501794847887474,0.46782077494805263,0.5368515737386115,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2 CVAE: error NBR,0.5018847567797965,0.4670357371197187,0.5374360647876818,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2 CVAE: error total,0.5032949944056689,0.469244831903671,0.5387045294101976,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2 CVAE: KL condicional,0.560458735148383,0.5260699990676115,0.5934315726730246,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2 CVAE: error vs. esperado NBR,0.5218778304651287,0.4878250872449251,0.5565694263146678,548,548
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2 CVAE: error vs. esperado total,0.5163134690180617,0.48217065040758694,0.5504504602003304,548,548
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,MemAE: distancia L2 por celda,0.8177236483759484,0.7910165881519015,0.8432369619703646,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,VAE: distancia L2 (μ),0.7659683431180028,0.7335202086491729,0.7954661538618072,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,Base: caída de NDVI medio,0.20167950374598523,0.17571612927294988,0.22936469175747587,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,Base: caída de NBR medio (dNBR),0.11788067790631816,0.09526393170741633,0.14166980386570752,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,Base: cambio por píxel (3 índices),0.8429704696302175,0.8165377023493382,0.8684801372906131,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,Una fecha: MemAE error NBR posterior,0.5000000000000001,0.46580626863241864,0.5341845741379486,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,Una fecha: −NDVI medio posterior,0.5000000000000001,0.46587465109259313,0.5354269473527128,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,Base: caída de NDVI corregida por estación,0.5875346363731945,0.5531190541599259,0.6210354283039794,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,Base: caída de NBR corregida por estación,0.4420228659415497,0.40682417101635077,0.4779276850184332,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,"Base: forma del cambio (NBR − NDVI, corregidas)",0.223904439221432,0.19793843628433538,0.2530358759907613,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T1c sin condición: error NBR,0.5000000000000001,0.46459815023961426,0.5337924242578403,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T1c sin condición: error total,0.5000000000000001,0.46478769641409673,0.5342885256521135,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T1 contexto + estación: error NBR,0.4989638764248818,0.4638810882858684,0.5325196965226269,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T1 contexto + estación: error total,0.49929624994488697,0.4647073586819016,0.5334110002068855,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2 CVAE: error NBR,0.4948431230901241,0.4602642369484041,0.5296172786748471,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2 CVAE: error total,0.4904680022655664,0.45594160061590844,0.524163300536885,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2 CVAE: KL condicional,0.5337443911968499,0.49911268140641485,0.5681764225077922,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2 CVAE: error vs. esperado NBR,0.5256114146563156,0.4898503132111692,0.5603108709882008,543,543
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2 CVAE: error vs. esperado total,0.511855220807939,0.4774311596783439,0.5464948159905578,543,543
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,MemAE: distancia L2 por celda,0.4243466620491235,0.39058362525973683,0.4580489270872183,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,VAE: distancia L2 (μ),0.41599512494006075,0.3817197739623848,0.45035530662262235,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,Base: caída de NDVI medio,0.009270605786136712,0.005214549256753159,0.014452188449038342,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,Base: caída de NBR medio (dNBR),0.009027518780968614,0.005230866055730193,0.01335330198731952,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,Base: cambio por píxel (3 índices),0.43655762161010175,0.4034867167936491,0.4708106618626458,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,Una fecha: MemAE error NBR posterior,0.7636028824124886,0.7356310605253343,0.7929249194149927,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,Una fecha: −NDVI medio posterior,0.32851377271032023,0.29477454512760404,0.3624260749107571,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,Base: caída de NDVI corregida por estación,0.5675848473546805,0.533023369652086,0.6009724312696468,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,Base: caída de NBR corregida por estación,0.5359036176674303,0.5004464642495604,0.5706594817251852,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,"Base: forma del cambio (NBR − NDVI, corregidas)",0.39182295274122225,0.3584057321913794,0.4260694995737653,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T1c sin condición: error NBR,0.6687823006020567,0.6383980066865578,0.7001125526133517,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T1c sin condición: error total,0.6149834834034845,0.5816421859182694,0.6478587531301614,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T1 contexto + estación: error NBR,0.6144606798444243,0.5819708528690926,0.6483470916138313,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T1 contexto + estación: error total,0.5809346528850764,0.5469981252330972,0.615004378896052,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2 CVAE: error NBR,0.5751172145559167,0.5415982637593905,0.609717486280569,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2 CVAE: error total,0.5596828547072301,0.5251003982630934,0.5938345809579625,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2 CVAE: KL condicional,0.47539493313442377,0.4411967539559912,0.5101139178965315,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2 CVAE: error vs. esperado NBR,0.5996290425701956,0.5660397463903244,0.6325938881932974,548,548
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2 CVAE: error vs. esperado total,0.5996690020778943,0.5668089669135277,0.6332989237572593,548,548
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,MemAE: distancia L2 por celda,0.5565865917808777,0.5216887288069487,0.5909485872429616,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,VAE: distancia L2 (μ),0.5489250429881058,0.5146503803641864,0.5843400350687981,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,Base: caída de NDVI medio,0.0375412499279292,0.02495429864099929,0.050912161818422286,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,Base: caída de NBR medio (dNBR),0.027183405743278752,0.015895763594246534,0.03924966677858835,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,Base: cambio por píxel (3 índices),0.5806633225820674,0.5476968719581887,0.6148764282734552,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,Una fecha: MemAE error NBR posterior,0.7565092640639784,0.7284193773762164,0.7844564505899628,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,Una fecha: −NDVI medio posterior,0.30148313204385974,0.26985270426557323,0.33476610061421264,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,Base: caída de NDVI corregida por estación,0.531658577780491,0.4984939748820583,0.5657421256304074,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,Base: caída de NBR corregida por estación,0.38595009649006784,0.3541094763760433,0.41995131406245223,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,"Base: forma del cambio (NBR − NDVI, corregidas)",0.1823747070534409,0.15744592995058487,0.20804903526890034,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T1c sin condición: error NBR,0.6624339916363969,0.629941597224342,0.6945704411410586,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T1c sin condición: error total,0.6217826751998481,0.589180902767179,0.6546688304861131,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T1 contexto + estación: error NBR,0.6079518668877968,0.5742188374388245,0.6413881342653359,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T1 contexto + estación: error total,0.5812093647935045,0.5476363324956163,0.6147232142554325,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2 CVAE: error NBR,0.5460998680680619,0.5125331949574189,0.579759130944992,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2 CVAE: error total,0.5524794047122425,0.5187017761633921,0.5862984951619303,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2 CVAE: KL condicional,0.43926891391864986,0.4056424644479038,0.47327784730489164,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2 CVAE: error vs. esperado NBR,0.5518790974363149,0.5176352980678246,0.5860273394178036,543,543
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2 CVAE: error vs. esperado total,0.5562203025955659,0.5216658357328666,0.5907065141818356,543,543
+4. causa: incendio vs. tala a igual caída de NDVI,MemAE: distancia L2 por celda,0.5712176886642171,0.5250698264692764,0.6189073086807843,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,VAE: distancia L2 (μ),0.4700303731866358,0.42366161508888933,0.5180648775514538,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,Base: caída de NDVI medio,0.5162273528599648,0.4684766678702661,0.5644639026358829,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,Base: caída de NBR medio (dNBR),0.6688154457212039,0.6248322040738302,0.7121731696438053,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,Base: cambio por píxel (3 índices),0.5780675856502624,0.5324971857012384,0.6242393428346891,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,Una fecha: MemAE error NBR posterior,0.6787876213334466,0.6350393470826873,0.7238841039909942,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,Una fecha: −NDVI medio posterior,0.5481085788322254,0.49807247084811285,0.596207334168773,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,Base: caída de NDVI corregida por estación,0.5162273528599648,0.4684766678702661,0.5644639026358829,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,Base: caída de NBR corregida por estación,0.6688154457212039,0.6248322040738302,0.7121731696438053,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,"Base: forma del cambio (NBR − NDVI, corregidas)",0.9474416431256769,0.9269219536543404,0.9649704764129905,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,T1c sin condición: error NBR,0.8554300036107985,0.8244328922495275,0.8853465304475268,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,T1c sin condición: error total,0.7587880461332597,0.7177959261697925,0.8007964996495401,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,T1 contexto + estación: error NBR,0.7910834519232811,0.7527341177969882,0.828912140778658,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,T1 contexto + estación: error total,0.7258554406236061,0.6827560480873388,0.7705664174507764,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,T2 CVAE: error NBR,0.7381533952125061,0.6960339627450565,0.7817468830313715,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,T2 CVAE: error total,0.723168581805824,0.679475266030883,0.770538008963276,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,T2 CVAE: KL condicional,0.6642700877211615,0.616084779422697,0.7103574159427369,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,T2 CVAE: error vs. esperado NBR,0.5609375331874854,0.5158843270108961,0.6060504768377901,529,178
+4. causa: incendio vs. tala a igual caída de NDVI,T2 CVAE: error vs. esperado total,0.4981946007943757,0.4528010237675495,0.5448599222616342,529,178
+4b. incendio vs. tala sin emparejar (z),MemAE: distancia L2 por celda,0.7419425915910502,0.7055235061995473,0.7780469923682471,1161,215
+4b. incendio vs. tala sin emparejar (z),VAE: distancia L2 (μ),0.6571199647457084,0.6213473749574344,0.6961652945536126,1161,215
+4b. incendio vs. tala sin emparejar (z),Base: caída de NDVI medio,0.7026500811249323,0.6608855637682031,0.7435608837609919,1161,215
+4b. incendio vs. tala sin emparejar (z),Base: caída de NBR medio (dNBR),0.8187208300783206,0.7872207199086594,0.8491557999318952,1161,215
+4b. incendio vs. tala sin emparejar (z),Base: cambio por píxel (3 índices),0.7542695751457245,0.7176121226689101,0.789838851831821,1161,215
+4b. incendio vs. tala sin emparejar (z),Una fecha: MemAE error NBR posterior,0.7582356829517458,0.7224310438074635,0.7931864070668829,1161,215
+4b. incendio vs. tala sin emparejar (z),Una fecha: −NDVI medio posterior,0.6969092402299542,0.6544044829036716,0.7365325601426197,1161,215
+4b. incendio vs. tala sin emparejar (z),Base: caída de NDVI corregida por estación,0.7026500811249323,0.6608855637682031,0.7435608837609919,1161,215
+4b. incendio vs. tala sin emparejar (z),Base: caída de NBR corregida por estación,0.8187208300783206,0.7872207199086594,0.8491557999318952,1161,215
+4b. incendio vs. tala sin emparejar (z),"Base: forma del cambio (NBR − NDVI, corregidas)",0.9406966728762294,0.9247878733249203,0.9552792300142219,1161,215
+4b. incendio vs. tala sin emparejar (z),T1c sin condición: error NBR,0.887498748072031,0.8650883360374978,0.9089678104280592,1161,215
+4b. incendio vs. tala sin emparejar (z),T1c sin condición: error total,0.7872643871562205,0.7530339723173688,0.8187373555275125,1161,215
+4b. incendio vs. tala sin emparejar (z),T1 contexto + estación: error NBR,0.8401297998918336,0.8121896720950262,0.8665557959257256,1161,215
+4b. incendio vs. tala sin emparejar (z),T1 contexto + estación: error total,0.7709993389820322,0.734976764216894,0.8052148308394926,1161,215
+4b. incendio vs. tala sin emparejar (z),T2 CVAE: error NBR,0.8001802776275465,0.765411633916231,0.8308516114816819,1161,215
+4b. incendio vs. tala sin emparejar (z),T2 CVAE: error total,0.778703202932516,0.7412238847825651,0.814114836848747,1161,215
+4b. incendio vs. tala sin emparejar (z),T2 CVAE: KL condicional,0.7798730044268172,0.7462908879674699,0.8133753981130942,1161,215
+4b. incendio vs. tala sin emparejar (z),T2 CVAE: error vs. esperado NBR,0.7443022254271578,0.7109835146125032,0.7776269454960638,1161,215
+4b. incendio vs. tala sin emparejar (z),T2 CVAE: error vs. esperado total,0.6931314223904814,0.6558985838190814,0.731131242112854,1161,215
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",MemAE: distancia L2 por celda,0.5566600397614314,0.47827810912303953,0.6383046167439805,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",VAE: distancia L2 (μ),0.6017671747294013,0.5154351667771151,0.6895537883808261,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",Base: caída de NDVI medio,0.48000883587364696,0.3669030262867241,0.5844102054340623,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",Base: caída de NBR medio (dNBR),0.4732052131654517,0.3639264413518887,0.5739153965098298,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",Base: cambio por píxel (3 índices),0.7544510713496797,0.7012094102054341,0.8055235255135852,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",Una fecha: MemAE error NBR posterior,0.8629555997349238,0.8001214932626466,0.9174342831897504,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",Una fecha: −NDVI medio posterior,0.9574994477578971,0.9388535453943009,0.9728330019880715,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",Base: caída de NDVI corregida por estación,0.48000883587364696,0.3669030262867241,0.5844102054340623,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",Base: caída de NBR corregida por estación,0.4732052131654517,0.3639264413518887,0.5739153965098298,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)","Base: forma del cambio (NBR − NDVI, corregidas)",0.5598409542743539,0.440685884691849,0.6636635741108902,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T1c sin condición: error NBR,0.8527501656726308,0.7846642368014137,0.9142500552242102,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T1c sin condición: error total,0.8199690744422354,0.7435807377954495,0.8926938369781312,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T1 contexto + estación: error NBR,0.8866799204771372,0.8348100287165894,0.93329136293351,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T1 contexto + estación: error total,0.8467859509609011,0.7787475149105367,0.9082405566600398,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2 CVAE: error NBR,0.8956041528606141,0.8480583167660702,0.937935719019218,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2 CVAE: error total,0.8550033134526177,0.7882460790810691,0.9154428981665562,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2 CVAE: KL condicional,0.8255356748398497,0.7738005301524188,0.8705113761873206,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2 CVAE: error vs. esperado NBR,0.8440910094985642,0.7920432957808703,0.8888038436050365,45,503
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2 CVAE: error vs. esperado total,0.8535895736690966,0.8020311464546057,0.9004241219350563,45,503
+6. incendio vs. bosque ralo a igual NDVI posterior,MemAE: distancia L2 por celda,0.972972972972973,0.922037422037422,0.9994802494802495,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,VAE: distancia L2 (μ),0.9168399168399168,0.8170088357588358,1.0,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,Base: caída de NDVI medio,0.9766112266112266,0.9376299376299375,0.998960498960499,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,Base: caída de NBR medio (dNBR),0.9480249480249481,0.8866943866943867,0.9890852390852392,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,Base: cambio por píxel (3 índices),0.9579002079002079,0.8960369022869022,0.9958419958419958,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,Una fecha: MemAE error NBR posterior,0.853950103950104,0.7640332640332641,0.9282744282744283,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,Una fecha: −NDVI medio posterior,0.5431392931392932,0.40643191268191275,0.6746751559251557,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,Base: caída de NDVI corregida por estación,0.9766112266112266,0.9376299376299375,0.998960498960499,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,Base: caída de NBR corregida por estación,0.9480249480249481,0.8866943866943867,0.9890852390852392,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,"Base: forma del cambio (NBR − NDVI, corregidas)",0.20322245322245322,0.12055613305613308,0.2952312889812889,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,T1c sin condición: error NBR,0.8409563409563409,0.7400857588357588,0.9220504158004158,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,T1c sin condición: error total,0.8030145530145532,0.682952182952183,0.9054054054054054,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,T1 contexto + estación: error NBR,0.831081081081081,0.7260914760914761,0.9142541580041579,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,T1 contexto + estación: error total,0.7577962577962578,0.6236616424116425,0.8768191268191268,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,T2 CVAE: error NBR,0.8388773388773388,0.7333549896049896,0.9204781704781705,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,T2 CVAE: error total,0.7629937629937631,0.6298986486486485,0.8815228690228688,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,T2 CVAE: KL condicional,0.9475051975051975,0.8809641372141371,0.9953222453222453,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,T2 CVAE: error vs. esperado NBR,0.8856548856548857,0.7951923076923078,0.9563539501039501,74,26
+6. incendio vs. bosque ralo a igual NDVI posterior,T2 CVAE: error vs. esperado total,0.91008316008316,0.8274298336798337,0.9724662162162162,74,26

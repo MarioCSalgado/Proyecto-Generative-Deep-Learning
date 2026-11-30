@@ -1,0 +1,58 @@
+version,tipo,clase,lugares,ha,pct
+modelo,plantación,"degradado, sin recuperación",776,31784.96,16.31623212783852
+modelo,plantación,"degradado, en recuperación",437,17899.52,9.188393608074012
+modelo,plantación,estable,3069,125706.24,64.52901597981497
+modelo,plantación,mejorado,474,19415.04,9.966358284272498
+modelo,mixto,"degradado, sin recuperación",106,4341.76,7.731582786287381
+modelo,mixto,"degradado, en recuperación",36,1474.56,2.62582056892779
+modelo,mixto,estable,1108,45383.68,80.81692195477754
+modelo,mixto,mejorado,121,4956.16,8.825674690007293
+modelo,nativo,"degradado, sin recuperación",20,819.2,3.0627871362940278
+modelo,nativo,"degradado, en recuperación",15,614.4,2.2970903522205206
+modelo,nativo,estable,608,24903.68,93.10872894333843
+modelo,nativo,mejorado,10,409.6,1.5313935681470139
+modelo,todos,"degradado, sin recuperación",902,36945.92,13.303834808259587
+modelo,todos,"degradado, en recuperación",488,19988.48,7.1976401179941005
+modelo,todos,estable,4785,195993.6,70.57522123893806
+modelo,todos,mejorado,605,24780.8,8.923303834808259
+modelo,todos,degradado por: incendio 2023 (capa de causa),610,24985.600000000002,8.997050147492626
+modelo,todos,degradado por: pérdida 2023 sin fuego,237,9707.52,3.495575221238938
+modelo,todos,degradado por: pérdida posterior o gradual,543,22241.28,8.008849557522124
+índice NDVI,plantación,"degradado, sin recuperación",742,30392.32,15.6013456686291
+índice NDVI,plantación,"degradado, en recuperación",376,15400.960000000001,7.905803195962994
+índice NDVI,plantación,estable,3162,129515.52,66.48444070647604
+índice NDVI,plantación,mejorado,476,19496.96,10.008410428931876
+índice NDVI,mixto,"degradado, sin recuperación",95,3891.2000000000003,6.9292487235594455
+índice NDVI,mixto,"degradado, en recuperación",14,573.44,1.0211524434719184
+índice NDVI,mixto,estable,1141,46735.36,83.22392414296134
+índice NDVI,mixto,mejorado,121,4956.16,8.825674690007293
+índice NDVI,nativo,"degradado, sin recuperación",8,327.68,1.225114854517611
+índice NDVI,nativo,"degradado, en recuperación",2,81.92,0.30627871362940273
+índice NDVI,nativo,estable,633,25927.68,96.93721286370597
+índice NDVI,nativo,mejorado,10,409.6,1.5313935681470139
+índice NDVI,todos,"degradado, sin recuperación",845,34611.2,12.463126843657816
+índice NDVI,todos,"degradado, en recuperación",392,16056.32,5.781710914454277
+índice NDVI,todos,estable,4936,202178.56,72.8023598820059
+índice NDVI,todos,mejorado,607,24862.72,8.952802359882005
+índice NDVI,todos,degradado por: incendio 2023 (capa de causa),504,20643.84,7.433628318584071
+índice NDVI,todos,degradado por: pérdida 2023 sin fuego,222,9093.12,3.274336283185841
+índice NDVI,todos,degradado por: pérdida posterior o gradual,511,20930.56,7.536873156342183
+índice NBR,plantación,"degradado, sin recuperación",731,29941.760000000002,15.370058873002524
+índice NBR,plantación,"degradado, en recuperación",403,16506.88,8.473507148864591
+índice NBR,plantación,estable,3146,128860.16,66.14802354920101
+índice NBR,plantación,mejorado,476,19496.96,10.008410428931876
+índice NBR,mixto,"degradado, sin recuperación",93,3809.28,6.783369803063457
+índice NBR,mixto,"degradado, en recuperación",17,696.32,1.2399708242159009
+índice NBR,mixto,estable,1140,46694.4,83.15098468271334
+índice NBR,mixto,mejorado,121,4956.16,8.825674690007293
+índice NBR,nativo,"degradado, sin recuperación",8,327.68,1.225114854517611
+índice NBR,nativo,"degradado, en recuperación",3,122.88,0.45941807044410415
+índice NBR,nativo,estable,632,25886.72,96.78407350689127
+índice NBR,nativo,mejorado,10,409.6,1.5313935681470139
+índice NBR,todos,"degradado, sin recuperación",832,34078.72,12.271386430678467
+índice NBR,todos,"degradado, en recuperación",423,17326.08,6.238938053097345
+índice NBR,todos,estable,4918,201441.28,72.53687315634218
+índice NBR,todos,mejorado,607,24862.72,8.952802359882005
+índice NBR,todos,degradado por: incendio 2023 (capa de causa),529,21667.84,7.8023598820058995
+índice NBR,todos,degradado por: pérdida 2023 sin fuego,227,9297.92,3.3480825958702063
+índice NBR,todos,degradado por: pérdida posterior o gradual,499,20439.04,7.359882005899705

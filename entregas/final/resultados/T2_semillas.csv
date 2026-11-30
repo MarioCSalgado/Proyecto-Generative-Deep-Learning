@@ -1,0 +1,251 @@
+pregunta,puntaje,auroc,ic_lo,ic_hi,n_pos,n_neg,semilla
+"1. incendio vs. sano (MODIS, test)",T2: error NBR,0.9827420277792228,0.9757395654511087,0.9889156219112522,409,564,s0
+"1. incendio vs. sano (MODIS, test)",T2: error total,0.9468648667394961,0.9329221505488217,0.9600919688220708,409,564,s0
+"1. incendio vs. sano (MODIS, test)",T2: KL condicional,0.9981575889992891,0.9963020643673377,0.9995145788898716,409,564,s0
+"1. incendio vs. sano (MODIS, test)",T2: error vs. esperado NBR,0.993558064124573,0.9893437115261232,0.9968356049177199,409,564,s0
+"1. incendio vs. sano (MODIS, test)",T2: error vs. esperado total,0.9962761622362101,0.9936738108862647,0.9982794048795713,409,564,s0
+2. tala ampliada vs. sano (val + test),T2: error NBR,0.8622123140878594,0.830719255166769,0.8916402808740695,57,1629,s0
+2. tala ampliada vs. sano (val + test),T2: error total,0.834006440287336,0.7931423863526219,0.8702470571763972,57,1629,s0
+2. tala ampliada vs. sano (val + test),T2: KL condicional,0.9345632343596868,0.9184625160199456,0.9491710014754504,57,1629,s0
+2. tala ampliada vs. sano (val + test),T2: error vs. esperado NBR,0.9223826909200563,0.9064413643070228,0.937083616038254,57,1629,s0
+2. tala ampliada vs. sano (val + test),T2: error vs. esperado total,0.9247951062432016,0.9087264277944709,0.9395296867090993,57,1629,s0
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error NBR,0.5018847567797965,0.4670357371197187,0.5374360647876818,548,548,s0
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error total,0.5032949944056689,0.469244831903671,0.5387045294101976,548,548,s0
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: KL condicional,0.560458735148383,0.5260699990676115,0.5934315726730246,548,548,s0
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error vs. esperado NBR,0.5218778304651287,0.4878250872449251,0.5565694263146678,548,548,s0
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error vs. esperado total,0.5163134690180617,0.48217065040758694,0.5504504602003304,548,548,s0
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error NBR,0.4948431230901241,0.4602642369484041,0.5296172786748471,543,543,s0
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error total,0.4904680022655664,0.45594160061590844,0.524163300536885,543,543,s0
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: KL condicional,0.5337443911968499,0.49911268140641485,0.5681764225077922,543,543,s0
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error vs. esperado NBR,0.5256114146563156,0.4898503132111692,0.5603108709882008,543,543,s0
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error vs. esperado total,0.511855220807939,0.4774311596783439,0.5464948159905578,543,543,s0
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error NBR,0.5751172145559167,0.5415982637593905,0.609717486280569,548,548,s0
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error total,0.5596828547072301,0.5251003982630934,0.5938345809579625,548,548,s0
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: KL condicional,0.47539493313442377,0.4411967539559912,0.5101139178965315,548,548,s0
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error vs. esperado NBR,0.5996290425701956,0.5660397463903244,0.6325938881932974,548,548,s0
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error vs. esperado total,0.5996690020778943,0.5668089669135277,0.6332989237572593,548,548,s0
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error NBR,0.5460998680680619,0.5125331949574189,0.579759130944992,543,543,s0
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error total,0.5524794047122425,0.5187017761633921,0.5862984951619303,543,543,s0
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: KL condicional,0.43926891391864986,0.4056424644479038,0.47327784730489164,543,543,s0
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error vs. esperado NBR,0.5518790974363149,0.5176352980678246,0.5860273394178036,543,543,s0
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error vs. esperado total,0.5562203025955659,0.5216658357328666,0.5907065141818356,543,543,s0
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error NBR,0.7381533952125061,0.6960339627450565,0.7817468830313715,529,178,s0
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error total,0.723168581805824,0.679475266030883,0.770538008963276,529,178,s0
+4. causa: incendio vs. tala a igual caída de NDVI,T2: KL condicional,0.6642700877211615,0.616084779422697,0.7103574159427369,529,178,s0
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error vs. esperado NBR,0.5609375331874854,0.5158843270108961,0.6060504768377901,529,178,s0
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error vs. esperado total,0.4981946007943757,0.4528010237675495,0.5448599222616342,529,178,s0
+4b. incendio vs. tala sin emparejar (z),T2: error NBR,0.8001802776275465,0.765411633916231,0.8308516114816819,1161,215,s0
+4b. incendio vs. tala sin emparejar (z),T2: error total,0.778703202932516,0.7412238847825651,0.814114836848747,1161,215,s0
+4b. incendio vs. tala sin emparejar (z),T2: KL condicional,0.7798730044268172,0.7462908879674699,0.8133753981130942,1161,215,s0
+4b. incendio vs. tala sin emparejar (z),T2: error vs. esperado NBR,0.7443022254271578,0.7109835146125032,0.7776269454960638,1161,215,s0
+4b. incendio vs. tala sin emparejar (z),T2: error vs. esperado total,0.6931314223904814,0.6558985838190814,0.731131242112854,1161,215,s0
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error NBR,0.8956041528606141,0.8480583167660702,0.937935719019218,45,503,s0
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error total,0.8550033134526177,0.7882460790810691,0.9154428981665562,45,503,s0
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: KL condicional,0.8255356748398497,0.7738005301524188,0.8705113761873206,45,503,s0
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error vs. esperado NBR,0.8440910094985642,0.7920432957808703,0.8888038436050365,45,503,s0
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error vs. esperado total,0.8535895736690966,0.8020311464546057,0.9004241219350563,45,503,s0
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error NBR,0.8388773388773388,0.7333549896049896,0.9204781704781705,74,26,s0
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error total,0.7629937629937631,0.6298986486486485,0.8815228690228688,74,26,s0
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: KL condicional,0.9475051975051975,0.8809641372141371,0.9953222453222453,74,26,s0
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error vs. esperado NBR,0.8856548856548857,0.7951923076923078,0.9563539501039501,74,26,s0
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error vs. esperado total,0.91008316008316,0.8274298336798337,0.9724662162162162,74,26,s0
+"1. incendio vs. sano (MODIS, test)",T2: error NBR,0.9822998491390522,0.975007694775356,0.9886432702144999,409,564,s1
+"1. incendio vs. sano (MODIS, test)",T2: error total,0.9602082574693509,0.9476507092198582,0.9712372548509598,409,564,s1
+"1. incendio vs. sano (MODIS, test)",T2: KL condicional,0.99822695035461,0.9963020643673377,0.9996531932233955,409,564,s1
+"1. incendio vs. sano (MODIS, test)",T2: error vs. esperado NBR,0.9935754044634033,0.9892442213320848,0.9969483171201164,409,564,s1
+"1. incendio vs. sano (MODIS, test)",T2: error vs. esperado total,0.9963541937609461,0.9938693232065755,0.9983050902564637,409,564,s1
+2. tala ampliada vs. sano (val + test),T2: error NBR,0.8656693914036164,0.8360440696584924,0.8921782279517085,57,1629,s1
+2. tala ampliada vs. sano (val + test),T2: error total,0.8465746933324717,0.8072749399588598,0.8803711242501587,57,1629,s1
+2. tala ampliada vs. sano (val + test),T2: KL condicional,0.9302553498540704,0.9127432608531765,0.9454845293097691,57,1629,s1
+2. tala ampliada vs. sano (val + test),T2: error vs. esperado NBR,0.9204549126037931,0.9030510592011028,0.9364595112705028,57,1629,s1
+2. tala ampliada vs. sano (val + test),T2: error vs. esperado total,0.9223180726524721,0.9038797884828708,0.9385824906034269,57,1629,s1
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error NBR,0.5014485321540839,0.4671047505194736,0.5366165618839576,548,548,s1
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error total,0.5023942405029569,0.4682275294368373,0.5370475418242846,548,548,s1
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: KL condicional,0.5485008524694976,0.5131823085939581,0.5818503916031755,548,548,s1
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error vs. esperado NBR,0.5291471309073472,0.4947346688688795,0.5640789000479512,548,548,s1
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error vs. esperado total,0.5208422132239331,0.4863156168416005,0.5545531361553625,548,548,s1
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error NBR,0.4965083822566805,0.4626119640900936,0.5309797557393784,543,543,s1
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error total,0.4897591648606575,0.4558458736505805,0.5236080163066519,543,543,s1
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: KL condicional,0.5298678306522999,0.49605552333567354,0.5663140285366408,543,543,s1
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error vs. esperado NBR,0.533601945402562,0.5008192328954821,0.5686806636617388,543,543,s1
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error vs. esperado total,0.5176412333092533,0.48342346421388577,0.5529822892395767,543,543,s1
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error NBR,0.5848839842293143,0.5514332143427992,0.6181082336565613,548,548,s1
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error total,0.567498268421333,0.5339022290745378,0.6013615369758645,548,548,s1
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: KL condicional,0.5035064468005753,0.4684498041984123,0.5374574597740955,548,548,s1
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error vs. esperado NBR,0.6144340401726252,0.5819093318770313,0.6481530382545686,548,548,s1
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error vs. esperado total,0.6129688582236666,0.5801238911236613,0.6464813156001917,548,548,s1
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error NBR,0.559883194448684,0.5259299675427083,0.5945807854189771,543,543,s1
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error total,0.558072097921309,0.5239495470562899,0.5923137775607175,543,543,s1
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: KL condicional,0.4430403359007492,0.4092784781362663,0.4777402161784506,543,543,s1
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error vs. esperado NBR,0.5666561528104216,0.53359177070297,0.6015799612683103,543,543,s1
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error vs. esperado total,0.567927990259421,0.5342133600588777,0.6009676139311987,543,543,s1
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error NBR,0.7632590641660116,0.7218145324016058,0.8043247275971199,529,178,s1
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error total,0.6770990420764215,0.6289742677513221,0.7265420233215096,529,178,s1
+4. causa: incendio vs. tala a igual caída de NDVI,T2: KL condicional,0.5945922983793888,0.5462288396593106,0.642768579681825,529,178,s1
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error vs. esperado NBR,0.5749028270427561,0.5306591300099828,0.6201142711497207,529,178,s1
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error vs. esperado total,0.5122129946262823,0.4661123914105478,0.5596299462628236,529,178,s1
+4b. incendio vs. tala sin emparejar (z),T2: error NBR,0.8313322516675681,0.8007028824389559,0.8600984516154877,1161,215,s1
+4b. incendio vs. tala sin emparejar (z),T2: error total,0.7474550808244697,0.7069001261943394,0.78532990805841,1161,215,s1
+4b. incendio vs. tala sin emparejar (z),T2: KL condicional,0.7368627686637422,0.7009373435090039,0.7734417002183361,1161,215,s1
+4b. incendio vs. tala sin emparejar (z),T2: error vs. esperado NBR,0.7551869879614608,0.7224550808244697,0.7878064218897102,1161,215,s1
+4b. incendio vs. tala sin emparejar (z),T2: error vs. esperado total,0.7045770486549285,0.6671014362117662,0.7418597640366165,1161,215,s1
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error NBR,0.8840291583830351,0.8285387673956263,0.9312591119946985,45,503,s1
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error total,0.8611442456372873,0.7955820631764966,0.9187574552683897,45,503,s1
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: KL condicional,0.8117517119505191,0.7578440468301303,0.8601281201678815,45,503,s1
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error vs. esperado NBR,0.8368897724762535,0.7802440910094985,0.8882306163021869,45,503,s1
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error vs. esperado total,0.8520432957808702,0.7927490611884249,0.9043991605920034,45,503,s1
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error NBR,0.8045738045738047,0.6891761954261953,0.8981418918918919,74,26,s1
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error total,0.7448024948024949,0.6096673596673597,0.8607588357588354,74,26,s1
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: KL condicional,0.9428274428274428,0.8814838877338876,0.9875259875259875,74,26,s1
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error vs. esperado NBR,0.8929313929313929,0.8045608108108108,0.9604989604989604,74,26,s1
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error vs. esperado total,0.9142411642411642,0.8274428274428275,0.9760914760914761,74,26,s1
+"1. incendio vs. sano (MODIS, test)",T2: error NBR,0.9850873086060102,0.9785278919350083,0.990614541608143,409,564,s2
+"1. incendio vs. sano (MODIS, test)",T2: error total,0.951251972463542,0.9375875687110926,0.9640299597704138,409,564,s2
+"1. incendio vs. sano (MODIS, test)",T2: KL condicional,0.9972082054483344,0.9942168886230036,0.9994451091574329,409,564,s2
+"1. incendio vs. sano (MODIS, test)",T2: error vs. esperado NBR,0.9929511522655152,0.9880828521389309,0.9966969905841959,409,564,s2
+"1. incendio vs. sano (MODIS, test)",T2: error vs. esperado total,0.9959163502054831,0.9929421569647471,0.9981838162617697,409,564,s2
+2. tala ampliada vs. sano (val + test),T2: error NBR,0.8706019191625473,0.8422121525421904,0.8973571128558043,57,1629,s2
+2. tala ampliada vs. sano (val + test),T2: error total,0.8432576222631472,0.8043873111261888,0.8777686235232034,57,1629,s2
+2. tala ampliada vs. sano (val + test),T2: KL condicional,0.9338308939937321,0.9161577978094407,0.9489311061570439,57,1629,s2
+2. tala ampliada vs. sano (val + test),T2: error vs. esperado NBR,0.9226196245678653,0.9065291374538248,0.9374605559324956,57,1629,s2
+2. tala ampliada vs. sano (val + test),T2: error vs. esperado total,0.9242996995250556,0.9078648508933476,0.9393999116883677,57,1629,s2
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error NBR,0.5148316372742288,0.48124883451435874,0.549703966647131,548,548,s2
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error total,0.515810645212851,0.48184206670573815,0.5507177726570409,548,548,s2
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: KL condicional,0.5423304384889979,0.5078776839469339,0.5769421153231392,548,548,s2
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error vs. esperado NBR,0.4942724705631627,0.46053499120890834,0.528076299349992,548,548,s2
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error vs. esperado total,0.48892122649048964,0.4547122249453887,0.5228288667483617,548,548,s2
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error NBR,0.49761403294567724,0.4637204976106414,0.53180806107533,543,543,s2
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error total,0.49849923181018074,0.46458220987692,0.5321876621592747,543,543,s2
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: KL condicional,0.5313160295608939,0.4976272600551469,0.5668638014712615,543,543,s2
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error vs. esperado NBR,0.5042479370796578,0.4698365943245526,0.538523871541026,543,543,s2
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error vs. esperado total,0.4946124965660389,0.4599808715647671,0.5301857900145498,543,543,s2
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error NBR,0.5884004209068144,0.5552069736000852,0.6222184020192871,548,548,s2
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error total,0.5816972134903298,0.5483919628110181,0.615602689274868,548,548,s2
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: KL condicional,0.5072693004422186,0.4736924083595291,0.5418610807714849,548,548,s2
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error vs. esperado NBR,0.5885769087324845,0.5560262267568863,0.6229084527678619,548,548,s2
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error vs. esperado total,0.5977143161596249,0.5650183647237466,0.6316709900634024,548,548,s2
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error NBR,0.5494337779677055,0.5151674246817863,0.5840145294710173,543,543,s2
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error total,0.5681993155818742,0.5345114787569231,0.6024091144958945,543,543,s2
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: KL condicional,0.45969631913284426,0.4256648318291736,0.49462326478977375,543,543,s2
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error vs. esperado NBR,0.5534900915383807,0.5188592296395783,0.5886040820894762,543,543,s2
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error vs. esperado total,0.566055845534494,0.5305987132396582,0.6010067017354647,543,543,s2
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error NBR,0.7523841889509568,0.7093851553705316,0.794984707206729,529,178,s2
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error total,0.7303052186657037,0.6855631783522016,0.7767376967354134,529,178,s2
+4. causa: incendio vs. tala a igual caída de NDVI,T2: KL condicional,0.6015059153373972,0.552756154287292,0.6473909326479895,529,178,s2
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error vs. esperado NBR,0.5992438563327032,0.5555980650368514,0.643626940804146,529,178,s2
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error vs. esperado total,0.5417153416452497,0.4968559503833818,0.5887215649625114,529,178,s2
+4b. incendio vs. tala sin emparejar (z),T2: error NBR,0.8103078741261542,0.7764736694509544,0.8413526831320233,1161,215,s2
+4b. incendio vs. tala sin emparejar (z),T2: error total,0.7872323378002123,0.7503992147907779,0.8215562966969133,1161,215,s2
+4b. incendio vs. tala sin emparejar (z),T2: KL condicional,0.7360094545600223,0.6993432886645434,0.7712294934198666,1161,215,s2
+4b. incendio vs. tala sin emparejar (z),T2: error vs. esperado NBR,0.7742723794643751,0.7431612683532641,0.8052092222021913,1161,215,s2
+4b. incendio vs. tala sin emparejar (z),T2: error vs. esperado total,0.727848887286421,0.6918541553993148,0.7633126014061655,1161,215,s2
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error NBR,0.8896841175171195,0.8384702893748619,0.934617848464767,45,503,s2
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error total,0.8497017892644135,0.7842677269715043,0.9092577866136514,45,503,s2
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: KL condicional,0.8127236580516899,0.7581930638391872,0.8615495913408437,45,503,s2
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error vs. esperado NBR,0.8162138281422576,0.7562591119946984,0.868611663353214,45,503,s2
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error vs. esperado total,0.8272144908327811,0.7658338855754363,0.8811619173845815,45,503,s2
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error NBR,0.8627858627858629,0.7681912681912682,0.9376299376299376,74,26,s2
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error total,0.7931392931392931,0.6632016632016632,0.902299896049896,74,26,s2
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: KL condicional,0.9267151767151767,0.8502988565488565,0.9833939708939707,74,26,s2
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error vs. esperado NBR,0.8799376299376299,0.7847713097713097,0.9563409563409563,74,26,s2
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error vs. esperado total,0.9033264033264033,0.8139293139293139,0.9688149688149689,74,26,s2
+"1. incendio vs. sano (MODIS, test)",T2: error NBR,0.9834443115018467,0.9764171391908998,0.989341327229534,409,564,s3
+"1. incendio vs. sano (MODIS, test)",T2: error total,0.9527042258405729,0.9392825868317468,0.9647358199379217,409,564,s3
+"1. incendio vs. sano (MODIS, test)",T2: KL condicional,0.9995144705127539,0.9987471605195166,0.9999523140682169,409,564,s3
+"1. incendio vs. sano (MODIS, test)",T2: error vs. esperado NBR,0.9946461703861693,0.9901025681041807,0.9979150410099014,409,564,s3
+"1. incendio vs. sano (MODIS, test)",T2: error vs. esperado total,0.9972862369730704,0.9948151303126463,0.9990376111949227,409,564,s3
+2. tala ampliada vs. sano (val + test),T2: error NBR,0.8520780157883967,0.820393525249588,0.8822192067030683,57,1629,s3
+2. tala ampliada vs. sano (val + test),T2: error total,0.8262414784659623,0.7826543030381355,0.8661884914865432,57,1629,s3
+2. tala ampliada vs. sano (val + test),T2: KL condicional,0.9300722647625818,0.9140994367441008,0.944472445693731,57,1629,s3
+2. tala ampliada vs. sano (val + test),T2: error vs. esperado NBR,0.9230073341733708,0.9074300238010619,0.9372704705286852,57,1629,s3
+2. tala ampliada vs. sano (val + test),T2: error vs. esperado total,0.9249781913346904,0.9088984739319139,0.9394973775753072,57,1629,s3
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error NBR,0.5024741595183547,0.46874125885769086,0.5380217213223932,548,548,s3
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error total,0.5046819223187171,0.4709720816239544,0.539421969071341,548,548,s3
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: KL condicional,0.5622735627897064,0.5279807295274123,0.5955550875113218,548,548,s3
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error vs. esperado NBR,0.5078320635089777,0.474066612499334,0.5413968844903831,548,548,s3
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error vs. esperado total,0.5007892002770525,0.46728415205924667,0.5333682701529117,548,548,s3
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error NBR,0.4921298698655922,0.458596858052766,0.5270569003116848,543,543,s3
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error total,0.4918144541782403,0.45731425238003176,0.5260701240295881,543,543,s3
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: KL condicional,0.5367154034777123,0.5027481863597978,0.5714806562002924,543,543,s3
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error vs. esperado NBR,0.5091453591499377,0.47506520286655207,0.5438508355124148,543,543,s3
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error vs. esperado total,0.4945310989693029,0.46011153166536095,0.5285629254296267,543,543,s3
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error NBR,0.5686371143907507,0.5348019839895573,0.6029992940486975,548,548,s3
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error total,0.5628995950769886,0.528658292929831,0.5972169867867227,548,548,s3
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: KL condicional,0.5588470350045287,0.5250362965528265,0.5934429777825138,548,548,s3
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error vs. esperado NBR,0.5976676967339762,0.5649580924663007,0.6314008471415632,548,548,s3
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error vs. esperado total,0.6054364910224306,0.5725921899142203,0.6389260549310032,548,548,s3
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error NBR,0.534846650319316,0.5003785836139855,0.5690255859779073,543,543,s3
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error total,0.5536087963669539,0.5201407330531899,0.5875512550491947,543,543,s3
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: KL condicional,0.5169968356684269,0.4823697044928082,0.5518868980393353,543,543,s3
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error vs. esperado NBR,0.5505903021546622,0.5165107393954194,0.5852221815234238,543,543,s3
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error vs. esperado total,0.5646924357891667,0.5305033254309833,0.5994559927284814,543,543,s3
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error NBR,0.7618147448015122,0.7188188972196853,0.8031905120961748,529,178,s3
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error total,0.72295618189928,0.6763957328858775,0.7694752129309064,529,178,s3
+4. causa: incendio vs. tala a igual caída de NDVI,T2: KL condicional,0.6354686603937895,0.587724081901404,0.6814760731505278,529,178,s3
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error vs. esperado NBR,0.5851511225335061,0.5392706187209277,0.6304695630933923,529,178,s3
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error vs. esperado total,0.5255198487712666,0.4793791550731718,0.5725688175697202,529,178,s3
+4b. incendio vs. tala sin emparejar (z),T2: error NBR,0.8224906355787913,0.790533721931775,0.8525703583518618,1161,215,s3
+4b. incendio vs. tala sin emparejar (z),T2: error total,0.7748773110590309,0.7364958035374478,0.8098208240690664,1161,215,s3
+4b. incendio vs. tala sin emparejar (z),T2: KL condicional,0.7613564889930493,0.726147667407808,0.7943472948340444,1161,215,s3
+4b. incendio vs. tala sin emparejar (z),T2: error vs. esperado NBR,0.7615888468241092,0.728675560362959,0.7942182961761112,1161,215,s3
+4b. incendio vs. tala sin emparejar (z),T2: error vs. esperado total,0.7132704364721671,0.6751910942851993,0.7501154778358673,1161,215,s3
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error NBR,0.8927766732935719,0.8385630660481556,0.9363828142257565,45,503,s3
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error total,0.8520432957808702,0.7856869891760548,0.9117771150872543,45,503,s3
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: KL condicional,0.7381488844709521,0.6706726308813784,0.7985431853324496,45,503,s3
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error vs. esperado NBR,0.8139606803622708,0.7517528164347249,0.8685774243428319,45,503,s3
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error vs. esperado total,0.8174508504528385,0.7517550254031367,0.8762193505632869,45,503,s3
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error NBR,0.8284823284823285,0.7239994802494802,0.9121881496881495,74,26,s3
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error total,0.7598752598752598,0.6283783783783784,0.8788981288981289,74,26,s3
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: KL condicional,0.9355509355509355,0.8502988565488565,0.9974142411642412,74,26,s3
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error vs. esperado NBR,0.9043659043659045,0.8097713097713097,0.9729729729729729,74,26,s3
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error vs. esperado total,0.9215176715176716,0.8336798336798337,0.988045738045738,74,26,s3
+"1. incendio vs. sano (MODIS, test)",T2: error NBR,0.983500667603045,0.9765374377915345,0.9893806681232551,409,564,s4
+"1. incendio vs. sano (MODIS, test)",T2: error total,0.9474457680903084,0.9327710728467634,0.9606780722745324,409,564,s4
+"1. incendio vs. sano (MODIS, test)",T2: KL condicional,0.9986214430629974,0.9969783375817163,0.9998093646499854,409,564,s4
+"1. incendio vs. sano (MODIS, test)",T2: error vs. esperado NBR,0.994386065303716,0.9901852598449774,0.9976332605039103,409,564,s4
+"1. incendio vs. sano (MODIS, test)",T2: error vs. esperado total,0.9972862369730705,0.9950488997555013,0.9989512346321248,409,564,s4
+2. tala ampliada vs. sano (val + test),T2: error NBR,0.8644308746082517,0.8355023531819114,0.8923718135116796,57,1629,s4
+2. tala ampliada vs. sano (val + test),T2: error total,0.8327463840694431,0.7907116625203278,0.8695470259442345,57,1629,s4
+2. tala ampliada vs. sano (val + test),T2: KL condicional,0.939571150097466,0.9236960572087061,0.9540779511701292,57,1629,s4
+2. tala ampliada vs. sano (val + test),T2: error vs. esperado NBR,0.9231365707085393,0.9074292160727171,0.9378409959828977,57,1629,s4
+2. tala ampliada vs. sano (val + test),T2: error vs. esperado total,0.9253443615176677,0.909425382055507,0.9398086222308379,57,1629,s4
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error NBR,0.4987645852203101,0.46437801361287234,0.5337120051680962,548,548,s4
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error total,0.5000432894666738,0.4663466853588364,0.5351440540252543,548,548,s4
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: KL condicional,0.5542317118653098,0.5209277099206138,0.5886484196014705,548,548,s4
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error vs. esperado NBR,0.5132865363098726,0.48016201915392404,0.5480214216260856,548,548,s4
+3. sesgo (a) mismo destino: verano 22-23→otoño 2023 vs. otoño 2022→otoño 2023,T2: error vs. esperado total,0.5086312536629549,0.4740881739836965,0.5431402012627203,548,548,s4
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error NBR,0.49229944819212546,0.4579411834532252,0.5269757570824388,543,543,s4
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error total,0.491261628833742,0.45624472187458665,0.5247179064538119,543,543,s4
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: KL condicional,0.5262558122971419,0.4918630383687922,0.5617749254703255,543,543,s4
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error vs. esperado NBR,0.5130795763255089,0.4780127285491895,0.5474949041712877,543,543,s4
+3. sesgo (a) mismo destino: verano 24-25→otoño 2025 vs. otoño 2024→otoño 2025,T2: error vs. esperado total,0.5028065213041251,0.4670282076588355,0.5371441822763516,543,543,s4
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error NBR,0.5793063029463477,0.5456207709521019,0.6131210373488198,548,548,s4
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error total,0.5579346262454047,0.5237325343651766,0.5915575550109223,548,548,s4
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: KL condicional,0.4761774734935265,0.4420873514838297,0.5121846528850765,548,548,s4
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error vs. esperado NBR,0.5980306622622409,0.5655284311897278,0.6317441659118759,548,548,s4
+3. sesgo (b) destino distinto: verano 22-23→otoño 2023 vs. otoño 2022→verano 22-23,T2: error vs. esperado total,0.5949837498002024,0.5621196354360914,0.6289239404070542,548,548,s4
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error NBR,0.5534595674396048,0.5196772754867747,0.5872907827396395,543,543,s4
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error total,0.5564407544200591,0.5225700273699418,0.5898682037246182,543,543,s4
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: KL condicional,0.45332356562172504,0.4188605014770272,0.48756838246017453,543,543,s4
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error vs. esperado NBR,0.5527303806355117,0.5188239573476594,0.5866531682318746,543,543,s4
+3. sesgo (b) destino distinto: verano 24-25→otoño 2025 vs. otoño 2024→verano 24-25,T2: error vs. esperado total,0.5593778510356149,0.525172376368921,0.5939524129300082,543,543,s4
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error NBR,0.7062934092308998,0.659649593254179,0.752397463945116,529,178,s4
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error total,0.7226057220534823,0.6770430216010704,0.7691367005798517,529,178,s4
+4. causa: incendio vs. tala a igual caída de NDVI,T2: KL condicional,0.6037042543701281,0.5534148594974619,0.651111913510758,529,178,s4
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error vs. esperado NBR,0.5876468214353986,0.5435194133514581,0.6324947962022895,529,178,s4
+4. causa: incendio vs. tala a igual caída de NDVI,T2: error vs. esperado total,0.5284191074955927,0.4824613432170089,0.5758610161211528,529,178,s4
+4b. incendio vs. tala sin emparejar (z),T2: error NBR,0.7724936402059172,0.7352834364921981,0.8053647617330689,1161,215,s4
+4b. incendio vs. tala sin emparejar (z),T2: error total,0.7791559000861327,0.7406860565270514,0.8135289345592214,1161,215,s4
+4b. incendio vs. tala sin emparejar (z),T2: KL condicional,0.7278689181339264,0.6900095146525649,0.7660529214991085,1161,215,s4
+4b. incendio vs. tala sin emparejar (z),T2: error vs. esperado NBR,0.7638643511006952,0.7315716202952547,0.7958711415579994,1161,215,s4
+4b. incendio vs. tala sin emparejar (z),T2: error vs. esperado total,0.7161668970214129,0.6791676181319232,0.7526928469843559,1161,215,s4
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error NBR,0.9040424121935057,0.8575414181577203,0.9438491274574774,45,503,s4
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error total,0.8567704881820191,0.792649657609896,0.9150474928208527,45,503,s4
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: KL condicional,0.7787939032471836,0.723923127899271,0.8273912083057213,45,503,s4
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error vs. esperado NBR,0.8075988513364258,0.74757897062072,0.8587154848685664,45,503,s4
+"5. falsa alarma: bosque ralo vs. sano normal (ideal 0,5)",T2: error vs. esperado total,0.8061409321846698,0.7444599072233268,0.8602628672409984,45,503,s4
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error NBR,0.8435550935550935,0.7442697505197505,0.92620841995842,74,26,s4
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error total,0.753118503118503,0.6138253638253639,0.8757926195426194,74,26,s4
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: KL condicional,0.9391891891891891,0.8679703742203742,0.9974142411642412,74,26,s4
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error vs. esperado NBR,0.9121621621621622,0.824831081081081,0.975051975051975,74,26,s4
+6. incendio vs. bosque ralo a igual NDVI posterior,T2: error vs. esperado total,0.9308731808731809,0.8482328482328482,0.995335239085239,74,26,s4

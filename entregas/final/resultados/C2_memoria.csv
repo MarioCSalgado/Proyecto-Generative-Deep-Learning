@@ -1,0 +1,11 @@
+,valor
+prototipos en la memoria,5000.0
+prototipos usados por la val sana,641.0
+prototipos que cubren el 50 % de las celdas sanas,30.0
+prototipos que cubren el 90 % de las celdas sanas,229.0
+"celdas sanas (val, verano) con NDVI < 0,5 (%)",7.557922272047833
+"prototipos cuya celda sana típica tiene NDVI < 0,5",29.0
+"celdas quemadas (NDVI < 0,4) en parches quemados de test",3815.0
+  ... que usan un prototipo no usado por la val sana (%),0.15727391874180865
+"  ... que usan un prototipo de celda sana con NDVI < 0,5 (%)",87.78505897771953
+"celdas de parches sanos post (test) que usan un prototipo con NDVI < 0,5 (%)",6.925975177304965

@@ -1,0 +1,13 @@
+zona,puntaje,auroc,ic_lo,ic_hi,n_incendio,n_tala
+piloto (val + test),causa: error NBR de T2,0.9852048558421852,0.9681936014162873,0.9967754172989378,659,24
+piloto (val + test),MemAE una fecha (error NBR),0.9793247344461306,0.9639589656044513,0.9912746585735964,659,24
+piloto (val + test),caída de NBR corregida (otoño → otoño),0.8134167931208902,0.7103566009104705,0.9049064238745573,659,24
+piloto (val + test),forma del cambio,0.572395042994436,0.5001865199797673,0.6480842185128982,659,24
+piloto (val + test),% de talas con firma de fuego (umbral piloto),4.166666666666666,,,659,24
+piloto (val + test),% de incendios con firma de fuego (umbral piloto),93.62670713201821,,,659,24
+zona 2,causa: error NBR de T2,0.9536356209150327,0.9283642623716154,0.9753311741363211,816,84
+zona 2,MemAE una fecha (error NBR),0.955575980392157,0.9391471171802055,0.9706469566993464,816,84
+zona 2,caída de NBR corregida (otoño → otoño),0.8717903828197946,0.8263626283846871,0.9125820640756304,816,84
+zona 2,forma del cambio,0.5925245098039216,0.5478958771008403,0.6355497928338002,816,84
+zona 2,% de talas con firma de fuego (umbral piloto),14.285714285714285,,,816,84
+zona 2,% de incendios con firma de fuego (umbral piloto),93.62745098039215,,,816,84
