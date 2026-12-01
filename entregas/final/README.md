@@ -6,7 +6,7 @@ Entregada el 30 de noviembre de 2026.
   [`final`](https://github.com/MarioCSalgado/Proyecto-Generative-Deep-Learning/blob/final/pipeline_vae_pino.ipynb).
   Las secciones nuevas respecto del avance 2 son 8c–8k y el resumen de la sección 9. Los scripts de
   [`scripts/`](../../scripts/) bajan los datos nuevos y corren cada sección por separado.
-- **Informe:** [`informe/informe_final.pdf`](informe/informe_final.pdf) (40 páginas) y su fuente LaTeX
+- **Informe:** [`informe/informe_final.pdf`](informe/informe_final.pdf) (37 páginas) y su fuente LaTeX
   [`informe/informe_final.tex`](informe/informe_final.tex).
 - **Presentación:** [`presentacion/presentacion_final.pdf`](presentacion/presentacion_final.pdf) (7 diapositivas,
   5 minutos).

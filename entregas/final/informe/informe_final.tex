@@ -24,6 +24,8 @@
 \usepackage{float}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[hidelinks]{hyperref}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
 
 \definecolor{azul}{HTML}{2A78D6}
 \definecolor{naranja}{HTML}{EB6834}
@@ -33,8 +35,6 @@
 \definecolor{rojo}{HTML}{C0392B}
 \definecolor{gris}{HTML}{8A8985}
 \definecolor{teal}{HTML}{0F766E}
-
-\newcommand{\pend}[1]{\textcolor{rojo}{\textbf{[pendiente: #1]}}}
 
 \tikzset{
   caja/.style={draw=#1!75!black, fill=#1!12, rounded corners=3pt, align=center, font=\small,
@@ -67,35 +67,29 @@
 
 %=====================================================================================================
 \begin{abstract}
-\noindent\textbf{Problema.} Detectar y caracterizar la degradación del terreno forestal (plantaciones y bosque nativo)
-del centro-sur de Chile con imágenes Sentinel-2, sin etiquetas de daño para entrenar. \textbf{Método.} Se entrenan
-modelos generativos y autoencoders \emph{solo con parches sanos} de $64\times64$ píxeles (NDVI, NBR, BSI y pendiente);
-el error de reconstrucción de un parche nuevo es su puntaje de daño. Se comparan un VAE, un autoencoder con memoria
-(MemAE), un VQ-VAE con prior transformer, un modelo de difusión y un VAE condicional temporal (CVAE) sobre 9 fechas
-(2022--2026), siempre contra índices sin aprendizaje. Con esas capas se arma un mapa de degradación al estilo del
-indicador ODS 15.3.1 (cobertura y productividad, con persistencia entre años), se estima el riesgo de erosión con RUSLE y
-todo se prueba, sin reentrenar, en una segunda zona del mismo incendio. \textbf{Resultados.} El MemAE detecta los
-incendios de 2023 con AUROC 0,994 (etiqueta MODIS independiente: 0,976), parecido al índice $-$NDVI (0,986 / 0,957); en
-la segunda zona, sin reentrenar, llega a 0,997 / 0,981. Su aporte está donde el índice es ciego: separa incendio de tala
-sin etiquetas de causa (0,987 con una fecha; el error NBR del CVAE, 0,985 en la zona piloto y 0,954 en la segunda) y
-ordena mejor las quemas parciales. Con dos fechas, índices de cambio bien elegidos igualan al CVAE para detectar. El mapa
-de degradación clasifica como degradado el 18,5\,\% de la zona piloto entre 2022 y 2026 (51.405\,ha; 6,8\,\% en la
-segunda zona), concentrado en plantaciones (23,8\,\% contra 1,7\,\% del nativo). Exigir persistencia elimina la falsa
-alarma que el cambio de un año produce en el bosque nativo (15--31\,\% $\rightarrow$ 0--0,1\,\%), y para la cobertura el
-modelo empata con la caída de NBR. RUSLE estima que el exceso de erosión bajó 74\,\% en tres años y que lo que queda se
-concentra en lo degradado sin recuperación (12\,\% del área, 77\,\% del exceso), cada vez más por cosechas e incendios
-posteriores. Como generador, el VAE colapsa hacia el ``bosque promedio''; el prior transformer baja la distancia de
-Fréchet de 4.246 a 803 y la difusión con predicción $v$ y SNR terminal cero da las muestras más nítidas (951; piso real
-562). La verosimilitud detecta al revés (0,13) y la difusión no puede ``sanar'' un incendio. \textbf{Conclusión.} El
-modelo no reemplaza al índice para decir \emph{dónde} hubo daño; aporta \emph{qué} lo causó sin etiquetas. La
-degradación se mide mejor con persistencia entre años que con el cambio de un año, y el suelo (erosión, carbono) queda
-como riesgo estimado, no medido.
+\noindent Este trabajo busca detectar y caracterizar la degradación del terreno forestal (plantaciones y bosque
+nativo) del centro-sur de Chile con imágenes Sentinel-2, sin etiquetas de daño para entrenar. Se entrenan modelos
+generativos \emph{solo con parches sanos} de $64\times64$ píxeles (NDVI, NBR, BSI y pendiente), y el error de
+reconstrucción de un parche nuevo es su puntaje de daño. Se comparan un VAE, un autoencoder con memoria (MemAE), un
+VQ-VAE con prior transformer, un modelo de difusión y un VAE condicional temporal (CVAE) sobre 9 fechas (2022--2026),
+siempre contra índices sin aprendizaje, y se prueban en una segunda zona sin reentrenar. El MemAE detecta los incendios
+de 2023 con AUROC 0,994 (0,976 con la etiqueta MODIS, independiente), parecido al índice $-$NDVI (0,986 / 0,957). Su
+aporte está donde el índice no ve: separa incendio de tala sin etiquetas de causa (0,987) y ordena mejor las quemas
+parciales. Con dos fechas, una resta de índices iguala al CVAE para detectar. Un mapa de degradación al estilo del
+indicador ODS 15.3.1, que exige persistencia entre años, clasifica como degradado el 18,5\,\% de la zona piloto
+(51.405\,ha), casi todo plantación, y elimina la falsa alarma que el cambio de un año produce en el bosque nativo; el
+modelo RUSLE estima que el exceso de erosión bajó 74\,\% en tres años. Como generadores, el VAE colapsa hacia el
+``bosque promedio'' (distancia de Fréchet 4.246; piso real 562), un prior transformer lo corrige (803) y la difusión con
+predicción $v$ da las muestras más nítidas (951). La verosimilitud detecta al revés (AUROC 0,13). En conclusión, el
+modelo no reemplaza al índice para decir \emph{dónde} hubo daño, pero aporta \emph{qué} lo causó sin etiquetas; el suelo
+queda como riesgo estimado, no medido.
 
 \vspace{6pt}
 \noindent\textbf{Palabras clave:} detección de anomalías, autoencoder variacional, MemAE, VQ-VAE, modelos de
 difusión, VAE condicional, degradación de la tierra, ODS 15.3.1, RUSLE, Sentinel-2, incendios forestales.
 \end{abstract}
 
+\setcounter{tocdepth}{2}
 \tableofcontents
 \newpage
 
@@ -108,8 +102,9 @@ grandes (en febrero de 2023 ardieron extensas áreas del Biobío, Ñuble y la Ar
 de ambos, erosión en las laderas desnudas. La degradación de la tierra se mide internacionalmente con el indicador ODS
 15.3.1 \cite{sims2021}, que combina cambio de cobertura, productividad de la vegetación y carbono del suelo. Para
 priorizar la restauración hace falta saber \emph{dónde} se degradó el terreno, \emph{qué} lo causó, \emph{si} se
-recupera y \emph{cuánto} suelo queda expuesto. Las imágenes Sentinel-2 \cite{drusch2012} cubren la zona cada pocos días a 10\,m, pero no hay etiquetas de daño a
-esa resolución: los perímetros de incendio son gruesos o incompletos y las talas no se registran de forma sistemática.
+recupera y \emph{cuánto} suelo queda expuesto. Las imágenes Sentinel-2 \cite{drusch2012} cubren la zona cada pocos días
+a 10\,m, pero no hay etiquetas de daño a esa resolución: los perímetros de incendio son gruesos o incompletos y las talas
+no se registran de forma sistemática.
 
 \subsection{Por qué modelos generativos}
 Un modelo generativo entrenado \emph{solo con terreno sano} aprende cómo se ve lo normal. Ante un parche dañado, lo
@@ -117,6 +112,11 @@ reconstruye mal o le asigna baja probabilidad, y esa diferencia sirve como punta
 ejemplo de daño \cite{ruff2021}. Eso resuelve la falta de etiquetas y, en principio, detecta cualquier tipo de daño, no
 solo el que se etiquetó. Además, un modelo que genera terreno sano permite preguntar ``¿cómo se vería este lugar si
 estuviera sano?'' (sección~\ref{sec:b2}).
+
+Conviene adelantar la respuesta, porque ordena el resto del informe: para decir \emph{dónde} hubo daño, un índice
+espectral bien elegido rinde igual que cualquiera de los modelos. El aporte del modelo está en decir \emph{qué} lo causó
+sin etiquetas y en ordenar las quemas parciales. Por eso el mapa de degradación (sección~\ref{sec:degmapa}) mide la
+cobertura con un índice, y el modelo aporta la capa que atribuye la causa.
 
 \subsection{Objetivos}
 \begin{enumerate}
@@ -134,7 +134,7 @@ degradación del \emph{terreno forestal} con toda la cubierta arbórea, y mide d
 la cobertura y la productividad. El tercero, el suelo, solo se estima como riesgo de erosión con un modelo empírico
 (RUSLE), sin mediciones. La tabla~\ref{tab:alcance} resume los cambios y su motivo.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
@@ -175,17 +175,17 @@ detectar con ellas exige invertir el generador por optimización en cada parche,
 \textbf{Teledetección.} El índice dNBR \cite{key2006} (diferencia del NBR antes y después del fuego) es el estándar para
 mapear severidad, y MODIS MCD64A1 \cite{giglio2018} da área quemada global a 500\,m. Hansen GFC \cite{hansen2013} mapea
 la pérdida anual de bosque por cualquier causa. RaV\AE{}n \cite{ruzicka2022} usa un VAE sobre Sentinel-2 para detectar
-cambios extremos a bordo de satélites, comparando latentes antes y después. La mayor parte de este proyecto usa
-\emph{una sola fecha} (la imagen después del daño), compara varias arquitecturas generativas y se centra en la causa y
-la recuperación; la sección~\ref{sec:temporal} agrega la comparación antes/después y un VAE condicional
-\cite{sohn2015} que aprende la transición sana entre dos fechas del mismo lugar.
+cambios extremos a bordo de satélites, comparando latentes antes y después. Este proyecto parte con \emph{una sola fecha}
+(la imagen después del daño), compara varias arquitecturas generativas y se centra en la causa y la recuperación; la
+sección~\ref{sec:temporal} agrega la comparación antes/después y un VAE condicional \cite{sohn2015} que aprende la
+transición sana entre dos fechas del mismo lugar.
 
 \textbf{Degradación de la tierra y erosión.} El indicador ODS 15.3.1 de la UNCCD \cite{sims2021} declara degradado un
 lugar si empeora cualquiera de sus tres subindicadores (cobertura, productividad y carbono del suelo): la regla ``uno
 fuera, todos fuera''. La productividad suele medirse con series de NDVI. La erosión hídrica se estima con la ecuación
 universal revisada de pérdida de suelo, RUSLE \cite{renard1997}, cuyo factor de cobertura puede derivarse del NDVI
-\cite{vanderknijff2000}. En Chile, una revisión reciente \cite{bosque2024} reporta 21.155\,kg/ha de pérdida de suelo en
-una cuenca recién talada, contra 243\,kg/ha en una cuenca de control.
+\cite{vanderknijff2000}. En Chile, una revisión reciente \cite{oyarzun2024} reporta 21.155\,kg/ha de pérdida de suelo
+en una cuenca recién talada, contra 243\,kg/ha en una cuenca de control.
 
 \textbf{Evaluación de modelos generativos.} FID \cite{heusel2017} compara medias y covarianzas de características de
 Inception; precisión y recall generativos \cite{kynkaanniemi2019} y cobertura y densidad \cite{naeem2020} separan
@@ -196,12 +196,12 @@ fidelidad de diversidad. Nalisnick et al.\ \cite{nalisnick2019} mostraron que lo
 \section{Metodología}
 
 \subsection{Datos: fuentes}
-La zona piloto es un rectángulo del Biobío (lon $-73{,}20$ a $-72{,}40$; lat $-37{,}60$ a $-36{,}80$; $\approx$70$\times$90\,km).
+La zona piloto es un rectángulo del Biobío de unos $70\times90$\,km (lon $-73{,}20$ a $-72{,}40$; lat $-37{,}60$ a $-36{,}80$).
 Con Google Earth Engine \cite{gorelick2017} se exportaron compuestos de mediana de Sentinel-2 L2A (máscara de nubes SCL,
-escenas con menos de 40\,\% de nubes):
+escenas con menos de 40\,\% de nubes; tabla~\ref{tab:compuestos}).
 
-\begin{table}[H]
-\centering\small
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llcl}
 \toprule
 Compuesto & Fechas & Escenas & Uso \\
@@ -213,6 +213,7 @@ Veranos y otoños 2024--2026 & 6 compuestos & 41--63 & recuperación y modelo te
 \bottomrule
 \end{tabular}
 \caption{Compuestos de Sentinel-2 usados.}
+\label{tab:compuestos}
 \end{table}
 
 De cada compuesto se guardan tres índices: NDVI (verdor), NBR $=(\mathrm{NIR}-\mathrm{SWIR_2})/(\mathrm{NIR}+\mathrm{SWIR_2})$
@@ -220,7 +221,7 @@ De cada compuesto se guardan tres índices: NDVI (verdor), NBR $=(\mathrm{NIR}-\
 2021 \cite{zanaga2022}, dos etiquetas de quemado ---\textbf{dNBR} $\geq0{,}25$ \cite{key2006}, a 10\,m pero en parte
 circular con el canal NBR del modelo, y \textbf{MODIS MCD64A1} \cite{giglio2018}, a 500\,m e independiente de
 Sentinel-2---, la pérdida anual de Hansen GFC v1.13 \cite{hansen2013} y el fuego MODIS 2021--2026 (para distinguir talas de
-incendios y detectar requemas).
+incendios y detectar requemas). La figura~\ref{fig:zona} muestra uno de los seis archivos de la zona.
 
 Para la parte de degradación se agregaron el tipo de bosque de MapBiomas Chile, colección 2.0, año 2022
 \cite{mapbiomas2025}, con la probabilidad de bosque natural de \emph{Natural Forests of the World} 2020 \cite{morris2025}
@@ -230,17 +231,19 @@ generalización se bajaron, con exactamente el mismo procedimiento, todas las ca
 incendio: la Araucanía oeste (Purén, Lumaco, Los Sauces; lon $-73{,}20$ a $-72{,}40$, lat $-38{,}45$ a $-37{,}65$), sin
 borde común con la zona piloto.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figuras/01_zona_piloto.jpg}
+  \includegraphics[width=0.85\linewidth]{figuras/01_zona_piloto.jpg}
   \caption{Uno de los seis archivos de la zona: NDVI después del incendio, máscara de árboles y las dos etiquetas de
   quemado (dNBR a 10\,m; MODIS a 500\,m).}
+  \label{fig:zona}
 \end{figure}
 
 \subsection{Preprocesamiento y tamaño final}
 \begin{itemize}
   \item \textbf{Parches} de $64\times64$ píxeles (640\,m) con al menos 80\,\% de árboles: 6.814 lugares y 29.656
-        muestras (un lugar aparece en varias fechas). Cada muestra tiene 4 canales: NDVI, NBR, BSI y pendiente.
+        muestras (un lugar aparece en varias fechas). Cada muestra tiene 4 canales: NDVI, NBR, BSI y pendiente
+        (figura~\ref{fig:parches}).
   \item \textbf{Etiquetas por parche:} \emph{sano} si tiene $\leq$2\,\% quemado según \emph{ambas} etiquetas;
         \emph{quemado} si tiene $\geq$50\,\% según la etiqueta usada; los intermedios se excluyen de la detección (se
         usan en la severidad, sección~\ref{sec:apl}).
@@ -260,14 +263,16 @@ borde común con la zona piloto.
         incendios de 2023 sin requema y 215 talas (Hansen $\geq$10\,\% en el año y $<$10\,\% antes, sin fuego).
 \end{itemize}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=0.85\linewidth]{figuras/02_parches_ejemplo.jpg}
+  \includegraphics[width=0.62\linewidth]{figuras/02_parches_ejemplo.jpg}
   \caption{Un parche sano (antes) y uno quemado (después) en sus cuatro canales.}
+  \label{fig:parches}
 \end{figure}
 
 \subsection{Flujo general}
-\begin{figure}[H]
+La figura~\ref{fig:flujo} resume el camino del satélite a la prioridad de restauración.
+\begin{figure}[tbp]
 \centering
 \begin{tikzpicture}[node distance=7mm and 7mm]
   \node[caja=gris, text width=3.4cm] (gee) {\textbf{Earth Engine}\\ Sentinel-2, WorldCover,\\ MODIS, Hansen, DEM};
@@ -276,23 +281,50 @@ borde común con la zona piloto.
   \node[caja=naranja, text width=3.4cm, below=of ent] (mod) {\textbf{Modelos}\\ VAE, MemAE, VQ-VAE,\\ prior, difusión, CVAE};
   \node[caja=naranja, text width=3.4cm, left=of mod] (punt) {\textbf{Puntaje de daño}\\ error de reconstrucción\\ (canal NBR)};
   \node[caja=aqua, text width=3.4cm, left=of punt] (eval) {\textbf{Evaluación}\\ AUROC (dNBR, MODIS)\\ contra índices};
-  \node[caja=aqua, text width=3.4cm, below=of eval] (mapa) {\textbf{Mapas}\\ dos y tres capas,\\ severidad};
-  \node[caja=aqua, text width=3.4cm, right=of mapa] (rec) {\textbf{Recuperación}\\ 2023--2026};
+  \node[caja=aqua, text width=3.4cm, below=of eval] (mapa) {\textbf{Mapas}\\ daño, causa\\ y degradación};
+  \node[caja=aqua, text width=3.4cm, right=of mapa] (rec) {\textbf{Recuperación}\\ 2023--2026, erosión};
   \node[caja=aqua, text width=3.4cm, right=of rec] (pri) {\textbf{Prioridad de}\\ \textbf{restauración}};
   \draw[flecha] (gee) -- (par); \draw[flecha] (par) -- (ent); \draw[flecha] (ent) -- (mod);
   \draw[flecha] (mod) -- (punt); \draw[flecha] (punt) -- (eval); \draw[flecha] (eval) -- (mapa);
   \draw[flecha] (mapa) -- (rec); \draw[flecha] (rec) -- (pri);
 \end{tikzpicture}
 \caption{Del satélite a la prioridad de restauración. Ningún modelo ve un parche dañado al entrenar.}
+\label{fig:flujo}
 \end{figure}
+
+\subsection{Modelos comparados}\label{sec:nombres}
+La tabla~\ref{tab:nombres} lista los modelos con el nombre que usan el texto y las figuras. Todos se entrenan solo con
+lo sano y comparten, salvo la difusión, la misma columna vertebral convolucional.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+Nombre & Qué es & Uso en el informe \\
+\midrule
+VAE & VAE convolucional con latente vectorial de 64 & modelo de la propuesta; generador \\
+AE espacial & autoencoder con latente en grilla $4\times4\times64$, sin restricción & control del efecto de la grilla \\
+MemAE & autoencoder en grilla con memoria de $N=5000$ prototipos, entrenado sin talas & \textbf{detector de una fecha} \\
+VQ-VAE + prior (B3) & latente discreto ($K=512$) y transformer causal sobre los 16 códigos & generador \\
+Difusión B2 / B2b & UNet DDPM; B2 predice el ruido $\varepsilon$, B2b predice $v$ con SNR terminal cero & generador y ``sanación'' \\
+T1 & MemAE condicionado a la fecha previa y a la estación & modelo temporal sin latente estocástico \\
+T2 (CVAE) & T1 + latente estocástico con prior condicional & \textbf{modelo temporal principal} \\
+T2c & KL de T2 calibrada contra el propio lugar, sin reentrenar & capa de cambio \\
+T2ns & T2 sin el canal de pendiente & capa de cambio de los mapas \\
+T3 & T2 con 3 fechas previas de contexto & variante (anexo~\ref{sec:anexo}) \\
+\bottomrule
+\end{tabularx}
+\caption{Modelos y nombres. La correspondencia con las secciones del notebook está en el anexo~\ref{sec:repro}.}
+\label{tab:nombres}
+\end{table}
 
 \subsection{Arquitecturas}\label{sec:arq}
 
-\paragraph{Columna vertebral común.} El VAE, el autoencoder espacial (control), el MemAE y el VQ-VAE comparten el
-mismo encoder y decoder convolucional (tabla~\ref{tab:capas}); solo cambia el \emph{cuello}.
+\paragraph{Columna vertebral común.} El VAE, el AE espacial, el MemAE y el VQ-VAE comparten el mismo encoder y decoder
+convolucional (tabla~\ref{tab:capas}); solo cambia el \emph{cuello}.
 
-\begin{table}[H]
-\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{llccr}
 \toprule
 Bloque & Capa & Entrada $\rightarrow$ salida & Detalle & Parámetros \\
@@ -323,7 +355,8 @@ Bloque & Capa & Entrada $\rightarrow$ salida & Detalle & Parámetros \\
 
 \noindent\textbf{Justificación.} Cuatro capas con paso 2 llevan $64\times64$ a $4\times4$: cada celda del latente
 resume $16\times16$ píxeles (160\,m), del orden de un rodal. El latente en \emph{grilla} (en vez de un vector) conserva
-dónde está cada cosa dentro del parche; en el benchmark esa decisión pesó más que el tipo de cuello (sección~\ref{sec:det}).
+dónde está cada cosa dentro del parche; en la comparación de detectores esa decisión pesó más que el tipo de cuello
+(sección~\ref{sec:det}).
 
 \paragraph{VAE \cite{kingma2014}.} El encoder entrega $\mu$ y $\log\sigma^2$ de 64 dimensiones; se muestrea
 $z=\mu+\sigma\odot\varepsilon$ y el decoder reconstruye. Genera muestreando $z\sim\mathcal N(0,I)$.
@@ -331,7 +364,7 @@ $z=\mu+\sigma\odot\varepsilon$ y el decoder reconstruye. Genera muestreando $z\s
 \paragraph{MemAE \cite{gong2019}.} Cada uno de los 16 vectores $z$ de la grilla se reemplaza por una combinación de
 pocos prototipos de una memoria $M\in\mathbb R^{N\times64}$ aprendida con datos sanos:
 $w=\mathrm{softmax}(Mz)$, encogimiento duro $\hat w_i=\max(w_i-\lambda,0)\,w_i/(|w_i-\lambda|+\epsilon)$ con $\lambda=2/N$,
-renormalización y $\hat z=\sum_i\hat w_i m_i$. Es el \textbf{detector final} ($N=5000$, entrenado sin talas).
+renormalización y $\hat z=\sum_i\hat w_i m_i$.
 
 \paragraph{VQ-VAE \cite{vandenoord2017}.} Cada vector se reemplaza por el código más cercano de un diccionario de
 $K=512$, actualizado con promedio móvil (0,99) y gradiente directo (\emph{straight-through}). Un parche queda descrito
@@ -341,24 +374,81 @@ por 16 índices.
 cabezas, capa intermedia de 1024, GELU, normalización previa), token de inicio y posición aprendida, sobre los 16
 índices en orden de lectura; cabeza lineal a 512 clases. 3,43\,M de parámetros. El VQ-VAE queda congelado.
 
-\paragraph{Difusión (B2) \cite{ho2020}.} UNet \cite{ronneberger2015} de 12,76\,M de parámetros con 4 niveles
-($64\rightarrow32\rightarrow16\rightarrow8$ píxeles; 64, 128, 128 y 256 canales), un bloque residual por nivel
-(GroupNorm, SiLU, convoluciones $3\times3$, el tiempo sumado entre ambas), auto-atención de 4 cabezas en 16 y 8 píxeles,
-bajada con convolución de paso 2 y subida con vecino más cercano y convolución (sin convoluciones transpuestas, para no
-repetir el tablero de ajedrez de la sección~\ref{sec:artefactos}). El tiempo entra con una codificación sinusoidal y un
-MLP de dos capas.
+\paragraph{Difusión (B2, B2b) \cite{ho2020}.} UNet \cite{ronneberger2015} de 12,76\,M de parámetros
+(tabla~\ref{tab:unet}). Cada bloque residual aplica GroupNorm, SiLU y una convolución $3\times3$, suma la codificación del
+tiempo, repite GroupNorm, SiLU, \emph{dropout} y convolución $3\times3$, y suma un atajo (convolución $1\times1$ si cambian
+los canales). En 16 y 8 píxeles se agrega auto-atención de 4 cabezas. La bajada usa convolución de paso 2 y la subida,
+vecino más cercano y convolución (sin convoluciones transpuestas, para no repetir el tablero de ajedrez de la
+sección~\ref{sec:artefactos}). El tiempo entra con una codificación sinusoidal de 64 y un MLP de dos capas ($64\rightarrow256\rightarrow256$).
 
-\paragraph{Modelo temporal: MemAE condicional (T1) y CVAE (T2) \cite{sohn2015}.} Reconstruyen la fecha \emph{posterior}
-$x$ de un par de fechas del mismo lugar, dado el estado \emph{previo} $x'$ y la estación de las dos fechas $s$ (4
-valores). T1 es el MemAE final con dos entradas más en el decoder: un contexto de $x'$ (un encoder chico, de base 16, hasta
-$8\times4\times4$) y $s$ repetida en la grilla (1,91\,M parámetros). T2 agrega un latente estocástico. El
-\emph{posterior} $q(z\mid x,x',s)$ sale de una convolución $1\times1$ sobre [encoder de $x$, contexto, $s$]. El
-\emph{prior condicional} $p(z\mid x',s)$ sale de un encoder propio de $x'$ más $s$. Ambos dan $\mu$ y $\log\sigma^2$ en la
-grilla $4\times4\times64$; $z$ pasa por la memoria y el decoder (2,11\,M parámetros). El prior no ve la fecha
-posterior: al muestrearlo y decodificar se obtienen \emph{futuros sanos esperados} para ese lugar. Dos variantes de
-T2 cambian una sola cosa cada una: \textbf{T3} recibe las 3 fechas previas (más una máscara por cada fecha que falte) en
-vez de una, y \textbf{T2ns} no recibe el canal de pendiente: la pendiente se copia a la salida y la pérdida se calcula
-solo en los tres índices.
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcr}
+\toprule
+Etapa & Capas & Salida & Parámetros \\
+\midrule
+Tiempo & sinusoidal 64 + MLP ($64\rightarrow256\rightarrow256$) & vector de 256 & 82.432 \\
+Entrada & Conv $3\times3$ & $64\times64\times64$ & 2.368 \\
+\midrule
+Bajada, 64 px & bloque residual; Conv paso 2 & $64\times32\times32$ & 90.560 + 36.928 \\
+Bajada, 32 px & bloque residual ($64\rightarrow128$); Conv paso 2 & $128\times16\times16$ & 263.040 + 147.584 \\
+Bajada, 16 px & bloque residual + atención; Conv paso 2 & $128\times8\times8$ & 394.880 + 147.584 \\
+Bajada, 8 px & bloque residual ($128\rightarrow256$) + atención & $256\times8\times8$ & 1.248.512 \\
+\midrule
+Medio, 8 px & bloque + atención; bloque & $256\times8\times8$ & 1.510.656 + 1.246.976 \\
+\midrule
+Subida, 8 px & 2 bloques + atención (con conexión de salto); subida & $256\times16\times16$ & 4.136.704 + 590.080 \\
+Subida, 16 px & 2 bloques + atención ($\rightarrow128$); subida & $128\times32\times32$ & 1.315.072 + 147.584 \\
+Subida, 32 px & 2 bloques ($\rightarrow128$); subida & $128\times64\times64$ & 936.320 + 147.584 \\
+Subida, 64 px & 2 bloques ($\rightarrow64$) & $64\times64\times64$ & 312.704 \\
+\midrule
+Salida & GroupNorm + SiLU + Conv $3\times3$ & $4\times64\times64$ & 2.436 \\
+\midrule
+\multicolumn{3}{l}{Total} & 12.760.004 \\
+\bottomrule
+\end{tabular}
+\caption{UNet de la difusión. Cada bloque de subida recibe concatenada la salida del nivel correspondiente de la
+bajada (conexión de salto).}
+\label{tab:unet}
+\end{table}
+
+\paragraph{Modelo temporal: T1 y CVAE (T2) \cite{sohn2015}.} Reconstruyen la fecha \emph{posterior} $x$ de un par de
+fechas del mismo lugar, dado el estado \emph{previo} $x'$ y la estación de las dos fechas $s$ (4 valores). T1 es el MemAE
+con dos entradas más en el decoder: un contexto $c$ de $x'$ (un encoder chico de 4 convoluciones, de 16 a 128 canales,
+más una convolución $1\times1$ a $8\times4\times4$) y $s$ repetida en la grilla (1,91\,M parámetros). T2 agrega un latente
+estocástico (figura~\ref{fig:cvae}): el \emph{posterior} $q(z\mid x,x',s)$ sale de una convolución $1\times1$ sobre
+[encoder de $x$, $c$, $s$], y el \emph{prior condicional} $p(z\mid x',s)$, de un encoder propio de $x'$ más $s$. Ambos dan
+$\mu$ y $\log\sigma^2$ en la grilla $4\times4\times64$; $z$ pasa por la memoria y el decoder (2,11\,M parámetros). El
+prior no ve la fecha posterior: al muestrearlo y decodificar se obtienen \emph{futuros sanos esperados} para ese lugar.
+T3 y T2ns cambian una sola cosa cada uno: T3 recibe las 3 fechas previas (más una máscara por cada fecha que falte), y
+T2ns no recibe la pendiente (se copia a la salida y la pérdida se calcula solo en los tres índices).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small]
+  \node[caja=gris, text width=1.5cm] (x)  at (0.1,2.2)  {$x$\\ posterior\\ $4\times64^2$};
+  \node[caja=gris, text width=1.5cm] (xp) at (0.1,-1.1) {$x'$\\ previa\\ $4\times64^2$};
+  \node[caja=azul, text width=3.0cm] (enc) at (3.4,2.2)  {\textbf{Encoder} (tabla~\ref{tab:capas})\\ + Conv $1\times1$ $\rightarrow 64\times4\times4$};
+  \node[caja=azul, text width=3.0cm] (ctx) at (3.4,0)    {\textbf{Encoder de contexto}\\ 4 Conv (16$\rightarrow$128)\\ + Conv $1\times1$ $\rightarrow c$: $8\times4\times4$};
+  \node[caja=violeta, text width=3.0cm] (pri) at (3.4,-2.2) {\textbf{Encoder del prior}\\ 4 Conv (16$\rightarrow$128)\\ $\rightarrow 128\times4\times4$};
+  \node[caja=azul, text width=2.9cm] (qh) at (7.6,2.2)  {Conv $1\times1$ sobre $[\cdot, c, s]$\\ $q(z\mid x,x',s)$: $\mu,\log\sigma^2$};
+  \node[caja=violeta, text width=2.9cm] (ph) at (7.6,-2.2) {Conv $1\times1$ sobre $[\cdot, s]$\\ $p(z\mid x',s)$: $\mu,\log\sigma^2$};
+  \node[caja=naranja, text width=2.9cm] (z)   at (12.0,2.2) {$z=\mu+\sigma\odot\varepsilon$\\ (grilla $4\times4\times64$)};
+  \node[caja=naranja, text width=2.9cm] (mem) at (12.0,0)   {\textbf{Memoria}\\ $N=5000$ prototipos};
+  \node[caja=naranja, text width=2.9cm] (dec) at (12.0,-2.2) {Conv $1\times1$ sobre $[\hat z,c,s]$\\ (76$\rightarrow$256) + \textbf{Decoder} $\rightarrow\hat x$};
+  \draw[flecha] (x) -- (enc); \draw[flecha] (enc) -- (qh);
+  \draw[flecha] (xp.east) -- (ctx.west); \draw[flecha] (xp.east) -- (pri.west);
+  \draw[flecha] (ctx.north east) -- (qh.south west);
+  \draw[flecha] (pri) -- (ph);
+  \draw[flecha] (qh) -- node[above, font=\scriptsize]{entrenar} (z);
+  \draw[flecha, dashed] (ph.south) -- ++(0,-0.45) -| node[pos=0.75, right, font=\scriptsize, align=left]{futuros\\ esperados} (14.1,2.2) -- (z.east);
+  \draw[flecha] (z) -- (mem); \draw[flecha] (mem) -- (dec);
+  \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, draw=rojo] (qh.south) -- node[right, text=rojo, font=\scriptsize]{$\mathrm{KL}(q\Vert p)$} (ph.north);
+\end{tikzpicture}
+\caption{CVAE temporal (T2). El contexto $c$ y la estación $s$ (4 valores, repetida en la grilla) entran
+también en el decoder. Al entrenar, $z$ se muestrea del posterior; para generar futuros sanos esperados, del prior (línea punteada).}
+\label{fig:cvae}
+\end{figure}
 
 \subsection{Funciones de pérdida}
 Con $x$ el parche normalizado, $\hat x$ su reconstrucción y $D=4\cdot64\cdot64$:
@@ -375,27 +465,26 @@ donde $H(\hat w)$ es la entropía media de los pesos de la memoria (como en el M
 gradiente, $c_i$ son los índices del VQ-VAE y, en la difusión, el objetivo $y$ es el
 ruido $\varepsilon$ (B2) o $v=\sqrt{\bar\alpha_t}\,\varepsilon-\sqrt{1-\bar\alpha_t}\,x_0$ (B2b, \cite{salimans2022}),
 con $t$ uniforme en $\{1,\dots,1000\}$ y calendario coseno \cite{nichol2021}. B2 recorta $\bar\alpha_{1000}$ a $10^{-5}$;
-B2b usa $\bar\alpha_{1000}=0$ (``SNR terminal cero'', \cite{lin2024}).
+B2b usa $\bar\alpha_{1000}=0$ (``SNR terminal cero'', \cite{lin2024}). T1 usa la pérdida del MemAE.
 
 \subsection{Puntajes de daño y comparaciones sin modelo}
 El puntaje principal es el \textbf{error NBR}: $\frac1{HW}\sum_p(x_{\mathrm{NBR},p}-\hat x_{\mathrm{NBR},p})^2$. Se
 eligió por AUROC de validación entre el error total, el error por canal y puntajes del latente (KL, distancia a la
 memoria, error de cuantización), y ganó en todos los modelos. En B3 se prueba además $-\log p(c_1,\dots,c_{16})$ y en B2,
-el error entre el parche y su versión ``sanada''. En el modelo temporal se usan
-además la KL entre el posterior y el prior condicional, su versión calibrada contra el propio lugar (T2c,
-sección~\ref{sec:t_banco}) y el error contra el futuro esperado. Siempre se compara con dos referencias sin aprendizaje:
-\textbf{$-$NDVI medio} del parche y \textbf{distancia a la media} de los sanos de train (y, con dos fechas, con índices
-de cambio).
+el error entre el parche y su versión ``sanada''. En el modelo temporal se usan además la KL entre el posterior y el
+prior condicional, su versión calibrada contra el propio lugar (T2c, sección~\ref{sec:t_banco}) y el error contra el
+futuro esperado. Siempre se compara con dos referencias sin aprendizaje: \textbf{$-$NDVI medio} del parche y
+\textbf{distancia a la media} de los sanos de train (y, con dos fechas, con índices de cambio).
 
 \subsection{Hiperparámetros}
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X}
 \toprule
 Modelo & Hiperparámetros \\
 \midrule
 Autoencoders & 50 épocas, lote 64, AdamW \cite{loshchilov2019} con tasa $10^{-3}$ y sin decaimiento de pesos; latente de 64 (VAE) o $4\times4\times64$; época elegida por el menor error en los sanos de validación. $\beta=0{,}1$, $N=5000$ y $K=512$ elegidos por AUROC de validación entre $\beta\in\{0;0{,}1;0{,}5;1;2;4\}$, $N\in\{100;500;2000;5000\}$ y $K\in\{32;128;512\}$. \\
-Modelo temporal (T1, T2, T3, T2ns) & Los del MemAE final. Datos: pares de sanos estables de train en todas las combinaciones hacia adelante de las 9 fechas (41.001 pares), 8 pares al azar por lugar en cada época. T2: $\beta=1$ con calentamiento lineal en 10 épocas; época elegida por el ELBO de validación (reconstrucción + KL con $\beta$ completo). T2 con 5 semillas; T3 y T2ns con una. \\
+Modelo temporal (T1, T2, T3, T2ns) & Los del MemAE. Datos: pares de sanos estables de train en todas las combinaciones hacia adelante de las 9 fechas (41.001 pares), 8 pares al azar por lugar en cada época. T2: $\beta=1$ con calentamiento lineal en 10 épocas; época elegida por el ELBO de validación (reconstrucción + KL con $\beta$ completo). T2 con 5 semillas; T3 y T2ns con una. \\
 Prior (B3) & 60 épocas, lote 256, AdamW $3\cdot10^{-4}$ con decaimiento $0{,}01$, tasa \emph{one-cycle}, recorte del gradiente a 1, \emph{dropout} 0,1; época elegida por la NLL de validación (la 6). \\
 Difusión (B2, B2b) & 150 épocas (24.000 pasos), lote 64, AdamW $2\cdot10^{-4}$, recorte del gradiente a 1, \emph{dropout} 0,1, precisión mixta (fp16), promedio móvil de pesos 0,999 (es el que se evalúa); época elegida por la pérdida de validación con ruido fijo. Muestreo ancestral de 250 pasos con la estimación de $x_0$ recortada al rango del train (elegido por Fréchet contra la validación); sanación con DDIM \cite{song2021} determinista en pasos de 20 desde $t^*\in\{100,200,400,600,800\}$. \\
 \bottomrule
@@ -403,6 +492,7 @@ Difusión (B2, B2b) & 150 épocas (24.000 pasos), lote 64, AdamW $2\cdot10^{-4}$
 \caption{Hiperparámetros. Reglas del proyecto: un cambio por experimento; todo se elige con validación y el test solo se
 reporta; AUROC con IC 95\,\% por \emph{bootstrap} estratificado (2000 remuestreos); diferencias $<$0,03 se describen
 como ``parecidas''.}
+\label{tab:hiper}
 \end{table}
 
 \subsection{Métricas de calidad generativa}\label{sec:metricas}
@@ -420,9 +510,10 @@ claros, suelo desnudo), desviación del NDVI (textura) y diferencia entre vecino
 
 \subsection{Entorno experimental}
 Todo corrió en un portátil con GPU NVIDIA RTX 3060 Laptop (6\,GB), 16\,GB de RAM, PyTorch 2.5.1 con CUDA 12.1. La
-descarga de datos se hizo en Google Earth Engine (exportación a Drive y \texttt{computePixels}).
+descarga de datos se hizo en Google Earth Engine (exportación a Drive y \texttt{computePixels}). La
+tabla~\ref{tab:costo} resume el costo de cada modelo.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \begin{tabular}{lrrr}
 \toprule
@@ -430,18 +521,19 @@ Modelo & Parámetros & Épocas & Tiempo de entrenamiento \\
 \midrule
 VAE $\beta=0{,}1$ & 2,17\,M & 50 & 2,2 min \\
 AE espacial (control) & 1,42\,M & 50 & 2,5 min \\
-MemAE $N=5000$ sin talas (detector final) & 1,74\,M & 50 & 3,6 min \\
+MemAE $N=5000$ sin talas & 1,74\,M & 50 & 3,6 min \\
 VQ-VAE $K=512$ & 1,45\,M & 50 & 4,9 min \\
-MemAE condicional (T1) & 1,91\,M & 50 & 3,4 min \\
-CVAE temporal (T2) & 2,11\,M & 50 & 4,1 min \\
-CVAE con 3 fechas (T3) & 2,12\,M & 50 & 4,8 min \\
-CVAE sin pendiente (T2ns) & 2,11\,M & 50 & 4,0 min \\
+T1 (MemAE condicional) & 1,91\,M & 50 & 3,4 min \\
+T2 (CVAE temporal) & 2,11\,M & 50 & 4,1 min \\
+T3 (CVAE con 3 fechas) & 2,12\,M & 50 & 4,8 min \\
+T2ns (CVAE sin pendiente) & 2,11\,M & 50 & 4,0 min \\
 Prior transformer (B3) & 3,43\,M & 60 & 12 min$^{*}$ \\
 Difusión (B2 y B2b, cada una) & 12,76\,M & 150 & 112 / 107 min \\
 \bottomrule
 \end{tabular}
 \caption{Costo de cada modelo. En total quedaron 78 modelos entrenados (barridos, 5 semillas por configuración,
 repeticiones para las curvas por época). $^{*}$Compartiendo la GPU con la difusión.}
+\label{tab:costo}
 \end{table}
 
 \noindent El cuello de botella fue la memoria RAM: correr el notebook completo en un solo proceso se cayó dos veces, y
@@ -449,7 +541,7 @@ se resolvió con un script que ejecuta solo las celdas necesarias de cada secci�
 
 \subsection{Detección de daño}\label{sec:det}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \begin{tabular}{lccc}
 \toprule
@@ -471,69 +563,85 @@ Distancia a la media (sin aprendizaje) & 0,983 & 0,940 & --- \\
 \label{tab:det}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=0.9\linewidth]{figuras/ppt_final_auroc.jpg}
-  \caption{AUROC de test con IC 95\,\%. El paso de VAE con error total a error NBR (E9) y luego a MemAE explica casi
+  \includegraphics[width=0.72\linewidth]{figuras/ppt_final_auroc.jpg}
+  \caption{AUROC de test con IC 95\,\%. El paso de VAE con error total a error NBR y luego a MemAE explica casi
   toda la mejora; el índice $-$NDVI queda cerca.}
+  \label{fig:auroc}
 \end{figure}
 
-\noindent\textbf{Lectura.} (1) Elegir el puntaje por validación (error del canal NBR en vez del error total) subió el
-VAE de 0,82 a 0,96. (2) Pasar del vector a la grilla $4\times4$ explica casi todo lo demás: el AE espacial sin memoria ya
-llega a 0,984. (3) El MemAE final es el más alto y estable, pero \textbf{queda parecido al índice $-$NDVI} (diferencia
-$<$0,03 con dNBR; 0,020 con MODIS): el modelo no se justifica como ``mejor detector de que hubo daño''. Su aporte está en
-otras preguntas (sección~\ref{sec:apl}).
+\noindent\textbf{Lectura} (tabla~\ref{tab:det} y figura~\ref{fig:auroc}). (1) Elegir el puntaje por validación (error
+del canal NBR en vez del error total) subió el VAE de 0,82 a 0,96. (2) Pasar del vector a la grilla $4\times4$ explica
+casi todo lo demás: el AE espacial sin memoria ya llega a 0,984. (3) El MemAE final es el más alto y estable, pero
+\textbf{queda parecido al índice $-$NDVI} (diferencia $<$0,03 con dNBR; 0,020 con MODIS): el modelo no se justifica como
+``mejor detector de que hubo daño''. Su aporte está en otras preguntas.
 
-\paragraph{Causa del daño sin etiquetas (E13).} Con Hansen y el fuego MODIS 2021--22 se definieron talas rasas recientes
-(71 parches) e incendios de la misma edad (32). Como el train tenía talas, el MemAE aprendió a reconstruirlas: casi no
+\paragraph{Causa del daño sin etiquetas.} Con Hansen y el fuego MODIS 2021--22 se definieron talas rasas recientes
+(71 parches) e incendios de la misma edad (32). Si el train incluye talas, el MemAE aprende a reconstruirlas: casi no
 las marca (tala contra sano 0,66), pero por eso mismo separa incendio de tala sin haber visto ninguna etiqueta de causa:
-0,979 [0,949; 0,996] (incendio 2023) y 0,882 (incendio de la misma edad), contra $\leq$0,76 de cualquier índice. Con el
-train sin talas (detector final), 0,987 y 0,869. Esta comparación es con índices de \emph{una fecha}. Con la fecha
-previa y a igual magnitud del cambio, un índice de la forma del cambio supera al modelo; sin emparejar, el error NBR del
-CVAE temporal sigue siendo la mejor capa de causa sin etiquetas (sección~\ref{sec:temporal}).
+0,979 [0,949; 0,996] (incendio 2023) y 0,882 (incendio de la misma edad), contra $\leq$0,76 de cualquier índice de una
+fecha. El detector final, entrenado sin talas, da 0,987 y 0,869. Con la fecha previa disponible el panorama cambia
+(sección~\ref{sec:temporal}).
 
 \subsection{Curvas de pérdida y Fréchet por época}
-Para seguir el aprendizaje se repitieron el VAE $\beta=0{,}1$ y el detector final guardando el modelo en 12 épocas.
+Para seguir el aprendizaje se repitieron el VAE $\beta=0{,}1$ y el detector final guardando el modelo en 12 épocas
+(figuras~\ref{fig:curvas} y~\ref{fig:fdepocas}); la figura~\ref{fig:curvasdif} muestra las curvas de la difusión.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=0.88\linewidth]{figuras/29_C1_curvas.jpg}
+  \includegraphics[width=0.72\linewidth]{figuras/29_C1_curvas.jpg}
   \caption{Curvas por época. Arriba: error de reconstrucción en train y validación sana (sin sobreajuste en ninguno).
   Abajo: el término de regularización. En el VAE la KL por dimensión baja de 0,035 a 0,019; en el MemAE la entropía de
   los pesos sube (de $\sim$50 a $\sim$400 prototipos efectivos): la memoria se vuelve menos rala. Línea punteada: época
   elegida por validación.}
+  \label{fig:curvas}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=0.75\linewidth]{figuras/30_C1_FD_epocas.jpg}
+  \includegraphics[width=0.58\linewidth]{figuras/30_C1_FD_epocas.jpg}
   \caption{Distancia de Fréchet por época. Las reconstrucciones llegan cerca del piso real (562) en pocas épocas (MemAE
   577 en la época 7, VAE 600 en la 50). Las muestras del prior del VAE mejoran en todas las épocas (8.548 $\rightarrow$
   3.987) pero quedan unas 7 veces sobre el piso.}
+  \label{fig:fdepocas}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figuras/48_B2_curvas.jpg}
+  \caption{Pérdida de la difusión por época (escala logarítmica; las dos variantes tienen objetivos distintos, así que
+  sus valores no se comparan entre sí). La validación se calcula con ruido fijo. Ninguna sobreajusta y las dos seguían
+  bajando en la época 150, que es la elegida.}
+  \label{fig:curvasdif}
 \end{figure}
 
 \noindent La detección se aprende muy temprano: el AUROC de validación del error NBR ya es 0,990 (MemAE) y 0,983 (VAE)
 en la época 3, y 0,990 / 0,984 en la 50. El resto del entrenamiento mejora la reconstrucción, no la detección.
 
 \subsection{Resultados cualitativos: progresión y muestras}
+La figura~\ref{fig:progresion} muestra cómo mejoran las reconstrucciones y la figura~\ref{fig:muestrasep}, las muestras
+del prior del VAE a lo largo del entrenamiento.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=0.88\linewidth]{figuras/31_C1_progresion.jpg}
+  \includegraphics[width=0.72\linewidth]{figuras/31_C1_progresion.jpg}
   \caption{Reconstrucción del NBR de 2 sanos y 2 quemados en las épocas 1, 5, 10, 25 y 50. En la época 1 aparece el
   tablero de ajedrez de las convoluciones transpuestas; desde la 5 ya hay caminos y bordes de rodal.}
+  \label{fig:progresion}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=0.75\linewidth]{figuras/32_C1_muestras_epocas.jpg}
+  \includegraphics[width=0.58\linewidth]{figuras/32_C1_muestras_epocas.jpg}
   \caption{Muestras del prior del VAE ($z\sim\mathcal N(0,I)$, mismo ruido en todas las épocas). Pasan de un verde
   parejo a manchas suaves, pero nunca tienen caminos ni suelo desnudo.}
+  \label{fig:muestrasep}
 \end{figure}
 
 \subsection{Calidad generativa: real contra generado}\label{sec:gen}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccccc}
 \toprule
@@ -554,27 +662,30 @@ Difusión B2 ($\varepsilon$, $\bar\alpha_T=10^{-5}$) & 12.381 & 0,38 & 0,43 & 0,
 \label{tab:gen}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=0.85\linewidth]{figuras/43_B3_muestras.jpg}
+  \includegraphics[width=0.7\linewidth]{figuras/43_B3_muestras.jpg}
   \caption{Parches reales y generados (NDVI). El VAE con $\beta=0{,}1$ genera ``bosque promedio''; con $\beta=4$ hay
   más variación pero sin suelo desnudo; el prior transformer sobre los códigos del VQ-VAE genera claros y caminos, aunque
   borrosos.}
+  \label{fig:b3muestras}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figuras/44_B3_precision_recall.jpg}
+  \includegraphics[width=0.85\linewidth]{figuras/44_B3_precision_recall.jpg}
   \caption{Izquierda: precisión contra recall. El barrido de $\beta$ del VAE y la temperatura del prior transformer
   recorren la misma frontera entre fidelidad y diversidad. Derecha: distancia de Fréchet (escala logarítmica); el prior
   aprendido queda cerca del techo de su decoder.}
+  \label{fig:pr}
 \end{figure}
 
-\noindent\textbf{B3: el problema del VAE era el prior.} Con el mismo decoder del VQ-VAE, pasar de códigos
-independientes a un transformer baja la Fréchet de 2.626 a 803, a 180 del techo que impone ese decoder. Ninguna muestra
-copia una secuencia completa del train, y la secuencia de train más parecida difiere en 13 de 16 códigos (lo mismo que
-un parche real nuevo): no memoriza. El prior sobreajusta pronto (mejor época 6 de 60): las 10.188 secuencias de
-train son todas distintas y hay $512^{16}$ combinaciones posibles.
+\noindent\textbf{B3: el problema del VAE era el prior} (tabla~\ref{tab:gen}, figuras~\ref{fig:b3muestras}
+y~\ref{fig:pr}). Con el mismo decoder del VQ-VAE, pasar de códigos independientes a un transformer baja la Fréchet de
+2.626 a 803, a 180 del techo que impone ese decoder. Ninguna muestra copia una secuencia completa del train, y la
+secuencia de train más parecida difiere en 13 de 16 códigos (lo mismo que un parche real nuevo): no memoriza. El prior
+sobreajusta pronto (mejor época 6 de 60): las 10.188 secuencias de train son todas distintas y hay $512^{16}$
+combinaciones posibles.
 
 \paragraph{B2: difusión.}\label{sec:b2} Un solo cambio, la parametrización ($\varepsilon$ con $\bar\alpha_T=10^{-5}$
 $\rightarrow$ $v$ con $\bar\alpha_T=0$), baja la Fréchet de 12.381 a 951. En B2 el NDVI medio por parche va de 0,07 a
@@ -585,81 +696,51 @@ Le falta, en cambio, la cola de suelo desnudo (5,5\,\% de píxeles con NDVI $<0{
 detrás de B3 en Fréchet (951 contra 803). En precisión y recall está en la misma frontera que los demás: con la
 precisión de B3 (0,70) tiene más recall (0,38 contra 0,25). Tampoco memoriza: la distancia mediana al parche de train más
 cercano es 68,4, contra 72,7 de un sano real nuevo, y el 6,6\,\% de las muestras queda más cerca que el percentil 5 de los
-reales (lo esperado sería 5\,\%). Las dos variantes seguían bajando su pérdida de validación en la época 150.
+reales (lo esperado sería 5\,\%).
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=0.85\linewidth]{figuras/45_B2_muestras.jpg}
+  \includegraphics[width=0.7\linewidth]{figuras/45_B2_muestras.jpg}
   \caption{Parches generados por difusión desde ruido puro (NDVI). B2 genera parches con el nivel global descalibrado
   (lavados o casi sin vegetación); B2b corrige el nivel y conserva caminos y bordes nítidos.}
   \label{fig:b2muestras}
 \end{figure}
 
-\subsection{Aplicaciones del detector}\label{sec:apl}
+\subsection{Severidad y mapa de daño de una fecha}\label{sec:apl}
 
-\paragraph{Severidad (A1).} En todos los parches post de test, el error NBR del MemAE crece con la severidad: Spearman
+\paragraph{Severidad.} En todos los parches post de test, el error NBR del MemAE crece con la severidad: Spearman
 0,85 [0,73; 0,90] con la fracción quemada dNBR y 0,80 con MODIS (IC por \emph{bootstrap} de 41 bloques espaciales). En
 los 238 parches intermedios (2--50\,\% quemado) ordena mejor que el índice: diferencia pareada con $-$NDVI de +0,15
 [+0,03; +0,26] con MODIS. Dentro de lo ya quemado, los índices bastan.
 
-\paragraph{Mapa de dos capas (A2).} La capa de \emph{pérdida} es el $-$NDVI y la de \emph{causa}, el MemAE (umbral: p95
-de los sanos de validación). El 95\,\% de los incendios de 2023 queda como ``incendio'', el 96\,\% de los sanos como
-``sin pérdida'' y la mitad de las talas como ``pérdida sin firma de fuego''. A 10\,m el MemAE no localiza píxel a píxel
-(AUROC 0,81) pero sí promediado en 64\,px (0,98), como el $-$NDVI (0,97).
+\paragraph{Mapa de dos capas.} La capa de \emph{pérdida} es el $-$NDVI y la de \emph{causa}, el MemAE (umbral: p95
+de los sanos de validación; figura~\ref{fig:mapa2}). El 95\,\% de los incendios de 2023 queda como ``incendio'', el
+96\,\% de los sanos como ``sin pérdida'' y la mitad de las talas como ``pérdida sin firma de fuego''. A 10\,m el MemAE no
+localiza píxel a píxel (AUROC 0,81) pero sí promediado en 64\,px (0,98), como el $-$NDVI (0,97). Este mapa compara contra
+el bosque típico; la sección siguiente lo rehace comparando cada lugar consigo mismo.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figuras/38_A2_mapa_dos_capas.jpg}
+  \includegraphics[width=0.85\linewidth]{figuras/38_A2_mapa_dos_capas.jpg}
   \caption{Mapa de dos capas de la zona (otoño 2023): sin pérdida, pérdida sin firma de fuego (tala u otra), incendio y
   quema parcial o entorno (solo el MemAE).}
-\end{figure}
-
-\paragraph{Recuperación 2023--2026 (A3).} Con los mismos lugares en seis fechas nuevas (umbral por fecha = p95 de 293
-sanos estables de validación), el NDVI de lo quemado vuelve rápido (del 41\,\% al 83\,\% del sano), pero el NBR más lento
-(67\,\% en 2025--26). El MemAE sigue al NBR: en el verano 2024--25 marca el 60\,\% de lo quemado, contra el 22\,\% del
-$-$NDVI; en el otoño 2025, 42\,\% contra 24\,\%. Distingue rebrote verde de bosque recuperado (hipótesis sin
-validación de campo). \emph{Corrección:} al comparar cada lugar con su propio estado antes del fuego, esa brecha se
-reduce a unos 7 puntos y parte del 60\,\% resulta ser del propio MemAE (sección~\ref{sec:temporal}).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{figuras/40_A3_trayectorias.jpg}
-  \caption{Fracción de lo quemado en 2023 que sigue sobre el umbral sano de cada fecha, y NDVI y NBR medios.}
-\end{figure}
-
-\paragraph{Prioridad de restauración (A6).} Lo quemado con recuperación pendiente a 2026 (sin cubierta verde según el
-NDVI, o incompleta según el MemAE) y pendiente media $\geq$30\,\% queda con prioridad alta: 48 parches, \textbf{1.966\,ha}
-(42 de ellos marcados solo por el modelo). Con el NDVI solo serían 6 parches (246\,ha). Es un criterio de ejemplo, sin
-validación en terreno, y se apoya en el MemAE de una fecha, que marca de más. La sección~\ref{sec:temporal} la
-corrige: sin sesgo de pendiente, la prioridad alta queda entre 287 y 1.229\,ha.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.92\linewidth]{figuras/42_A6_prioridad.jpg}
-  \caption{Prioridad de restauración de los parches quemados en 2023.}
+  \label{fig:mapa2}
 \end{figure}
 
 \subsection{Modelo temporal: lo que cambia una segunda fecha}\label{sec:temporal}
 
 Todo lo anterior mira una sola fecha. Con la serie de 9 fechas se probó si un modelo que conoce el estado
-\emph{previo} del lugar responde mejor las preguntas donde el índice de una fecha era ciego. Cada paso cambia una sola
-cosa respecto del anterior:
-\begin{itemize}
-  \item \textbf{Modelos} (sección~\ref{sec:t_banco}): T0, el cambio entre los latentes de dos fechas con los encoders
-        ya entrenados (estilo RaV\AE{}n); T1, el MemAE condicionado al contexto previo y a la estación; T2, el CVAE con
-        prior condicional (sección~\ref{sec:arq}); T2c, la KL de T2 calibrada contra el propio lugar, y T3, el CVAE con
-        tres fechas de contexto.
-  \item \textbf{Causa a igual magnitud:} la forma espacial del cambio (sección~\ref{sec:t_forma}).
-  \item \textbf{Recuperación y prioridad} respecto del propio lugar antes del fuego, y T2ns, el CVAE sin el canal de
-        pendiente (sección~\ref{sec:t_rec}).
-  \item \textbf{Mapa de tres capas} (cambio, atipicidad y causa), con la validación de la causa, el análisis de sus
-        falsas alarmas y una versión supervisada de la causa (sección~\ref{sec:t_mapa}).
-\end{itemize}
+\emph{previo} del lugar responde mejor las preguntas donde el índice de una fecha era ciego. Cada modelo cambia una sola
+cosa respecto del anterior: el cambio entre los latentes de dos fechas con los encoders ya entrenados (estilo
+RaV\AE{}n), T1, T2 y sus variantes (tabla~\ref{tab:nombres}). Los análisis complementarios (más fechas de contexto,
+forma del cambio, validación de la causa, falsas alarmas, sanos con eventos no registrados y focos de calor) están en el
+anexo~\ref{sec:anexo}.
 
 \subsubsection{Banco común y modelos temporales}\label{sec:t_banco}
 
-\paragraph{Banco común.} Para comparar todas las opciones con las mismas reglas se congeló un \emph{banco} de seis
-preguntas antes de T2 (checkpoint CP1), y cada modelo nuevo pasa por él (CP2 repite las 140 filas de CP1 idénticas):
+\paragraph{Banco común.} Para comparar todas las opciones con las mismas reglas se congeló, antes de entrenar T2, un
+\emph{banco} de seis preguntas por el que pasa cada modelo nuevo (las filas ya calculadas se verificaron idénticas en
+cada corrida):
 \begin{enumerate}[label=(\arabic*)]
   \item incendio contra sano (MODIS, test);
   \item tala contra sano (val + test);
@@ -673,20 +754,20 @@ preguntas antes de T2 (checkpoint CP1), y cada modelo nuevo pasa por él (CP2 re
 Las bases sin aprendizaje incluyen la caída de NDVI corregida por la estación (restar la caída media de los sanos de
 train en el mismo tipo de par) y la \emph{forma del cambio} (caída de NBR menos caída de NDVI, ambas corregidas).
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccccc}
 \toprule
 Puntaje & (1) incendio & (2) tala & (3) sesgo & (4) causa & (5) ralo & (6) inc.\ vs.\ ralo \\
 \midrule
 $-$NDVI medio, una fecha & 0,957 & 0,858 & 0,199 & 0,548 & 0,957 & 0,543 \\
-MemAE final, una fecha & 0,976 & 0,868 & 0,264 & 0,679 & 0,863 & 0,854 \\
+MemAE, una fecha & 0,976 & 0,868 & 0,264 & 0,679 & 0,863 & 0,854 \\
 \midrule
 Caída de NDVI corregida$^\dagger$ & \textbf{0,999} & 0,872 & 0,088 & 0,516 & 0,480 & 0,977 \\
 Forma del cambio NBR $-$ NDVI$^\dagger$ & 0,587 & 0,381 & 0,318 & \textbf{0,947} & 0,560 & 0,203 \\
 Cambio por píxel$^\dagger$ & 0,996 & 0,916 & 0,373 & 0,578 & 0,754 & 0,958 \\
 \midrule
-T1c (MemAE en 9 fechas, sin condición) & 0,973 & 0,820 & 0,169 & 0,855 & 0,853 & 0,841 \\
+MemAE en 9 fechas, sin condición & 0,973 & 0,820 & 0,169 & 0,855 & 0,853 & 0,841 \\
 T1 (contexto + estación) & 0,978 & 0,839 & 0,114 & 0,791 & 0,887 & 0,831 \\
 \textbf{T2: KL condicional} & 0,998 & 0,935 & \textbf{0,061} & 0,664 & 0,826 & 0,948 \\
 T2: error contra lo esperado & 0,996 & 0,925 & 0,100 & 0,498 & 0,854 & 0,910 \\
@@ -696,44 +777,42 @@ T3: KL condicional (3 fechas) & 0,998 & \textbf{0,946} & 0,121 & 0,554 & 0,828 &
 T2ns calibrado (sin pendiente) & 0,996 & 0,931 & 0,091 & 0,629 & 0,467 & \textbf{0,991} \\
 \bottomrule
 \end{tabular}
-\caption{Banco común (AUROC; en (3) $|\mathrm{AUROC}-0{,}5|$, ideal 0; en (5) ideal 0,5). T2, T2c, T3 y T2ns
-con la semilla 0, de los bancos CP2 a CP5 (cada uno repite idénticas las filas anteriores; IC en los CSV
-\texttt{CP2\_banco} a \texttt{CP5\_banco}). T2c, T3 y T2ns se describen más abajo. KL de T2 en (1): 0,998 [0,996;
-1,000]; en (2): 0,935 [0,918; 0,949]. $^\dagger$Sin aprendizaje.}
+\caption{Banco común (AUROC; en (3) $|\mathrm{AUROC}-0{,}5|$, ideal 0; en (5) ideal 0,5). Modelos temporales con la
+semilla 0. KL de T2 en (1): 0,998 [0,996; 1,000]; en (2): 0,935 [0,918; 0,949]. $^\dagger$Sin aprendizaje.}
 \label{tab:banco}
 \end{table}
 
-\noindent\textbf{Lectura.}
+\noindent\textbf{Lectura} (tabla~\ref{tab:banco}).
 \begin{itemize}
-  \item \textbf{Con dos fechas, detectar el incendio es trivial.} La caída de NDVI da 0,999 con MODIS (T0).
+  \item \textbf{Con dos fechas, detectar el incendio es trivial.} La caída de NDVI da 0,999 con MODIS.
   \item \textbf{El sesgo estacional es un desplazamiento del nivel del parche,} y una resta lo corrige: la base corregida
         deja el sesgo en 0,088. T1 baja el sesgo de su versión de una fecha (0,264 $\rightarrow$ 0,114), pero no
         supera a esa base.
   \item \textbf{T2 es el primer modelo que iguala a la mejor base en las tres preguntas de detección a la vez,} sin
-        corrección manual: con su KL condicional, incendio 0,998, tala 0,935 y sesgo 0,061. Las diferencias son
-        $<$0,03, así que son \emph{parecidas}; la corrección por estación la aprende el prior. Con 5 semillas: incendio 0,998 $\pm$ 0,001, tala 0,934 $\pm$ 0,004 y sesgo 0,055 $\pm$ 0,008.
+        corrección manual: con su KL condicional, incendio 0,998, tala 0,935 y sesgo 0,061 (parecidas a la base); la
+        corrección por estación la aprende el prior. Con 5 semillas: incendio 0,998 $\pm$ 0,001, tala 0,934 $\pm$
+        0,004 y sesgo 0,055 $\pm$ 0,008.
   \item \textbf{La causa a igual magnitud la separa un índice.} Cuando incendio y tala bajan el NDVI lo mismo, el
         incendio baja \emph{más} el NBR (carbón y ceniza en el infrarrojo de onda corta), y la forma del cambio da 0,947
-        sin aprendizaje. Ningún modelo llega: T1c 0,855, T2 0,664. Con sonda lineal (CV por bloques), los índices dan
-        0,970 y agregarles los errores de cualquier modelo, 0,973--0,976 (parecido). El 0,987 de E13 era contra índices
-        de una fecha.
+        sin aprendizaje. Ningún modelo llega (MemAE en 9 fechas 0,855, T2 0,664). La forma espacial de la máscara de
+        pérdida, sola, también da 0,947, y junto al perfil espectral, 0,977 [0,961; 0,990] (anexo~\ref{sec:a_forma}).
+        El 0,987 de la sección~\ref{sec:det} era contra índices de una fecha.
   \item \textbf{La falsa alarma por terreno ralo la arregla el tiempo, no el modelo.} El $-$NDVI de una fecha marca el
         bosque ralo sano como daño (0,957), y todos los modelos también (0,83--0,89): lo atípico se reconstruye o se
-        predice peor aunque esté sano. La diferencia simple entre fechas queda en 0,48. Calibrar el CVAE contra el
+        predice peor aunque esté sano. La diferencia simple entre fechas queda en 0,48, y calibrar el CVAE contra el
         propio lugar lo corrige (T2c, abajo).
 \end{itemize}
 
 \paragraph{Futuros sanos esperados (T2).} Muestreando el prior desde la fecha previa se obtiene cómo debería verse el
 lugar si nada hubiera pasado (figura~\ref{fig:cf}). Como generador condicional es débil. La media de 8 muestras tiene el
 mismo error que copiar la fecha previa (0,737 en ambos casos), y solo el 55\,\% de los píxeles reales cae entre los
-percentiles 5 y 95 de las muestras (lo ideal es 90\,\%): son borrosas y subdispersas. Como mapa \emph{real $-$
-esperado} sí sirve: marca el área quemada y el bloque talado, y deja lo sano casi en cero. En el incendio de ejemplo,
-otoño 2024 muestra bloques rectangulares, probablemente cosecha de salvamento: los bordes geométricos no son exclusivos
-de la tala.
+percentiles 5 y 95 de las muestras (lo ideal es 90\,\%): son borrosas y subdispersas. Darle 3 fechas de contexto (T3) no
+lo mejora (anexo~\ref{sec:a_t3}). Como mapa \emph{real $-$ esperado} sí sirve: marca el área quemada y el bloque
+talado, y deja lo sano casi en cero.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=0.56\linewidth]{figuras/54_T2_contrafactuales.jpg}
+  \includegraphics[width=0.45\linewidth]{figuras/54_T2_contrafactuales.jpg}
   \caption{T2: fecha previa, fecha posterior real, media de 8 futuros esperados, su desviación y la diferencia
   real $-$ esperado, para un incendio, una tala, un bosque ralo y un sano (NDVI y NBR).}
   \label{fig:cf}
@@ -742,284 +821,123 @@ de la tala.
 \paragraph{Calibrar contra el propio lugar (T2c).} La falsa alarma del CVAE en el terreno ralo viene de que el prior
 aprendió el bosque típico. Para corregirla se compara la KL del cambio con la del mismo lugar \emph{sin cambio} (par
 fecha previa $\rightarrow$ fecha previa), sin reentrenar: $\log \mathrm{KL}(x'\!\rightarrow x)-\log \mathrm{KL}(x'\!\rightarrow x')$.
-\begin{itemize}
-  \item \textbf{Falsa alarma por terreno ralo:} 0,826 $\rightarrow$ 0,486 (lo ideal es 0,5).
-  \item \textbf{Incendio contra bosque ralo a igual verdor:} 0,991 [0,969; 1,000], la mejor del banco.
-  \item \textbf{Se mantienen} incendio (0,998) y tala (0,925).
-  \item \textbf{Cuesta algo de sesgo:} 0,061 $\rightarrow$ 0,117, parecido a la base (0,088).
-\end{itemize}
-La KL de referencia, sola, mide cuán atípico es el lugar sin que haya cambiado (reconoce el terreno ralo con 0,919, igual
-que el NDVI, que define ese grupo). Así el modelo queda con dos capas separadas: \emph{cambio respecto de lo esperado
-para ese lugar} y \emph{atipicidad del lugar}.
+La falsa alarma por terreno ralo baja de 0,826 a 0,486 (lo ideal es 0,5), el incendio contra bosque ralo a igual verdor
+sube a 0,991 [0,969; 1,000] (la mejor del banco), incendio (0,998) y tala (0,925) se mantienen, y el sesgo sube de 0,061
+a 0,117, parecido a la base (0,088). La KL de referencia, sola, mide cuán atípico es el lugar sin que haya cambiado
+(reconoce el terreno ralo con 0,919, igual que el NDVI, que define ese grupo). Así el modelo queda con dos capas
+separadas: \emph{cambio respecto de lo esperado para ese lugar} y \emph{atipicidad del lugar}.
 
-\paragraph{Más fechas de contexto (T3).} Para que el prior aprenda la trayectoria del lugar, T3 recibe las 3 fechas
-previas en vez de una (único cambio respecto de T2). El futuro esperado \emph{no} mejora: en ningún par de sanos de
-validación predice mejor que copiar la fecha previa o que la media de las fechas previas de la misma estación (por
-ejemplo, otoño 2024 $\rightarrow$ otoño 2025: 0,845 contra 0,584 de copiar la previa). En el banco queda parecido a T2
-(tala 0,946, incendio 0,998), con sesgo y causa algo peores en una semilla (0,121 y 0,554). La variación de un año a otro
-del bosque sano no es predecible desde unas pocas fechas, y la media de las muestras es borrosa.
+\paragraph{¿Laderas o sesgo? (T2ns).} T2c concentraba sus marcas en laderas: el 60\,\% de sus quemados marcados tiene
+pendiente $\geq$30\,\%, contra el 41\,\% de todos los quemados. Para separar las dos explicaciones se reentrenó T2
+\emph{sin el canal de pendiente} (T2ns; único cambio; figura~\ref{fig:t2ns}). Era sesgo: con T2ns, los marcados en ladera
+bajan al 39\,\%, igual que la base, y la falsa alarma en sanos deja de ser mayor en ladera que en plano (3,2\,\% contra
+3,9\,\%; con T2 era mayor en ladera en las 5 semillas). En el banco, T2ns calibrado es parecido a T2c (incendio 0,996,
+tala 0,931, sesgo 0,091, ralo 0,467). Para priorizar por pendiente, el modelo no debe ver la pendiente: si la ve, la
+confunde con daño.
 
-\subsubsection{Causa a igual magnitud: la forma del cambio}\label{sec:t_forma}
-\paragraph{Forma espacial del cambio.} En el mismo conjunto emparejado de la pregunta (4) se midieron descriptores de
-la máscara de pérdida (caída de NDVI $>$0,10 en el píxel): compacidad, heterogeneidad, número de componentes, rectitud
-y nitidez de los bordes, y el perfil espectral dentro de la máscara. Se calcularon sobre la diferencia cruda entre fechas
-y sobre el mapa \emph{real $-$ esperado} de T2 (figura~\ref{fig:forma}).
-\begin{itemize}
-  \item \textbf{La forma sola separa la causa:} 0,947 sin ningún dato espectral, igual que el perfil espectral (0,943,
-        con los mismos rasgos en unidades físicas). La tala es un bloque compacto de bordes rectos y abruptos, con más
-        suelo desnudo. El incendio es irregular, fragmentado y heterogéneo.
-  \item \textbf{Perfil espectral + forma:} 0,977 [0,961; 0,990]. Es una mejora moderada, porque los intervalos se tocan.
-  \item \textbf{El contrafactual de T2 no agrega nada:} los mismos descriptores sobre real $-$ esperado dan lo mismo
-        (0,940 y 0,979), porque el esperado es casi la fecha previa suavizada.
-\end{itemize}
-
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figuras/57_FORMA.jpg}
-  \caption{Incendio contra tala a igual caída de NDVI: cada descriptor de forma solo (diferencia cruda y real $-$
-  esperado de T2) y sondas lineales con CV por bloques.}
-  \label{fig:forma}
+  \includegraphics[width=0.68\linewidth]{figuras/62_T2ns_pendiente.jpg}
+  \caption{Fracción de los quemados marcados que está en ladera (la línea es la de todos los quemados) y falsa alarma
+  en sanos por pendiente: T2 (5 semillas) contra T2ns sin el canal de pendiente.}
+  \label{fig:t2ns}
 \end{figure}
 
 \subsubsection{Recuperación y prioridad de restauración}\label{sec:t_rec}
-\paragraph{Recuperación respecto del propio lugar (REC).} A3 comparaba cada fecha con el bosque típico. Aquí se compara
-con el estado del mismo lugar antes del fuego (verano 2022--23), con el mismo umbral (p95 de los sanos de validación del
-mismo par). En el verano 2024--25 quedan sobre el umbral:
-\begin{itemize}
-  \item caída de NBR: 32\,\%;
-  \item caída de NDVI: 25\,\%;
-  \item KL de T2: 31\,\%;
-  \item MemAE de una fecha: 60\,\% (A3).
-\end{itemize}
-El NDVI recupera antes que el NBR, pero por unos 7 puntos (mediana: 66\,\% contra 60\,\% de lo perdido), y casi no hay
-parches verdes con el NBR muy atrasado ($\leq$1,8\,\%). Una parte del 60\,\% del MemAE es del propio modelo:
-\begin{itemize}
-  \item su puntaje se relaciona poco con el NBR recuperado (Spearman $-$0,32, contra $-$0,80 de T2 y $-$0,84 de la caída
-        de NBR);
-  \item su falsa alarma en sanos dobla la de los puntajes de cambio (9\,\% contra 4\,\%).
-\end{itemize}
-En otoño 2026, entre el 4\,\% y el 11\,\% de lo quemado sigue fuera del rango sano, según el puntaje.
+\paragraph{Recuperación 2023--2026.} Se siguieron los 1.371 lugares quemados en 2023 en las seis fechas posteriores, con
+dos referencias (figura~\ref{fig:rec}). \emph{Contra el bosque típico} (umbral por fecha = p95 de 293 sanos estables de
+validación), el NDVI de lo quemado vuelve rápido (del 41\,\% al 83\,\% del sano), pero el NBR más lento (67\,\% en
+2025--26), y el MemAE de una fecha marca en el verano 2024--25 el 60\,\% de lo quemado, contra el 22\,\% del $-$NDVI.
+\emph{Contra el propio lugar antes del fuego} (verano 2022--23, mismo criterio de umbral), que es la comparación
+correcta, la brecha se achica: en el verano 2024--25 quedan sobre el umbral el 32\,\% según la caída de NBR, el 25\,\%
+según la caída de NDVI y el 31\,\% según la KL de T2. El NDVI recupera antes que el NBR, pero solo por unos 7 puntos
+(mediana: 66\,\% contra 60\,\% de lo perdido), y casi no hay parches verdes con el NBR muy atrasado ($\leq$1,8\,\%).
+Parte del 60\,\% del MemAE es del propio modelo: su puntaje se relaciona poco con el NBR recuperado (Spearman $-$0,32,
+contra $-$0,80 de T2 y $-$0,84 de la caída de NBR), y su falsa alarma en sanos dobla la de los puntajes de cambio
+(9\,\% contra 4\,\%). En otoño 2026, entre el 4\,\% y el 11\,\% de lo quemado sigue fuera del rango sano, según el puntaje.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figuras/55_REC_recuperacion.jpg}
+  \includegraphics[width=0.85\linewidth]{figuras/55_REC_recuperacion.jpg}
   \caption{Fracción de lo quemado en 2023 sobre el umbral sano en cada fecha (líneas llenas) y falsa alarma en sanos de
-  test (punteadas): T2, los detectores de una fecha de A3 y las caídas desde antes del fuego.}
+  test (punteadas): T2, los detectores de una fecha (contra el bosque típico) y las caídas desde antes del fuego.}
+  \label{fig:rec}
 \end{figure}
 
+\paragraph{Prioridad de restauración.} Regla de ejemplo, sin validación en terreno: un parche quemado tiene prioridad
+alta si sigue con recuperación pendiente en el verano 2025--26 \emph{y} en el otoño 2026, y su pendiente media es
+$\geq$30\,\%. El resultado depende del criterio de ``recuperación pendiente'' (tabla~\ref{tab:prioridad}).
 
-\paragraph{Prioridad de restauración corregida (A6b).} Se repitió la regla de A6 (recuperación pendiente en verano
-2025--26 \emph{y} otoño 2026; prioridad alta si la pendiente es $\geq$30\,\%) cambiando solo el criterio de
-``recuperación pendiente''. El criterio original reproduce exactamente A6 (48 parches, 1.966\,ha). Con los otros:
-\begin{itemize}
-  \item \textbf{Caídas desde antes del fuego:} 15 parches (614\,ha), con falsa alarma en sanos de 1,6\,\%.
-  \item \textbf{T2c:} 53 parches (2.171\,ha), con falsa alarma de 3,6\,\%.
-  \item \textbf{Consenso de ambos:} \textbf{11 parches (451\,ha)}, con falsa alarma de 0,8\,\%.
-\end{itemize}
-Los criterios coinciden poco: de los 48 parches de A6, solo 6 los marcan las caídas y 11 T2c. Los parches del consenso
-siguen claramente quemados (NBR de verano 2025--26: 0,12, contra 0,41 de los no marcados).
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Criterio de recuperación pendiente & Parches & Hectáreas & Falsa alarma en sanos \\
+\midrule
+Una fecha: $-$NDVI o MemAE (contra el bosque típico) & 48 & 1.966 & 4,3\,\% \\
+Una fecha: solo $-$NDVI & 6 & 246 & --- \\
+Caídas de NDVI/NBR desde antes del fuego & 15 & 614 & 1,6\,\% \\
+T2c & 53 & 2.171 & 3,6\,\% \\
+T2ns (sin pendiente) & --- & 1.229 & --- \\
+\textbf{Consenso caídas y T2ns} & \textbf{7} & \textbf{287} & \textbf{0,8\,\%} \\
+\bottomrule
+\end{tabular}
+\caption{Prioridad alta según el criterio. Los criterios coinciden poco: de los 48 parches de la regla de una fecha,
+solo 6 los marcan las caídas y 11 T2c. El consenso entre las caídas y T2c daba 451\,ha (11 parches).}
+\label{tab:prioridad}
+\end{table}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\linewidth]{figuras/60_A6b_prioridad.jpg}
-  \caption{Prioridad de restauración según el criterio de recuperación pendiente, y falsa alarma en sanos de test
-  con el mismo criterio.}
-\end{figure}
-
-
-\paragraph{¿Laderas o sesgo? (T2ns).} T2c concentraba sus marcas en laderas: el 60\,\% de sus marcados tiene pendiente
-$\geq$30\,\%, contra el 41\,\% de todos los quemados. Para separar las dos explicaciones se reentrenó T2 \emph{sin el canal
-de pendiente} (T2ns; único cambio):
-\begin{itemize}
-  \item \textbf{Era sesgo:} con T2ns, los marcados en ladera bajan al 39\,\%, igual que la base. En las 5 semillas de T2
-        la falsa alarma en sanos es mayor en ladera que en plano; con T2ns ya no (3,2\,\% contra 3,9\,\%).
-  \item \textbf{En el banco, T2ns calibrado es parecido a T2c:} incendio 0,996, tala 0,931, sesgo 0,091, ralo 0,467.
-  \item \textbf{La prioridad alta baja:} de 2.171\,ha (T2c) a 1.229\,ha (T2ns), y el consenso con las caídas queda en
-        \textbf{287\,ha} (7 parches, falsa alarma 0,8\,\%).
-\end{itemize}
-Para priorizar por pendiente, el modelo no debe ver la pendiente: si la ve, la confunde con daño. Sin ese sesgo, la
-prioridad alta queda entre 287\,ha (consenso, lo más estricto) y 1.229\,ha (T2ns solo).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\linewidth]{figuras/62_T2ns_pendiente.jpg}
-  \caption{Fracción de los quemados marcados que está en ladera (la línea es la de todos los quemados) y falsa alarma
-  en sanos por pendiente: T2 (5 semillas) contra T2ns sin el canal de pendiente.}
-\end{figure}
+\noindent La regla de una fecha se apoya en el MemAE, que marca de más, y T2c en la pendiente, que confunde con daño.
+Sin esos sesgos, la prioridad alta queda entre 287\,ha (consenso, lo más estricto) y 1.229\,ha (T2ns solo). Los parches
+del consenso siguen claramente quemados (NBR de verano 2025--26: 0,12, contra 0,41 de los no marcados).
 
 \subsubsection{Mapa de tres capas}\label{sec:t_mapa}
-Con lo aprendido se rehízo el mapa de A2 para los 6.814 lugares, en otoño 2022
-$\rightarrow$ otoño 2023 (misma estación). Tiene tres capas:
+Con lo aprendido se rehízo el mapa de dos capas para los 6.814 lugares, en otoño 2022 $\rightarrow$ otoño 2023 (misma
+estación; figura~\ref{fig:mapa3}). Tiene tres capas:
 \begin{itemize}
-  \item \textbf{Cambio:} T2ns calibrado (sin el canal de pendiente; ver arriba).
+  \item \textbf{Cambio:} T2ns calibrado.
   \item \textbf{Atipicidad del lugar:} la KL de referencia.
-  \item \textbf{Causa}, solo donde hubo cambio: elegida \emph{en validación} entre candidatos ya definidos. Ganó el error
-        NBR de T2 (AUROC 0,975 entre incendios y talas en val), parecido al MemAE de una fecha (0,967) y a T2ns (0,960),
-        y muy por encima de la caída de NBR (0,728) y la forma del cambio (0,465). Con solo 19 talas en val, la elección
-        es frágil.
+  \item \textbf{Causa}, solo donde hubo cambio: el error NBR de T2, elegido en validación entre candidatos ya definidos
+        (AUROC 0,975 entre incendios y talas en val, con solo 19 talas), por encima del MemAE de una fecha (0,967), T2ns
+        (0,960), la caída de NBR (0,728) y la forma del cambio sin emparejar (0,465).
 \end{itemize}
-Frente al mapa de una fecha con los mismos umbrales:
-\begin{itemize}
-  \item el bosque ralo marcado como pérdida baja de 68,9\,\% a 6,7\,\%, y casi la mitad (47\,\%) queda como ``lugar
-        atípico'';
-  \item las talas de 2022 confundidas con incendio bajan de 33,6\,\% a 10,2\,\%;
-  \item el incendio se mantiene (99\,\%) y la falsa alarma en los sanos normales de val + test sube de 6,0\,\% a
-        8,5\,\%, sin ser mayor en ladera (5,3\,\% contra 10,4\,\% en plano). Una parte no es error: son cambios reales que
-        las etiquetas no registran (ver ``¿Qué son las falsas alarmas del mapa?'').
-\end{itemize}
-Sin emparejar por magnitud, que es el uso real, la causa la separa mejor el error de reconstrucción del modelo que los
-índices de cambio: el incendio recién ocurrido cambia mucho más que una tala, y el error NBR capta esa firma.
+Frente al mapa de una fecha con los mismos umbrales, el bosque ralo marcado como pérdida baja de 68,9\,\% a 6,7\,\% (y
+casi la mitad, 47\,\%, queda como ``lugar atípico''), las talas de 2022 confundidas con incendio bajan de 33,6\,\% a
+10,2\,\%, el incendio se mantiene (99\,\%) y la falsa alarma en los sanos normales de val + test sube de 6,0\,\% a
+8,5\,\%, sin sesgo de pendiente (ladera 5,3\,\%, plano 10,4\,\%).
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figuras/61_MAPA3.jpg}
-  \caption{Mapa de una fecha (A2) contra el de tres capas (otoño 2022 $\rightarrow$ otoño 2023; un píxel = un parche de
+  \includegraphics[width=0.88\linewidth]{figuras/61_MAPA3.jpg}
+  \caption{Mapa de una fecha contra el de tres capas (otoño 2022 $\rightarrow$ otoño 2023; un píxel = un parche de
   640\,m) y composición de cada grupo en el mapa nuevo.}
+  \label{fig:mapa3}
 \end{figure}
 
+\paragraph{La capa de causa, validada.} Con más talas (todas las de Hansen 2022--2025 en pares otoño $\rightarrow$ otoño,
+elección en train + val y reporte en test), el error NBR de T2 se confirma como la mejor causa \emph{sin etiquetas}:
+0,985 [0,965; 0,998] en el par del mapa (13 talas de test; marca como fuego el 88\,\% de los incendios y ninguna tala),
+contra 0,53--0,94 de los índices de cambio sin emparejar. Pero cuando hay etiquetas, una sonda lineal entrenada con el
+perfil espectral, la forma espacial y los errores de T2 es mejor (0,999), y donde las dos capas no coinciden, los focos
+de calor FIRMS le dan la razón a la sonda (exactitud balanceada 77,5\,\% contra 22,5\,\%). \textbf{Por eso la capa de
+causa recomendada para el mapa es la supervisada}; la capa sin etiquetas queda para zonas sin etiquetas de fuego y
+como segunda opinión. El detalle está en el anexo (secciones~\ref{sec:a_causa} a~\ref{sec:a_focos}).
 
-\paragraph{Validación de la capa de causa.} Como la elección del mapa se hizo con solo 19 talas, se amplió el conjunto
-con todos los pares otoño $\rightarrow$ otoño de un año (talas Hansen de 2022 a 2025 e incendios nuevos de MODIS). Como
-ningún modelo vio daño al entrenar, se eligió con train + val (202 talas) y se reportó en test (figura~\ref{fig:causa}).
-\begin{itemize}
-  \item \textbf{El error NBR de T2 se confirma como el mejor puntaje sin etiquetas:} 0,985 [0,965; 0,998] en test en el
-        par del mapa (13 talas) y 0,942 con todos los pares (25 talas). Su umbral marca como fuego el 88\,\% de los
-        incendios de test y ninguna tala.
-  \item \textbf{El MemAE de una fecha queda parecido} (0,976). T2ns es peor para la causa (0,928): el canal de pendiente
-        que sesgaba la prioridad ayuda a reconocer la tala. Por eso el mapa usa T2ns para el cambio y T2 para la causa.
-  \item \textbf{Los índices de cambio sin emparejar} quedan en 0,53--0,94.
-  \item \textbf{Con etiquetas independientes} (Hansen y MODIS), una sonda lineal con perfil espectral, forma espacial y
-        errores de T2 llega a 0,999.
-\end{itemize}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\linewidth]{figuras/63_CAUSA.jpg}
-  \caption{AUROC en test (IC 95\,\%) de cada candidato a capa de causa, solo donde hay cambio; elección en train + val.}
-  \label{fig:causa}
-\end{figure}
-
-
-\paragraph{¿Qué son las falsas alarmas del mapa?} De los 503 sanos de validación y prueba, 43 quedan marcados con
-cambio (10,4\,\% en plano). Ni la distancia al incendio, ni el daño residual, ni la fracción de árboles los separan de los
-no marcados (AUROC 0,46--0,68). Los separa el propio cambio espectral (0,96--0,97): \emph{cambiaron de verdad}.
-\begin{itemize}
-  \item \textbf{10 de los 43 son cambios fuertes que se escaparon de las dos etiquetas.} El NDVI cae de 0,86 a 0,42 y
-        el NBR de 0,8 a 0,15 entre otoño 2022 y el verano 2022--23, antes de la ventana de MODIS (enero--marzo de 2023) y
-        de la imagen previa del dNBR. El mapa les asigna firma de fuego a 9 de los 10. Con la serie completa y los focos
-        de calor, sin embargo, resultan ser cosechas: no se recuperan al año, tienen bordes rectos, la sonda supervisada
-        no marca ninguno como fuego y no tienen ningún foco FIRMS (ver ``Sanos sin eventos no registrados'' y
-        ``Focos de calor'').
-  \item \textbf{Los otros 33 son cambios chicos y pasajeros} (NDVI $-$0,04 y BSI +0,07 en 2023, de vuelta a cero en
-        2026), compatibles con raleos o con la sequía de 2022--23.
-\end{itemize}
-Sin esos 10, la falsa alarma queda en 6,7\,\% (lo esperado por diseño es 5\,\%). En el conjunto de sanos de todo el
-proyecto hay unos 22 eventos así, 14 de ellos entre los 564 sanos de prueba; sacarlos sube el AUROC principal por igual
-para el modelo y el índice (+0,001 a +0,006), sin cambiar la conclusión.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.9\linewidth]{figuras/64_FALSA.jpg}
-  \caption{Qué separa a los sanos marcados con cambio en el mapa (AUROC de cada rasgo) y falsa alarma según la distancia
-  al incendio.}
-\end{figure}
-
-\paragraph{Sanos sin eventos no registrados.} La misma regla de FALSA, aplicada a toda la serie (caída de NDVI
-$\geq$0,25 y NBR posterior $<$0,30 entre dos fechas consecutivas), encuentra 115 de los 1.697 sanos estables (6,8\,\%)
-con eventos que ninguna etiqueta registra. La mayoría ocurre en veranos posteriores a 2023. Se sacaron, se reentrenaron
-T2 y T2ns (un cambio) y se repitió el banco:
-\begin{itemize}
-  \item \textbf{El entrenamiento no cambia.} T2c limpio (3 semillas) contra original (5 semillas): incendio 0,999 /
-        0,998, tala 0,950 / 0,947, causa 0,654 / 0,672 y falsa alarma por ralo 0,523 / 0,487, todos parecidos. El
-        peor sesgo empeora 0,04 (0,215 / 0,176), menos que la variación entre semillas (0,047). En el mapa, la falsa
-        alarma en sanos normales pasa de 6,7\,\% a 6,5\,\%.
-  \item \textbf{La evaluación sí cambia.} Usar esos eventos como negativos bajaba el AUROC de la tala entre 0,016 y
-        0,033 en \emph{todos} los puntajes por igual (T2 0,935 $\rightarrow$ 0,957; $-$NDVI 0,858 $\rightarrow$ 0,891;
-        MemAE de una fecha 0,868 $\rightarrow$ 0,898), sin cambiar el orden entre ellos.
-\end{itemize}
-Con 3 semillas de cada modelo (T2, T2c y T2ns, originales y limpios) se confirma: en los modelos calibrados nada cambia
-más que el ruido de semilla. El sesgo sube algo en los tres (+0,01 a +0,04), siempre menos que su variación entre
-semillas. La subida de la tala tampoco depende del umbral: con 12 reglas (caída de NDVI 0,20--0,30, NBR posterior
-0,25--0,35 o sin condición), que excluyen de 90 a 190 sanos, sube entre 0,01 y 0,05 en los siete puntajes. Excluir al azar
-el mismo número de sanos no la mueve, y el orden entre métodos se mantiene. Se mantienen los modelos originales: el CVAE
-tolera ese porcentaje de anomalías en el entrenamiento, y los AUROC de tala reportados son una cota inferior.
-
-\paragraph{¿Qué son esos eventos?} Son pérdidas reales de cubierta arbórea: Hansen registra pérdida en los años del evento
-en el 85\,\% de ellos, contra el 21\,\% de los demás sanos, aunque solo en una mediana del 1,4\,\% del parche (en
-Sentinel-2 se pierde el 73\,\%). Por eso quedaron bajo el umbral de ``sano''. Todo apunta a cosecha y no a incendio
-(figura~\ref{fig:eventos}):
-\begin{itemize}
-  \item caen casi tanto como el incendio (NDVI $-$0,43 contra $-$0,53), pero no se recuperan al año, cuando el incendio
-        de 2023 ya recuperó el 39\,\%;
-  \item tienen bordes tan rectos como las talas (0,045 contra 0,047; incendio 0,022);
-  \item la sonda supervisada no marca ninguno como fuego.
-\end{itemize}
-Eso incluye los 10 cambios de fines de 2022 de la sección anterior. Su trayectoria es la misma que la de los demás; la capa
-sin etiquetas les da firma de fuego porque parten de un NBR más alto (0,80 contra 0,73) y caen más. Los focos de calor
-lo confirman (ver más abajo).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{figuras/66_LIMPIO_eventos.jpg}
-  \caption{Los 115 sanos estables con caída brusca no registrada: series alineadas a la caída (contra el incendio de 2023
-  y las talas), ubicación y NDVI antes y después en seis ejemplos (arriba, tres de los cambios de fines de 2022).}
-  \label{fig:eventos}
-\end{figure}
-
-\paragraph{Causa con y sin etiquetas en el mapa.} La sonda se entrenó con todos los incendios y talas de train + val
-(umbral por validación cruzada por bloques) y se aplicó al mapa como segunda versión de la capa de causa:
-\begin{itemize}
-  \item \textbf{Con etiquetas} es más precisa para el evento que las etiquetas describen. En test marca como fuego el
-        93\,\% de las quemas parciales (sin etiquetas: 82\,\%) y ninguna tala (15\,\%).
-  \item \textbf{No coinciden en los cambios de fines de 2022 no etiquetados.} La sonda deja ``sin fuego'' a todos; la
-        capa sin etiquetas marca como fuego el 91\,\% de los de prueba. Esos lugares son cosechas, así que acierta la
-        sonda. El error NBR del modelo mide que el NBR cayó mucho respecto de un bosque sano, no la causa de la caída.
-\end{itemize}
-Las dos capas coinciden en el 91,8\,\% de los 2.816 lugares con cambio (figura~\ref{fig:causa_mapa}).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{figuras/65_MAPA3s_causa.jpg}
-  \caption{Capa de causa sin etiquetas (error NBR de T2), con etiquetas (sonda) y su desacuerdo, en los lugares con
-  cambio de otoño 2022 a otoño 2023.}
-  \label{fig:causa_mapa}
-\end{figure}
-
-\paragraph{Focos de calor: un árbitro externo.} Para decidir la causa sin usar ninguna etiqueta del proyecto se bajaron
-los focos de calor activos FIRMS (MODIS, diarios, píxel de $\sim$1\,km): un incendio deja focos los días en que arde y una
-cosecha no. El control positivo funciona: el 100\,\% del incendio de 2023 tiene focos, todos en febrero (figura~\ref{fig:focos}).
-\begin{itemize}
-  \item \textbf{Los eventos no registrados no son incendios.} Tienen menos focos que los sanos del mismo intervalo
-        (7,8\,\% contra 12,1\,\%; talas 23,7\,\%). Los 9 cambios de fines de 2022 con firma de fuego según el modelo no
-        tienen ninguno, ni a 1\,km.
-  \item \textbf{En el desacuerdo del mapa acierta la sonda.} Lo que solo la sonda llama fuego tiene focos en el 97\,\%;
-        lo que solo la capa sin etiquetas llama fuego, en el 57\,\%, lo mismo que lo que ninguna llama fuego (52\,\%, la
-        tasa base cerca de la temporada de incendios). En los 230 lugares de desacuerdo, la exactitud balanceada contra
-        los focos es 77,5\,\% para la sonda y 22,5\,\% para la capa sin etiquetas.
-\end{itemize}
-FIRMS y el área quemada MCD64A1 vienen del mismo sensor, así que el acuerdo de la sonda, entrenada con MCD64A1, es en
-parte esperable. Pero la ausencia de focos en los cambios de fines de 2022, que ninguna etiqueta registraba, no depende de
-la sonda. \textbf{Para el mapa, la capa de causa debería ser la supervisada}; la sin etiquetas sirve donde no hay
-etiquetas de fuego y como segunda opinión.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{figuras/68_FOCOS.jpg}
-  \caption{Focos de calor FIRMS. (1) \% con algún foco en el intervalo de la caída, contra los sanos del mismo intervalo
-  (rayas). (2) \% con algún foco entre otoño 2022 y otoño 2023 según la clase de causa del mapa, fuera del incendio de
-  2023.}
-  \label{fig:focos}
-\end{figure}
+\paragraph{Lo que las etiquetas no ven.} Una parte de las falsas alarmas del mapa no son errores: el 6,8\,\% de los
+sanos ``estables'' (115 de 1.697) tiene una caída brusca que ninguna etiqueta registra. Son pérdidas reales con forma y
+trayectoria de cosecha (bordes rectos, sin recuperación al año, sin focos de calor). Sin los 10 de esos eventos que caen
+en el par del mapa, su falsa alarma queda en 6,7\,\% (lo esperado por diseño es 5\,\%). Reentrenar T2 y T2ns sin ellos
+no cambia los modelos, pero, usados como negativos, esos eventos subestiman el AUROC de tala en 0,01--0,05 en todos los
+puntajes: los valores de tala reportados son una cota inferior (anexo~\ref{sec:a_limpio}).
 
 \subsection{Degradación del terreno forestal}\label{sec:deg}
 Esta sección pasa del daño a la degradación. Separa los resultados por tipo de bosque, arma un mapa de degradación al
-estilo del ODS 15.3.1, estima el riesgo de erosión y prueba todo en una segunda zona. Ninguna parte entrena modelos
-nuevos.
+estilo del ODS 15.3.1, estima el riesgo de erosión y prueba todo en una segunda zona. No entrena modelos nuevos.
 
 \subsubsection{Plantación y bosque nativo}\label{sec:tipo}
 Con MapBiomas 2022, cada lugar se clasificó, antes de mirar los puntajes, como plantación ($\geq$70\,\% de silvicultura;
 4.777 lugares), nativo ($\geq$50\,\% de bosque nativo; 662) o mixto (1.375). Natural Forests concuerda con MapBiomas
-(Spearman 0,68 con la fracción nativa).
+(Spearman 0,68 con la fracción nativa). Resultados (figura~\ref{fig:tipo}):
 \begin{itemize}
   \item \textbf{La detección no depende del tipo de bosque.} Todos los detectores superan 0,99 en los tres tipos (en el
         nativo hay solo 33 incendios).
@@ -1033,9 +951,9 @@ Con MapBiomas 2022, cada lugar se clasificó, antes de mirar los puntajes, como 
   \item \textbf{La recuperación es parecida} en los tres tipos (NDVI recuperado en 2026: 80--86\,\%).
 \end{itemize}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figuras/69_TIPO.jpg}
+  \includegraphics[width=0.88\linewidth]{figuras/69_TIPO.jpg}
   \caption{Tipo de bosque. (a) Composición de cada grupo. (b) AUROC del incendio contra lo sano dentro de cada tipo.
   (c) Lo sano en el mapa: el cambio de un año marca más el nativo. (d) Recuperación del incendio frente a los sanos del
   mismo tipo.}
@@ -1043,7 +961,7 @@ Con MapBiomas 2022, cada lugar se clasificó, antes de mirar los puntajes, como 
 \end{figure}
 
 \subsubsection{Mapa de degradación al estilo del ODS 15.3.1}\label{sec:degmapa}
-Para cada lugar, entre la línea base (otoño 2022 y verano 22-23) y el final (otoño 2025 a otoño 2026):
+Para cada lugar, entre la línea base (otoño 2022 y verano 2022--23) y el final (otoño 2025 a otoño 2026):
 \begin{itemize}
   \item \textbf{Cobertura:} cambio entre otoño 2022 y otoño 2026 (misma estación, 4 años: exige que el cambio persista),
         con el modelo (T2ns calibrado), la caída de NBR o la caída de NDVI.
@@ -1054,7 +972,7 @@ Para cada lugar, entre la línea base (otoño 2022 y verano 22-23) y el final (o
         el p95 quedaba encima de las cosechas y casi nada salía degradado).
 \end{itemize}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \begin{tabular}{lcccc}
 \toprule
@@ -1072,9 +990,9 @@ Media en validación (elección) & 0,832 & \textbf{0,840} & 0,803 & --- \\
 \label{tab:deg}
 \end{table}
 
-El modelo y la caída de NBR son parecidos: el modelo ve mejor lo que quedó a medio recuperar y el NBR, las cosechas. El
-mapa usa la caída de NBR (elegida en validación y más simple). El modelo aporta la capa de causa que atribuye cada
-hectárea.
+El modelo y la caída de NBR son parecidos (tabla~\ref{tab:deg}): el modelo ve mejor lo que quedó a medio recuperar y el
+NBR, las cosechas. El mapa usa la caída de NBR (elegida en validación y más simple), y el modelo aporta la capa de causa
+que atribuye cada hectárea (figura~\ref{fig:deg}).
 \begin{itemize}
   \item \textbf{La persistencia elimina la falsa alarma del nativo}: el 15,2\,\% de los nativos sanos cambiaba en un
         año; ninguno queda degradado.
@@ -1087,9 +1005,9 @@ hectárea.
         causa separa el incendio, no la cosecha planificada.
 \end{itemize}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figuras/70_DEG.jpg}
+  \includegraphics[width=0.88\linewidth]{figuras/70_DEG.jpg}
   \caption{Mapa de degradación. (a) Clases en la zona piloto. (b) Cambio de un año contra degradación persistente, por
   grupo. (c) La persistencia quita la falsa alarma del nativo. (d) AUROC a 4 años de cada versión de cobertura.}
   \label{fig:deg}
@@ -1104,7 +1022,7 @@ La pérdida de suelo se estima como $A = R\,K\,LS\,C\,P$ (t/ha/año) \cite{renar
   \item $C = \exp(-2\,\mathrm{NDVI}/(1-\mathrm{NDVI}))$ en cada fecha \cite{vanderknijff2000}; y $P=1$.
 \end{itemize}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \begin{tabular}{lrrrr}
 \toprule
@@ -1121,9 +1039,10 @@ Cosechas no registradas & 0,6 & 1,2 & 82,3 & 40,4 \\
 \label{tab:rusle}
 \end{table}
 
-Los valores absolutos están inflados: las cosechas dan 40--82\,t/ha, contra 21\,t/ha medidas en una cuenca chilena
-recién talada \cite{bosque2024}, y los sanos 1,3--3,1, contra 0,24. Pero el cociente entre cosecha y sano (26--31 veces)
-es del mismo orden que el medido (87 veces), por eso RUSLE se usa aquí de forma \emph{relativa}.
+Los valores absolutos están inflados (tabla~\ref{tab:rusle}): las cosechas dan 40--82\,t/ha, contra 21\,t/ha medidas en
+una cuenca chilena recién talada \cite{oyarzun2024}, y los sanos 1,3--3,1, contra 0,24. Pero el cociente entre cosecha y
+sano (26--31 veces) es del mismo orden que el medido (87 veces), por eso RUSLE se usa aquí de forma \emph{relativa}
+(figura~\ref{fig:rusle}).
 \begin{itemize}
   \item El incendio multiplica la erosión estimada por unas 60 en el otoño siguiente, y por 4 en 2026. El exceso de la
         zona baja 74\,\% en tres años.
@@ -1132,13 +1051,13 @@ es del mismo orden que el medido (87 veces), por eso RUSLE se usa aquí de forma
         cosechas conocidas y 28\,\% incendios posteriores; el 85\,\% está en plantaciones.
   \item El riesgo está concentrado: el 5\,\% de los lugares (13.885\,ha) aporta el 41\,\% del exceso positivo; el
         80\,\% de ellos está degradado sin recuperación y el 45\,\% en ladera. Es una lista de prioridad por riesgo de
-        suelo que reemplaza la regla fija de pendiente de A6.
+        suelo que reemplaza la regla fija de pendiente de la tabla~\ref{tab:prioridad}.
   \item El bosque ralo tiene un riesgo alto y constante, aunque el mapa de degradación no lo marca.
 \end{itemize}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figuras/71_RUSLE.jpg}
+  \includegraphics[width=0.88\linewidth]{figuras/71_RUSLE.jpg}
   \caption{RUSLE. (a) Exceso de pérdida de suelo estimada en 2026 frente a 2022. (b) Pérdida estimada por grupo en las 9
   fechas. (c) De dónde viene el exceso, por causa. (d) Concentración del exceso.}
   \label{fig:rusle}
@@ -1149,7 +1068,7 @@ En la Araucanía oeste hay 6.251 lugares (30\,\% nativos, contra 10\,\% en la pi
 Los modelos, la normalización, las correcciones y los umbrales de la piloto quedaron congelados. Como control, el mapa de
 tres capas y el de degradación de la piloto, recalculados con el mismo código, coinciden al 100\,\%.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \begin{tabular}{lcc}
 \toprule
@@ -1167,17 +1086,19 @@ Zona degradada 2022--2026 & 18,5\,\% & 6,8\,\% \\
 Incendio 2023 todavía degradado & 30,9\,\% & 11,5\,\% \\
 \bottomrule
 \end{tabular}
-\caption{Zona piloto contra segunda zona, con todo lo de la piloto congelado.}
+\caption{Zona piloto contra segunda zona, con todo lo de la piloto congelado. ``Sanos'' son los sanos normales: en
+la piloto, los de validación + prueba (466); en la zona 2, todos los de la zona (2.094), porque ahí no se entrena.}
 \label{tab:zona2}
 \end{table}
 
-Todo generaliza salvo el cambio de un año en el bosque nativo. Es el mismo cambio pasajero de otoño 2023, aquí regional
-(37 bloques de 5\,km), y la persistencia lo elimina. La segunda zona está menos degradada: tuvo menos incendio (9\,\% de
-los lugares contra 21\,\%) y lo quemado se recuperó más; no se investigó por qué.
+Todo generaliza salvo el cambio de un año en el bosque nativo (tabla~\ref{tab:zona2}, figura~\ref{fig:zona2}). Es el
+mismo cambio pasajero de otoño 2023, aquí regional (37 bloques de 5\,km), y la persistencia lo elimina. La segunda zona
+está menos degradada: tuvo menos incendio (9\,\% de los lugares contra 21\,\%) y lo quemado se recuperó más; no se
+investigó por qué.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figuras/72_ZONA2.jpg}
+  \includegraphics[width=0.88\linewidth]{figuras/72_ZONA2.jpg}
   \caption{Segunda zona. (a) Mapa de degradación con los umbrales de la piloto. (b) Detección en las dos zonas. (c)
   Falsa alarma en lo sano por tipo de bosque. (d) Degradación persistente por grupo en las dos zonas.}
   \label{fig:zona2}
@@ -1185,7 +1106,7 @@ los lugares contra 21\,\%) y lo quemado se recuperó más; no se investigó por 
 
 \subsection{Evaluación humana}
 No se hizo una encuesta de percepción. La evaluación cualitativa se apoyó en grillas y en rasgos físicos medibles
-(suelo desnudo, textura, nitidez), y la cuantitativa en etiquetas independientes (MODIS, Hansen).
+(suelo desnudo, textura, nitidez), y la cuantitativa en etiquetas independientes (MODIS, Hansen, FIRMS).
 
 %=====================================================================================================
 \section{Discusión y análisis de fallos}
@@ -1193,18 +1114,19 @@ No se hizo una encuesta de percepción. La evaluación cualitativa se apoyó en 
 \subsection{Artefactos}\label{sec:artefactos}
 \begin{itemize}
   \item \textbf{Tablero de ajedrez.} Las convoluciones transpuestas con kernel 4 y paso 2 producen un patrón de cuadrícula
-        en las primeras épocas \cite{odena2016}; en las reconstrucciones de quemados del MemAE dura hasta la época 10. Por
-        eso la UNet de difusión sube con vecino más cercano y convolución.
+        en las primeras épocas \cite{odena2016} (figura~\ref{fig:progresion}); en las reconstrucciones de quemados del
+        MemAE dura hasta la época 10. Por eso la UNet de difusión sube con vecino más cercano y convolución.
   \item \textbf{Borrosidad.} La pérdida MSE premia el promedio: las reconstrucciones del MemAE conservan el suelo desnudo
         (12,2\,\% contra 12,8\,\% real) y casi toda la textura, pero tienen la mitad de la nitidez (0,018 contra 0,033). El
         decoder del VQ-VAE es todavía más borroso (0,010), y eso fija el techo de B3.
   \item \textbf{Nivel global descalibrado en la difusión.} Las muestras de B2 tienen textura realista (nitidez cercana a
-        la real) pero muchas son parches uniformes con NDVI $\approx1$ o, al revés, casi sin vegetación: el NDVI medio
-        por parche de las muestras va de 0,07 a 0,93 (percentiles 1 a 99), contra 0,31 a 0,89 en lo real. Es el defecto
-        descrito por Lin et al.\ \cite{lin2024}: con $\bar\alpha_T=10^{-5}$, durante el entrenamiento el promedio del
-        parche todavía se ve en $t=T$ (relación señal/ruido $\approx$0,6), pero al muestrear desde ruido puro esa señal
-        no existe. B2b lo corrige con $\bar\alpha_T=0$ y predicción de $v$: el rango pasa a 0,49--0,88 y la Fréchet,
-        de 12.381 a 951. El defecto que queda es el contrario: le faltan los parches con mucho suelo desnudo.
+        la real) pero muchas son parches uniformes con NDVI $\approx1$ o, al revés, casi sin vegetación
+        (figura~\ref{fig:b2muestras}): el NDVI medio por parche va de 0,07 a 0,93 (percentiles 1 a 99), contra 0,31 a 0,89
+        en lo real. Es el defecto descrito por Lin et al.\ \cite{lin2024}: con $\bar\alpha_T=10^{-5}$, durante el
+        entrenamiento el promedio del parche todavía se ve en $t=T$ (relación señal/ruido $\approx$0,6), pero al
+        muestrear desde ruido puro esa señal no existe. B2b lo corrige con $\bar\alpha_T=0$ y predicción de $v$: el rango
+        pasa a 0,49--0,88 y la Fréchet, de 12.381 a 951. El defecto que queda es el contrario: le faltan los parches con
+        mucho suelo desnudo.
 \end{itemize}
 
 \subsection{Colapso de modo}
@@ -1217,18 +1139,19 @@ No se hizo una encuesta de percepción. La evaluación cualitativa se apoyó en 
         detección: es el compromiso central del VAE en este proyecto.
   \item \textbf{B3 confirma la causa.} Con un prior aprendido sobre el latente discreto, la diversidad aparece (9,6\,\% de
         NDVI $<0{,}5$) sin tocar el decoder.
-  \item \textbf{La memoria no colapsa, pero ``acepta'' lo quemado.} La validación sana usa 641 de los 5.000 prototipos.
-        Lo sano también tiene suelo descubierto (el 7,6\,\% de las celdas: caminos, claros) y la memoria guarda 29
-        prototipos para eso. El 87,8\,\% de las celdas quemadas se reconstruye con alguno de ellos: lo quemado se ve como
-        un camino o claro grande, y lo que lo delata es la \emph{cantidad}. Por eso el MemAE detecta por contraste (lo
-        sano se reconstruye mucho mejor) y no localiza píxel a píxel.
+  \item \textbf{La memoria no colapsa, pero ``acepta'' lo quemado} (figura~\ref{fig:memoria}). La validación sana usa 641
+        de los 5.000 prototipos. Lo sano también tiene suelo descubierto (el 7,6\,\% de las celdas: caminos, claros) y la
+        memoria guarda 29 prototipos para eso. El 87,8\,\% de las celdas quemadas se reconstruye con alguno de ellos: lo
+        quemado se ve como un camino o claro grande, y lo que lo delata es la \emph{cantidad}. Por eso el MemAE detecta
+        por contraste (lo sano se reconstruye mucho mejor) y no localiza píxel a píxel.
 \end{itemize}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figuras/36_C2_memoria.jpg}
+  \includegraphics[width=0.78\linewidth]{figuras/36_C2_memoria.jpg}
   \caption{Uso de la memoria del MemAE final: pocos prototipos cubren la mayoría de lo sano, y las celdas quemadas usan
   los prototipos de caminos y claros.}
+  \label{fig:memoria}
 \end{figure}
 
 \subsection{La verosimilitud detecta al revés}\label{sec:paradoja}
@@ -1245,84 +1168,75 @@ El error entre un parche y su versión sanada detecta como el MemAE: con B2b y $
 parecidos). Pero no sana: con B2b el NBR medio de los quemados pasa de $-$0,061 a $-$0,034, lo que cierra solo el
 4,1\,\% de la brecha hasta lo sano (0,592); con B2, $\leq$0,2\,\%. Lo sano casi no cambia (0,592 $\rightarrow$ 0,588).
 Aun con $t^*=950$ el quemado sigue oscuro (figura~\ref{fig:b2sant}), y lo que cambia la sanación es el detalle fino, no
-el nivel (figura~\ref{fig:b2san}). La causa es cuantitativa: el ruido es independiente por píxel, así que su promedio sobre los 4.096 píxeles tiene desviación
-$\sqrt{1-\bar\alpha_t}/64$. La diferencia de NBR medio entre quemado y sano (3,1 desviaciones del canal) sobrevive con
-relación señal/ruido 142 en $t=600$, 64 en $t=800$ y 15 en $t=950$; solo desaparece cerca de $t=1000$. El modelo siempre
-``ve'' que el parche está oscuro y lo devuelve oscuro, con detalles de terreno sano. Un incendio es justamente un cambio
-de baja frecuencia, y SDEdit conserva la baja frecuencia por diseño \cite{meng2022}. Sanar exigiría ruido que no sea
-blanco (como el ruido \emph{simplex} de AnoDDPM \cite{wyatt2022}) o enmascarar la zona dañada (\emph{inpainting}).
-Además, sanar cuesta mucho más que reconstruir: 9,6 min para 1.894 parches con 2 variantes y 5 valores de $t^*$.
+el nivel (figura~\ref{fig:b2san}). La causa es cuantitativa: el ruido es independiente por píxel, así que su promedio
+sobre los 4.096 píxeles tiene desviación $\sqrt{1-\bar\alpha_t}/64$. La diferencia de NBR medio entre quemado y sano
+(3,1 desviaciones del canal) sobrevive con relación señal/ruido 142 en $t=600$, 64 en $t=800$ y 15 en $t=950$; solo
+desaparece cerca de $t=1000$. El modelo siempre ``ve'' que el parche está oscuro y lo devuelve oscuro, con detalles de
+terreno sano. Un incendio es justamente un cambio de baja frecuencia, y SDEdit conserva la baja frecuencia por diseño
+\cite{meng2022}. Sanar exigiría ruido que no sea blanco (como el ruido \emph{simplex} de AnoDDPM \cite{wyatt2022}) o
+enmascarar la zona dañada (\emph{inpainting}). Además, sanar cuesta mucho más que reconstruir: 9,6 min para 1.894
+parches con 2 variantes y 5 valores de $t^*$.
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=0.85\linewidth]{figuras/46_B2_sanacion.jpg}
+  \includegraphics[width=0.68\linewidth]{figuras/46_B2_sanacion.jpg}
   \caption{Sanación de 3 sanos y 3 quemados de test (NBR). La versión sanada de un quemado sigue quemada; la diferencia
   con el original es detalle fino disperso. Abajo, la reconstrucción del MemAE de los mismos parches.}
   \label{fig:b2san}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[tbp]
   \centering
-  \includegraphics[width=\linewidth]{figuras/47_B2_sanacion_t.jpg}
+  \includegraphics[width=0.8\linewidth]{figuras/47_B2_sanacion_t.jpg}
   \caption{Dos quemados sanados con B2b y $t^*$ creciente. Hasta $t^*=950$ el parche conserva su nivel oscuro: el
   promedio del parche sobrevive al ruido.}
   \label{fig:b2sant}
 \end{figure}
 
-\subsection{Una segunda fecha cambia qué aporta el modelo}\label{sec:disc_temporal}
-El mensaje de la etapa de una fecha era: el modelo detecta como el índice, pero aporta en la causa, las quemas
-parciales y la recuperación. Con la fecha previa (sección~\ref{sec:temporal}) el balance cambia en cada pregunta:
+\subsection{Qué aporta el modelo frente a un índice}\label{sec:disc_aporte}
 \begin{itemize}
-  \item \textbf{Detectar:} con dos fechas, una resta (la caída de NDVI corregida por estación) ya da 0,999. El CVAE la
-        iguala sin corrección manual y, calibrado contra el propio lugar (T2c, T2ns), deja de marcar el terreno ralo y
-        separa \emph{atipicidad} de \emph{cambio}. Es el mejor detector aprendido, pero no supera a la base.
-  \item \textbf{Recuperación:} el aporte se achica. Vista desde el propio lugar, la brecha verde--NBR es de unos 7
-        puntos y el MemAE de una fecha marca de más. Además, un modelo que recibe la pendiente la confunde con daño en
-        las laderas, justo donde se prioriza (T2ns).
-  \item \textbf{Causa:} depende de la pregunta. A igual magnitud de cambio la separan el perfil espectral y la forma
-        espacial, sin aprendizaje (0,977; los modelos llegan a 0,86 como máximo). En el uso real, sin emparejar, el error
-        NBR de T2 es la mejor capa sin etiquetas (0,985 en test, contra 0,53--0,94 de los índices de cambio), porque un
-        incendio reciente altera el NBR mucho más que una tala. Con etiquetas, una sonda que usa esos errores como rasgos
-        es mejor, y los focos de calor lo confirman donde las dos capas no coinciden.
-  \item \textbf{Lo que las etiquetas no ven:} el 6,8\,\% de los sanos ``estables'' tiene pérdidas reales que ninguna
-        etiqueta registra; son cosechas (sin focos de calor). El mapa las encuentra, y ese es el
-        argumento de entrenar solo con lo sano: el modelo aprende ``lo que no es bosque sano'', no ``el evento
-        etiquetado''. Pero encontrar el cambio no es saber su causa. En los 10 cambios de fines de 2022, el error NBR
-        dice fuego y la sonda supervisada no, y los focos de calor le dan la razón a la sonda: un NBR que cae mucho en un
-        rodal denso no basta para decir ``fuego''. Reentrenar sin esos eventos no
-        cambia los modelos, pero como negativos subestimaban la tala en 0,01--0,05.
-\end{itemize}
-El aporte del modelo de una fecha sigue siendo real cuando \emph{no hay} imagen previa comparable: separa la causa sin
-etiquetas (0,987 contra $\leq$0,76) y ordena mejor las quemas parciales. La lección metodológica es la misma de todo el
-proyecto: \emph{la base sin aprendizaje tiene que ser la más fuerte posible}, y con dos fechas lo es mucho más que con
-una. Contra esa base, el modelo aporta poco en detectar y bastante en interpretar: la causa del cambio en el mapa y
-encontrar cambios que ninguna etiqueta registró.
-
-\subsection{De daño a degradación: persistencia, tipo de bosque y suelo}\label{sec:disc_deg}
-\begin{itemize}
+  \item \textbf{Detectar: poco.} Con una fecha, el MemAE queda parecido al $-$NDVI; con dos, una resta (la caída de NDVI
+        corregida por estación) ya da 0,999. El CVAE la iguala sin corrección manual y, calibrado contra el propio lugar,
+        separa \emph{atipicidad} de \emph{cambio}, pero no supera a la base. Para la cobertura del mapa de degradación,
+        la caída de NBR empata con el modelo (0,840 contra 0,832).
+  \item \textbf{Causa: bastante, con matices.} Sin imagen previa comparable, el modelo separa incendio de tala sin
+        etiquetas (0,987 contra $\leq$0,76). Con dos fechas, a igual magnitud de cambio la separan el perfil espectral y
+        la forma espacial, sin aprendizaje (0,977; los modelos llegan a 0,86 como máximo). En el uso real, sin emparejar,
+        el error NBR de T2 es la mejor capa sin etiquetas (0,985), porque un incendio reciente altera el NBR mucho más que
+        una tala. Con etiquetas, una sonda que usa esos errores como rasgos es mejor. El error NBR mide que el NBR cayó
+        mucho respecto de un bosque sano, no la causa de la caída: en las cosechas de rodales densos dice ``fuego'' y se
+        equivoca.
+  \item \textbf{Lo que las etiquetas no ven.} Entrenar solo con lo sano hace que el mapa encuentre pérdidas que ninguna
+        etiqueta registró (115 cosechas entre los sanos ``estables''): el modelo aprende ``lo que no es bosque sano'', no
+        ``el evento etiquetado''. Pero encontrar el cambio no es saber su causa.
+  \item \textbf{Recuperación: menos de lo que parecía con una fecha.} Vista desde el propio lugar, la brecha
+        verde--NBR es de unos 7 puntos, y un modelo que recibe la pendiente la confunde con daño en las laderas, justo
+        donde se prioriza.
   \item \textbf{La degradación necesita tiempo.} Un cambio de un año confunde la variación natural (el bosque nativo en
         otoño 2023) con daño. Exigir que el cambio persista 4 años lo elimina en las dos zonas sin perder lo real: las
-        cosechas y las talas siguen degradadas (83\,\% y 46\,\%).
-  \item \textbf{Para la cobertura no hace falta el modelo.} La caída de NBR empata con él (0,840 contra 0,832). En el
-        indicador, el aporte del modelo es la causa sin etiquetas que atribuye cada hectárea degradada: el mismo mensaje
-        del resto del proyecto.
-  \item \textbf{La degradación está en las plantaciones.} El nativo casi no se degrada (1,2--1,7\,\%) y la plantación sí
-        (11--24\,\%), porque ahí se concentran los incendios y la rotación. El foco de la propuesta en plantaciones queda
-        respaldado por los datos, ahora como resultado y no como supuesto.
+        cosechas y las talas siguen degradadas (83\,\% y 46\,\%). La degradación está en las plantaciones (11--24\,\%,
+        contra 1,2--1,7\,\% del nativo), porque ahí se concentran los incendios y la rotación: el foco de la propuesta
+        queda respaldado por los datos, ahora como resultado y no como supuesto.
   \item \textbf{El suelo, como riesgo relativo.} RUSLE sirve para comparar y priorizar, pero sus valores absolutos no
         pueden citarse como pérdida real. A tres años, el riesgo ya no está en el incendio sino en lo que no se recupera y
-        en las cosechas e incendios posteriores: la misma preocupación que planteaba la propuesta sobre la tala rasa.
+        en las cosechas e incendios posteriores.
 \end{itemize}
+La lección metodológica es la misma en todo el proyecto: \emph{la base sin aprendizaje tiene que ser la más fuerte
+posible}, y con dos fechas lo es mucho más que con una. Contra esa base, el modelo aporta poco en detectar y bastante en
+interpretar.
 
 \subsection{Limitaciones}
 \begin{itemize}
   \item \textbf{Cómputo.} 6\,GB de GPU y 16\,GB de RAM: UNet chica (12,8\,M), 150 épocas y parches de $64\times64$. La
-        pérdida de validación de la difusión seguía bajando en la época 150.
+        pérdida de validación de la difusión seguía bajando en la época 150 (figura~\ref{fig:curvasdif}).
   \item \textbf{Resolución y datos.} 10\,m por píxel y 10.188 parches de train. El prior de B3 sobreajusta en 6 épocas.
-  \item \textbf{Etiquetas.} dNBR es en parte circular con el canal NBR; MODIS es independiente pero de 500\,m. El
-        $\approx$6\,\% de los sanos de test tiene talas o quemas recientes, y 14 tienen cambios fuertes de fines de 2022
-        que ni MODIS ni el dNBR registran (cosechas, sin focos de calor; unos 22 en todo el conjunto de sanos, 11 de ellos en el
-        train de los modelos temporales). ``Tala'' es pérdida Hansen sin fuego MODIS.
+  \item \textbf{Etiquetas.} dNBR es en parte circular con el canal NBR; MODIS es independiente pero de 500\,m.
+        ``Tala'' es pérdida Hansen sin fuego MODIS. El $\approx$6\,\% de los sanos de test tiene talas o quemas
+        recientes, y el 6,8\,\% de los sanos estables tiene caídas bruscas que ninguna etiqueta registra (cosechas).
+        Sacar los 14 de los sanos de prueba sube el AUROC principal por igual para el modelo y el índice (+0,001 a
+        +0,006); sacar los 115 de los negativos sube el de tala en 0,01--0,05. El orden entre métodos no cambia.
+  \item \textbf{Pocas talas para la causa.} La capa de causa se eligió con 19 talas de validación y se reportó con 25 de
+        test (13 en el par del mapa); los intervalos son anchos.
   \item \textbf{Tipo de bosque.} No se separa pino de eucalipto. Plantación y nativo se separan con MapBiomas (30\,m,
         con sus propios errores), y en el nativo hay pocos incendios (33 y 54) y casi ninguna tala.
   \item \textbf{Generalización.} Dos zonas del mismo incendio y de la misma macrozona; faltan otros años y regiones. La
@@ -1331,21 +1245,11 @@ encontrar cambios que ninguna etiqueta registró.
         y sus valores absolutos están inflados respecto de lo medido en Chile.
   \item \textbf{Rotación forestal.} El indicador cuenta como degradación toda pérdida persistente de cobertura; en
         plantaciones eso incluye la cosecha planificada, que la capa de causa no separa.
-  \item \textbf{Sesgo estacional.} Los modelos separan verano de otoño (AUROC 0,70 entre sanos); comparando la misma
-        estación queda en $\approx$0,55, como el índice. Los mapas siempre comparan la misma estación. Con dos fechas,
-        el sesgo se corrige restando el cambio medio de lo sano por tipo de par, o lo aprende el prior de T2 (peor
-        desvío 0,06--0,09).
-  \item \textbf{Terreno ralo.} Todo detector que compara contra lo típico (índice de una fecha, autoencoders, CVAE)
-        marca como daño el bosque sano naturalmente ralo; lo evitan la diferencia con la fecha previa o calibrar el
-        CVAE contra el propio lugar (T2c).
-  \item \textbf{Pocas talas para la causa.} La capa de causa del mapa se eligió con 19 talas de validación y se
-        reportó con 25 de test (13 en el par del mapa); los intervalos son anchos.
-  \item \textbf{Etiquetas de ``sano'' incompletas.} El 6,8\,\% de los sanos estables tiene una caída brusca que ni MODIS
-        ni Hansen registran (Hansen solo capta una parte mínima). Reentrenar sin ellos no cambia los modelos, pero las
-        métricas que usan sanos como negativos quedan subestimadas (tala: 0,01--0,05 según la regla de exclusión).
-  \item \textbf{Pendiente como entrada.} Un modelo que recibe la pendiente la confunde con daño en las laderas (T2c
-        marcaba el 60\,\% de sus quemados en ladera, contra el 41\,\% de todos). Para priorizar por pendiente hay que
-        sacarla de la entrada (T2ns), aunque así el modelo reconoce peor la tala (0,928 contra 0,985).
+  \item \textbf{Sesgo estacional.} Los modelos de una fecha separan verano de otoño (AUROC 0,70 entre sanos); comparando
+        la misma estación queda en $\approx$0,55, como el índice. Los mapas siempre comparan la misma estación.
+  \item \textbf{Terreno ralo y pendiente.} Todo detector que compara contra lo típico marca como daño el bosque sano
+        naturalmente ralo; lo evitan la diferencia con la fecha previa o calibrar el CVAE contra el propio lugar. Un
+        modelo que recibe la pendiente la confunde con daño; sin ella (T2ns) reconoce peor la tala (0,928 contra 0,985).
   \item \textbf{Reproducibilidad en GPU.} Repetir una corrida con la misma semilla movió el AUROC del VAE en $-0{,}035$
         (dentro de la variación entre semillas); por eso se reportan 5 semillas.
 \end{itemize}
@@ -1355,78 +1259,240 @@ encontrar cambios que ninguna etiqueta registró.
 
 \textbf{Cumplimiento de objetivos.}
 \begin{enumerate}
-  \item Se construyó un conjunto de 29.656 parches de toda la cubierta arbórea, con división espacial, dos etiquetas
-        de quemado, capas de causa, 9 fechas y el tipo de bosque, y se replicó en una segunda zona (6.251 lugares).
-  \item El detector final (MemAE) llega a AUROC 0,994 / 0,976, \emph{parecido} al índice $-$NDVI (0,986 / 0,957). El
-        aporte del modelo no es detectar mejor, sino la causa sin etiquetas (0,987 con una fecha; 0,985 el error NBR del
-        CVAE en el mapa) y las quemas parciales (+0,15). Con dos fechas, el CVAE iguala a la mejor base de cambio y,
-        calibrado contra el propio lugar, deja de marcar el terreno ralo. A igual magnitud de cambio, la causa la separan
-        la forma y el perfil del cambio (0,977, sin aprendizaje); con etiquetas, una sonda supera a la capa sin
-        etiquetas, como confirman los focos FIRMS. El mapa encontró 115 pérdidas que ninguna etiqueta registra (cosechas).
-  \item El mapa de tres capas baja el bosque ralo marcado como pérdida de 68,9\,\% a 6,7\,\% y las talas confundidas
-        con incendio de 33,6\,\% a 10,2\,\%. El mapa de degradación al estilo del ODS 15.3.1 clasifica como degradado el
-        18,5\,\% de la zona piloto (51.405\,ha): el 23,8\,\% de la plantación y el 1,7\,\% del nativo; del incendio de
-        2023, solo el 4,7\,\% sigue degradado sin recuperarse. RUSLE estima que el exceso de erosión bajó 74\,\% en tres
-        años y que el 5\,\% de los lugares (13.885\,ha) concentra el 41\,\% del que queda. La prioridad de restauración
-        por recuperación queda entre 287 y 1.229\,ha, según el criterio.
-  \item Sin reentrenar, en una segunda zona, la detección (0,997 / 0,981), la causa (0,954) y las clases de daño se
-        mantienen. La detección es igual en plantación, mixto y nativo. Lo único que no generaliza es el cambio de un año
-        en el bosque nativo (31,5\,\% de falsa alarma), y la persistencia lo corrige (0,1\,\%).
-  \item En lo generativo: el VAE colapsa hacia el bosque promedio por su prior; un prior transformer sobre el VQ-VAE lo
-        corrige (Fréchet 4.246 $\rightarrow$ 803). La difusión genera las muestras más nítidas una vez corregido su
-        calendario (predicción $v$ con SNR terminal cero: Fréchet 12.381 $\rightarrow$ 951), pero le falta la cola de
-        suelo desnudo y no entrega un contrafactual sano. La verosimilitud premia la
-        homogeneidad y la sanación por difusión conserva la baja frecuencia: ambos fallos tienen causa medida.
+  \item \textbf{Datos.} Se construyó un conjunto de 29.656 parches de toda la cubierta arbórea, con división espacial,
+        dos etiquetas de quemado, capas de causa, 9 fechas y el tipo de bosque, y se replicó en una segunda zona (6.251
+        lugares).
+  \item \textbf{Detección.} El detector final (MemAE) llega a AUROC 0,994 / 0,976, \emph{parecido} al índice $-$NDVI
+        (0,986 / 0,957). El aporte del modelo es la causa sin etiquetas (0,987 con una fecha; 0,985 con el CVAE en el
+        mapa) y las quemas parciales (+0,15). Con dos fechas, el CVAE iguala a la mejor base de cambio y, calibrado
+        contra el propio lugar, deja de marcar el terreno ralo; con etiquetas, una sonda supera a la capa de causa sin
+        etiquetas.
+  \item \textbf{Mapas.} El mapa de tres capas baja el bosque ralo marcado como pérdida de 68,9\,\% a 6,7\,\% y las talas
+        confundidas con incendio de 33,6\,\% a 10,2\,\%. El mapa de degradación clasifica como degradado el 18,5\,\% de la
+        zona piloto (51.405\,ha): el 23,8\,\% de la plantación y el 1,7\,\% del nativo; del incendio de 2023, solo el
+        4,7\,\% sigue degradado sin recuperarse. RUSLE estima que el exceso de erosión bajó 74\,\% en tres años y que el
+        5\,\% de los lugares concentra el 41\,\% del que queda. La prioridad de restauración queda entre 287 y 1.229\,ha.
+  \item \textbf{Generalización.} Sin reentrenar, en una segunda zona, la detección (0,997 / 0,981), la causa (0,954) y
+        las clases de daño se mantienen, y la detección es igual en plantación, mixto y nativo. Solo falla el cambio de
+        un año en el bosque nativo (31,5\,\% de falsa alarma), que la persistencia corrige (0,1\,\%).
+  \item \textbf{Calidad generativa.} El VAE colapsa hacia el bosque promedio por su prior; un prior transformer sobre el
+        VQ-VAE lo corrige (Fréchet 4.246 $\rightarrow$ 803). La difusión genera las muestras más nítidas una vez
+        corregido su calendario (12.381 $\rightarrow$ 951), pero le falta la cola de suelo desnudo y no entrega un
+        contrafactual sano. La verosimilitud premia la homogeneidad y la sanación por difusión conserva la baja
+        frecuencia: ambos fallos tienen causa medida.
 \end{enumerate}
 
 \textbf{Respecto de la propuesta.} Se cumplió lo comprometido (un VAE entrenado solo con lo sano, el mapa de su
 puntaje, la evolución tras el incendio y la evaluación con AUROC y Fréchet), con dos ajustes de alcance
 (sección~\ref{sec:alcance}): el trabajo cubre toda la cubierta arbórea, no solo pino, y la degradación se mide en la
-cobertura y la productividad, con el suelo como riesgo estimado. El foco de la propuesta en las plantaciones quedó
-respaldado por los datos: ahí se concentra la degradación.
+cobertura y la productividad, con el suelo como riesgo estimado.
 
 \textbf{Trabajo futuro.}
 \begin{itemize}
   \item Sanación con ruido de baja frecuencia o por \emph{inpainting} de la zona dañada, para obtener contrafactuales
-        ``sanos'' útiles.
+        ``sanos'' útiles; o una difusión condicional a la fecha previa, ya que el CVAE no predice mejor que la persistencia.
   \item Un decoder más nítido para B3 (pérdida perceptual o adversarial, como VQGAN \cite{esser2021}) y más datos para el
         prior.
-  \item Un contrafactual nítido y calibrado (difusión condicional a la fecha previa), ya que el CVAE, con una o tres
-        fechas de contexto, no predice mejor que la persistencia.
-  \item Validar la capa de atipicidad (KL de referencia) con terreno degradado o erosionado etiquetado.
-  \item Validar la capa de causa con más talas etiquetadas, y revisar con imágenes de alta resolución los 115 eventos
-        no registrados entre los sanos, sobre todo los 10 de fines de 2022 en que las dos capas de causa no coinciden.
+  \item Validar la capa de causa con más talas etiquetadas y revisar con imágenes de alta resolución los eventos no
+        registrados entre los sanos; validar la capa de atipicidad con terreno degradado etiquetado.
   \item Otras temporadas de incendio y otras regiones; perímetros oficiales de CONAF; separar la cosecha planificada
         de la pérdida no deseada (catastro de plantaciones o planes de manejo).
-  \item Validar el riesgo de erosión con mediciones (parcelas o sedimentos) y medir el carbono del suelo, el tercer
-        subindicador del ODS 15.3.1.
-  \item Validación en terreno de la recuperación y de la prioridad de restauración.
+  \item Validar el riesgo de erosión con mediciones (parcelas o sedimentos), medir el carbono del suelo (el tercer
+        subindicador del ODS 15.3.1) y validar en terreno la recuperación y la prioridad de restauración.
 \end{itemize}
 
 %=====================================================================================================
 \appendix
 \section{Reproducibilidad}\label{sec:repro}\sloppy
+El código, el notebook con sus salidas, los CSV de resultados y las figuras están en
+\url{https://github.com/MarioCSalgado/Proyecto-Generative-Deep-Learning}.
 \begin{itemize}
-  \item \texttt{pipeline\_vae\_pino.ipynb}: notebook único con todas las secciones y sus salidas (datos, E1--E15,
-        E11--E13b, mapas, C1, C2, A1--A6, B3, B2 y la parte temporal: T0--T3, T2c, T2ns, banco CP, forma del cambio,
-        REC, A6b, mapa de tres capas, validación de la causa, falsas alarmas, causa supervisada, sanos limpios, focos de calor,
-        tipo de bosque, mapa de degradación, RUSLE y segunda zona).
+  \item \texttt{pipeline\_vae\_pino.ipynb}: notebook único con todas las secciones y sus salidas. Los experimentos ya
+        hechos se reutilizan por nombre y huella del conjunto de datos; volver a correrlo sin reentrenar toma
+        $\approx$8 minutos.
   \item \texttt{scripts/correr\_celdas.py <plan>}: ejecuta solo las celdas de una sección en un proceso de Python y guarda
-        sus salidas en el notebook (planes \texttt{c1}, \texttt{c2}, \texttt{a1}, \texttt{a2}, \texttt{a3}, \texttt{b3},
-        \texttt{b2\_entrenar}, \texttt{b2}, \texttt{t0}, \texttt{t1}, \texttt{cp}, \texttt{t2}, \texttt{t2cf}, \texttt{rec},
-        \texttt{t2s}, \texttt{t2c}, \texttt{forma}, \texttt{t3}, \texttt{a6b}, \texttt{mapa3}, \texttt{t2ns}, \texttt{t2nsp}, \texttt{causa}, \texttt{falsa}, \texttt{mapa3s}, \texttt{limpio}, \texttt{limpio2}, \texttt{limpioe}, \texttt{focos}, \texttt{tipo}, \texttt{deg}, \texttt{rusle}, \texttt{zona2}). Los focos FIRMS,
-        el tipo de bosque, las capas de RUSLE y la segunda zona se bajan con \texttt{firms\_bajar\_gee.py},
-        \texttt{tipo\_bosque\_bajar\_gee.py}, \texttt{rusle\_bajar\_gee.py} y \texttt{zona2\_bajar\_gee.py} de la misma carpeta.
-  \item \texttt{checkpoints/CP1\_28nov\_preT2/}: copia congelada del proyecto antes del CVAE temporal (notebook, CSV,
-        figuras y SHA-256 de los modelos), contra la que se verificó que el banco CP2 repite CP1.
-  \item Los experimentos ya hechos se reutilizan por nombre y huella del conjunto de datos; volver a correr el notebook
-        sin reentrenar toma $\approx$8 minutos.
-  \item Los resultados de cada sección quedan en CSV (\texttt{runs/*.csv}) y las figuras en \texttt{runs/figs}.
+        sus salidas en el notebook (tabla~\ref{tab:repro}). Los focos FIRMS, el tipo de bosque, las capas de RUSLE y la
+        segunda zona se bajan con \texttt{firms\_bajar\_gee.py}, \texttt{tipo\_bosque\_bajar\_gee.py},
+        \texttt{rusle\_bajar\_gee.py} y \texttt{zona2\_bajar\_gee.py} de la misma carpeta.
+  \item Los resultados de cada sección quedan en CSV (\texttt{runs/*.csv}) y las figuras en \texttt{runs/figs}. Antes del
+        modelo temporal se congeló una copia del proyecto con el SHA-256 de cada modelo, y se verificó que el banco común
+        repite sus filas.
 \end{itemize}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X}
+\toprule
+Sección del informe & Sección del notebook (código) & Planes de \texttt{correr\_celdas.py} \\
+\midrule
+Detección y causa de una fecha (\ref{sec:det}) & 7f--7j (E11, E11b, E11c, E13, E13b) & --- (notebook) \\
+Curvas, progresión, calidad generativa (\ref{sec:gen}) & 8b--8d (Fréchet, C1, C2), 8i (B3), 8j (B2) & \texttt{c1}, \texttt{c2}, \texttt{b3}, \texttt{b2\_entrenar}, \texttt{b2} \\
+Severidad y mapa de dos capas (\ref{sec:apl}) & 8e (A1), 8f (A2) & \texttt{a1}, \texttt{a2} \\
+Banco y modelos temporales (\ref{sec:t_banco}) & 8k: T0, T1, CP1, T2, T2s, T2c, T3, T2ns & \texttt{t0}, \texttt{t1}, \texttt{cp}, \texttt{t2}, \texttt{t2cf}, \texttt{t2s}, \texttt{t2c}, \texttt{t3}, \texttt{t2ns}, \texttt{t2nsp} \\
+Recuperación y prioridad (\ref{sec:t_rec}) & 8g (A3), 8h (A6), REC, A6b & \texttt{a3}, \texttt{rec}, \texttt{a6b} \\
+Mapa de tres capas y anexo~\ref{sec:anexo} & MAPA3, FORMA, CAUSA, FALSA, MAPA3s, LIMPIO, LIMPIO2, LIMPIOe, LIMPIOs, FOCOS & \texttt{mapa3}, \texttt{forma}, \texttt{causa}, \texttt{falsa}, \texttt{mapa3s}, \texttt{limpio}, \texttt{limpio2}, \texttt{limpioe}, \texttt{focos} \\
+Degradación (\ref{sec:deg}) & TIPO, DEG, RUSLE, ZONA2 & \texttt{tipo}, \texttt{deg}, \texttt{rusle}, \texttt{zona2} \\
+\bottomrule
+\end{tabularx}
+\caption{Dónde está cada resultado en el notebook y cómo volver a correrlo.}
+\label{tab:repro}
+\end{table}
+
+%=====================================================================================================
+\section{Análisis complementarios del modelo temporal}\label{sec:anexo}
+
+\subsection{Más fechas de contexto (T3)}\label{sec:a_t3}
+Para que el prior aprenda la trayectoria del lugar, T3 recibe las 3 fechas previas en vez de una (único cambio respecto
+de T2). El futuro esperado \emph{no} mejora: en ningún par de sanos de validación predice mejor que copiar la fecha previa
+o que la media de las fechas previas de la misma estación (por ejemplo, otoño 2024 $\rightarrow$ otoño 2025: 0,845 contra
+0,584 de copiar la previa). En el banco queda parecido a T2 (tala 0,946, incendio 0,998), con sesgo y causa algo peores
+en una semilla (0,121 y 0,554). La variación de un año a otro del bosque sano no es predecible desde unas pocas fechas, y
+la media de las muestras es borrosa.
+
+\subsection{Forma espacial del cambio}\label{sec:a_forma}
+En el conjunto emparejado de la pregunta (4) del banco se midieron descriptores de la máscara de pérdida (caída de NDVI
+$>$0,10 en el píxel): compacidad, heterogeneidad, número de componentes, rectitud y nitidez de los bordes, y el perfil
+espectral dentro de la máscara, sobre la diferencia cruda entre fechas y sobre el mapa \emph{real $-$ esperado} de T2
+(figura~\ref{fig:forma}). La forma sola separa la causa (0,947 sin ningún dato espectral), igual que el perfil espectral
+(0,943): la tala es un bloque compacto de bordes rectos y abruptos, con más suelo desnudo, y el incendio es irregular,
+fragmentado y heterogéneo. Juntos dan 0,977 [0,961; 0,990], una mejora moderada (los intervalos se tocan). Sobre
+\emph{real $-$ esperado} dan lo mismo (0,940 y 0,979), porque el esperado es casi la fecha previa suavizada. En el
+incendio de la figura~\ref{fig:cf}, otoño 2024 muestra bloques rectangulares, probablemente cosecha de salvamento: los
+bordes geométricos no son exclusivos de la tala.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.72\linewidth]{figuras/57_FORMA.jpg}
+  \caption{Incendio contra tala a igual caída de NDVI: cada descriptor de forma solo (diferencia cruda y real $-$
+  esperado de T2) y sondas lineales con validación cruzada por bloques.}
+  \label{fig:forma}
+\end{figure}
+
+\subsection{Prioridad según el criterio de recuperación}\label{sec:a_prioridad}
+La figura~\ref{fig:a6b} muestra la prioridad de restauración de la tabla~\ref{tab:prioridad} con cada criterio de
+recuperación pendiente, y su falsa alarma en sanos de test con el mismo criterio.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figuras/60_A6b_prioridad.jpg}
+  \caption{Prioridad de restauración según el criterio de recuperación pendiente, y falsa alarma en sanos de test
+  con el mismo criterio.}
+  \label{fig:a6b}
+\end{figure}
+
+\subsection{Validación de la capa de causa}\label{sec:a_causa}
+Como la elección del mapa se hizo con solo 19 talas, se amplió el conjunto con todos los pares otoño $\rightarrow$ otoño
+de un año (talas Hansen de 2022 a 2025 e incendios nuevos de MODIS). Como ningún modelo vio daño al entrenar, se eligió
+con train + val (202 talas) y se reportó en test (figura~\ref{fig:causa}):
+\begin{itemize}
+  \item el error NBR de T2 da 0,985 [0,965; 0,998] en el par del mapa (13 talas) y 0,942 con todos los pares (25 talas);
+  \item el MemAE de una fecha queda parecido (0,976), y T2ns es peor (0,928): el canal de pendiente que sesgaba la
+        prioridad ayuda a reconocer la tala, por eso el mapa usa T2ns para el cambio y T2 para la causa;
+  \item los índices de cambio sin emparejar quedan en 0,53--0,94;
+  \item con etiquetas independientes (Hansen y MODIS), una sonda lineal con perfil espectral, forma espacial y errores de
+        T2 llega a 0,999.
+\end{itemize}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figuras/63_CAUSA.jpg}
+  \caption{AUROC en test (IC 95\,\%) de cada candidato a capa de causa, solo donde hay cambio; elección en train + val.}
+  \label{fig:causa}
+\end{figure}
+
+\subsection{Falsas alarmas del mapa}\label{sec:a_falsa}
+De los 503 sanos normales de validación y prueba, 43 quedan marcados con cambio en el mapa de tres capas. Ni la
+distancia al incendio, ni el daño residual, ni la fracción de árboles los separan de los no marcados (AUROC 0,46--0,68);
+los separa el propio cambio espectral (0,96--0,97): \emph{cambiaron de verdad} (figura~\ref{fig:falsa}). Diez son
+cambios fuertes entre otoño 2022 y el verano 2022--23 (NDVI de 0,86 a 0,42, NBR de 0,8 a 0,15), antes de la ventana de
+MODIS (enero--marzo de 2023) y de la imagen previa del dNBR; el mapa les asigna firma de fuego a 9, pero son cosechas
+(secciones~\ref{sec:a_limpio} y~\ref{sec:a_focos}). Los otros 33 son cambios chicos y pasajeros (NDVI $-$0,04 y BSI
++0,07 en 2023, de vuelta a cero en 2026), compatibles con raleos o con la sequía de 2022--23. Sin esos 10, la falsa
+alarma queda en 6,7\,\%. En todo el conjunto de sanos hay unos 22 eventos así, 14 de ellos entre los 564 sanos de prueba
+(11 en el train de los modelos temporales).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.65\linewidth]{figuras/64_FALSA.jpg}
+  \caption{Qué separa a los sanos marcados con cambio en el mapa (AUROC de cada rasgo) y falsa alarma según la distancia
+  al incendio.}
+  \label{fig:falsa}
+\end{figure}
+
+\subsection{Sanos con eventos no registrados}\label{sec:a_limpio}
+La regla anterior (caída de NDVI $\geq$0,25 y NBR posterior $<$0,30 entre dos fechas consecutivas), aplicada a toda la
+serie, encuentra 115 de los 1.697 sanos estables (6,8\,\%) con eventos que ninguna etiqueta registra, casi todos en
+veranos posteriores a 2023. Se sacaron, se reentrenaron T2 y T2ns (un cambio) y se repitió el banco:
+\begin{itemize}
+  \item \textbf{El entrenamiento no cambia.} T2c limpio (3 semillas) contra original (5 semillas): incendio 0,999 /
+        0,998, tala 0,950 / 0,947, causa 0,654 / 0,672 y falsa alarma por ralo 0,523 / 0,487. El peor sesgo empeora 0,04
+        (0,215 / 0,176), menos que la variación entre semillas (0,047). En el mapa, la falsa alarma en sanos normales pasa
+        de 6,7\,\% a 6,5\,\%. Con 3 semillas de cada modelo (T2, T2c y T2ns, originales y limpios), en los modelos
+        calibrados nada cambia más que el ruido de semilla.
+  \item \textbf{La evaluación sí cambia.} Usar esos eventos como negativos bajaba el AUROC de la tala entre 0,016 y
+        0,033 en \emph{todos} los puntajes por igual (T2 0,935 $\rightarrow$ 0,957; $-$NDVI 0,858 $\rightarrow$ 0,891;
+        MemAE de una fecha 0,868 $\rightarrow$ 0,898), sin cambiar el orden. Con 12 reglas (caída de NDVI 0,20--0,30, NBR
+        posterior 0,25--0,35 o sin condición), que excluyen de 90 a 190 sanos, la tala sube entre 0,01 y 0,05 en los siete
+        puntajes; excluir al azar el mismo número no la mueve.
+\end{itemize}
+Se mantienen los modelos originales: el CVAE tolera ese porcentaje de anomalías en el entrenamiento. Los eventos son
+pérdidas reales: Hansen registra pérdida en los años del evento en el 85\,\% de ellos (21\,\% en los demás sanos), aunque
+solo en una mediana del 1,4\,\% del parche, contra el 73\,\% que se pierde en Sentinel-2. Todo apunta a cosecha y no a
+incendio (figura~\ref{fig:eventos}): caen casi tanto como el incendio (NDVI $-$0,43 contra $-$0,53), pero no se
+recuperan al año (el incendio de 2023 ya recuperó el 39\,\%); tienen bordes tan rectos como las talas (0,045 contra
+0,047; incendio 0,022), y la sonda supervisada no marca ninguno como fuego. Los 10 cambios de fines de 2022 tienen la
+misma trayectoria; la capa sin etiquetas les da firma de fuego porque parten de un NBR más alto (0,80 contra 0,73) y
+caen más.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figuras/66_LIMPIO_eventos.jpg}
+  \caption{Los 115 sanos estables con caída brusca no registrada: series alineadas a la caída (contra el incendio de 2023
+  y las talas), ubicación y NDVI antes y después en seis ejemplos (arriba, tres de los cambios de fines de 2022).}
+  \label{fig:eventos}
+\end{figure}
+
+\subsection{Causa con y sin etiquetas, y focos de calor}\label{sec:a_focos}
+La sonda se entrenó con todos los incendios y talas de train + val (umbral por validación cruzada por bloques) y se
+aplicó al mapa como segunda versión de la capa de causa (figura~\ref{fig:causa_mapa}). En test marca como fuego el
+93\,\% de las quemas parciales (sin etiquetas: 82\,\%) y ninguna tala (15\,\%). Las dos capas coinciden en el 91,8\,\%
+de los 2.816 lugares con cambio; en los cambios de fines de 2022, la sonda deja ``sin fuego'' a todos y la capa sin
+etiquetas marca como fuego el 91\,\% de los de prueba.
+
+Para decidir sin usar ninguna etiqueta del proyecto se bajaron los focos de calor activos FIRMS (MODIS, diarios, píxel
+de $\sim$1\,km): un incendio deja focos los días en que arde y una cosecha no. El control positivo funciona: el 100\,\%
+del incendio de 2023 tiene focos, todos en febrero (figura~\ref{fig:focos}). Los eventos no registrados tienen menos
+focos que los sanos del mismo intervalo (7,8\,\% contra 12,1\,\%; talas 23,7\,\%), y los 9 cambios de fines de 2022 con
+firma de fuego según el modelo no tienen ninguno, ni a 1\,km. En el desacuerdo del mapa, lo que solo la sonda llama
+fuego tiene focos en el 97\,\%; lo que solo la capa sin etiquetas llama fuego, en el 57\,\%, lo mismo que lo que ninguna
+llama fuego (52\,\%, la tasa base cerca de la temporada de incendios). En los 230 lugares de desacuerdo, la exactitud
+balanceada contra los focos es 77,5\,\% para la sonda y 22,5\,\% para la capa sin etiquetas. FIRMS y MCD64A1 vienen del
+mismo sensor, así que el acuerdo de la sonda, entrenada con MCD64A1, es en parte esperable; pero la ausencia de focos en
+los cambios de fines de 2022, que ninguna etiqueta registraba, no depende de la sonda.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figuras/65_MAPA3s_causa.jpg}
+  \caption{Capa de causa sin etiquetas (error NBR de T2), con etiquetas (sonda) y su desacuerdo, en los lugares con
+  cambio de otoño 2022 a otoño 2023.}
+  \label{fig:causa_mapa}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.72\linewidth]{figuras/68_FOCOS.jpg}
+  \caption{Focos de calor FIRMS. (1) \% con algún foco en el intervalo de la caída, contra los sanos del mismo intervalo
+  (rayas). (2) \% con algún foco entre otoño 2022 y otoño 2023 según la clase de causa del mapa, fuera del incendio de
+  2023.}
+  \label{fig:focos}
+\end{figure}
 
 %=====================================================================================================
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1pt}\small
+
+\bibitem{sims2021} N. C. Sims \emph{et al.}, ``Good practice guidance. SDG indicator 15.3.1: Proportion of land that is
+degraded over total land area. Version 2.0,'' United Nations Convention to Combat Desertification (UNCCD), Bonn, 2021.
 
 \bibitem{drusch2012} M. Drusch \emph{et al.}, ``Sentinel-2: ESA's optical high-resolution mission for GMES operational
 services,'' \emph{Remote Sens. Environ.}, vol.~120, pp.~25--36, 2012.
@@ -1483,17 +1549,28 @@ burned area mapping algorithm and product,'' \emph{Remote Sens. Environ.}, vol.~
 \bibitem{hansen2013} M. C. Hansen \emph{et al.}, ``High-resolution global maps of 21st-century forest cover change,''
 \emph{Science}, vol.~342, no.~6160, pp.~850--853, 2013.
 
+\bibitem{ruzicka2022} V. Růžička \emph{et al.}, ``RaV\AE{}n: Unsupervised change detection of extreme events using ML
+on-board satellites,'' \emph{Sci. Rep.}, vol.~12, art.~16939, 2022.
+
 \bibitem{sohn2015} K. Sohn, H. Lee, and X. Yan, ``Learning structured output representation using deep conditional
 generative models,'' in \emph{Proc. NeurIPS}, 2015, pp.~3483--3491.
 
-\bibitem{ruzicka2022} V. Růžička \emph{et al.}, ``RaV\AE{}n: Unsupervised change detection of extreme events using ML
-on-board satellites,'' \emph{Sci. Rep.}, vol.~12, art.~16939, 2022.
+\bibitem{renard1997} K. G. Renard, G. R. Foster, G. A. Weesies, D. K. McCool, and D. C. Yoder, ``Predicting soil erosion
+by water: A guide to conservation planning with the Revised Universal Soil Loss Equation (RUSLE),'' USDA Agriculture
+Handbook 703, 1997.
+
+\bibitem{vanderknijff2000} J. M. van der Knijff, R. J. A. Jones, and L. Montanarella, ``Soil erosion risk assessment in
+Europe,'' European Commission, EUR 19044 EN, 2000.
+
+\bibitem{oyarzun2024} C. Oyarzún and Y. Castillo, ``Efectos de las plantaciones forestales sobre la exportación de
+nutrientes, erosión del suelo, transporte de sedimentos y macro-invertebrados en el centro-sur de Chile: una revisión,''
+\emph{Bosque (Valdivia)}, vol.~45, no.~1, pp.~3--15, 2024, doi:~10.4067/S0717-92002024000100003.
 
 \bibitem{heusel2017} M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler, and S. Hochreiter, ``GANs trained by a two
 time-scale update rule converge to a local Nash equilibrium,'' in \emph{Proc. NeurIPS}, 2017, pp.~6626--6637.
 
 \bibitem{kynkaanniemi2019} T. Kynkäänniemi, T. Karras, S. Laine, J. Lehtinen, and T. Aila, ``Improved precision and
-recall metric for assessing generative models,'' in \emph{Proc. NeurIPS}, 2019.
+recall metric for assessing generative models,'' in \emph{Proc. NeurIPS}, vol.~32, 2019.
 
 \bibitem{naeem2020} M. F. Naeem, S. J. Oh, Y. Uh, Y. Choi, and J. Yoo, ``Reliable fidelity and diversity metrics for
 generative models,'' in \emph{Proc. ICML}, 2020, pp.~7176--7185.
@@ -1504,7 +1581,20 @@ models know what they don't know?,'' in \emph{Proc. ICLR}, 2019.
 \bibitem{gorelick2017} N. Gorelick, M. Hancher, M. Dixon, S. Ilyushchenko, D. Thau, and R. Moore, ``Google Earth Engine:
 Planetary-scale geospatial analysis for everyone,'' \emph{Remote Sens. Environ.}, vol.~202, pp.~18--27, 2017.
 
-\bibitem{zanaga2022} D. Zanaga \emph{et al.}, ``ESA WorldCover 10 m 2021 v200,'' Zenodo, 2022.
+\bibitem{zanaga2022} D. Zanaga \emph{et al.}, ``ESA WorldCover 10 m 2021 v200,'' Zenodo, 2022,
+doi:~10.5281/zenodo.7254221.
+
+\bibitem{mapbiomas2025} MapBiomas Chile, ``Colección 2.0 de los mapas anuales de cobertura y uso del suelo de Chile,''
+2025. [En línea]. Disponible: \url{https://chile.mapbiomas.org}
+
+\bibitem{morris2025} D. Morris and D. Purves, ``Natural forests of the world: A 2020 baseline for deforestation and
+degradation monitoring,'' EarthArXiv, 2025, doi:~10.31223/X5ZX6P.
+
+\bibitem{poggio2021} L. Poggio \emph{et al.}, ``SoilGrids 2.0: producing soil information for the globe with quantified
+spatial uncertainty,'' \emph{SOIL}, vol.~7, pp.~217--240, 2021.
+
+\bibitem{funk2015} C. Funk \emph{et al.}, ``The climate hazards infrared precipitation with stations---a new environmental
+record for monitoring extremes,'' \emph{Sci. Data}, vol.~2, art.~150066, 2015.
 
 \bibitem{ronneberger2015} O. Ronneberger, P. Fischer, and T. Brox, ``U-Net: Convolutional networks for biomedical image
 segmentation,'' in \emph{Proc. Med. Image Comput. Comput.-Assist. Interv. (MICCAI)}, 2015, pp.~234--241.
@@ -1518,43 +1608,17 @@ in \emph{Proc. IEEE/CVF Winter Conf. Appl. Comput. Vis. (WACV)}, 2024, pp.~5404-
 \bibitem{loshchilov2019} I. Loshchilov and F. Hutter, ``Decoupled weight decay regularization,'' in \emph{Proc. ICLR},
 2019.
 
-\bibitem{odena2016} A. Odena, V. Dumoulin, and C. Olah, ``Deconvolution and checkerboard artifacts,'' \emph{Distill},
-2016.
-
-\bibitem{sims2021} N. C. Sims \emph{et al.}, ``Good practice guidance. SDG indicator 15.3.1: Proportion of land that is
-degraded over total land area. Version 2.0,'' United Nations Convention to Combat Desertification (UNCCD), Bonn, 2021.
-
-\bibitem{renard1997} K. G. Renard, G. R. Foster, G. A. Weesies, D. K. McCool, and D. C. Yoder, ``Predicting soil erosion
-by water: A guide to conservation planning with the Revised Universal Soil Loss Equation (RUSLE),'' USDA Agriculture
-Handbook 703, 1997.
-
 \bibitem{renard1994} K. G. Renard and J. R. Freimund, ``Using monthly precipitation data to estimate the R-factor in the
-revised USLE,'' \emph{J. Hydrol.}, vol. 157, pp. 287--306, 1994.
-
-\bibitem{vanderknijff2000} J. M. van der Knijff, R. J. A. Jones, and L. Montanarella, ``Soil erosion risk assessment in
-Europe,'' European Commission, EUR 19044 EN, 2000.
-
-\bibitem{moore1986} I. D. Moore and G. J. Burch, ``Physical basis of the length-slope factor in the Universal Soil Loss
-Equation,'' \emph{Soil Sci. Soc. Am. J.}, vol. 50, pp. 1294--1298, 1986.
+revised USLE,'' \emph{J. Hydrol.}, vol.~157, pp.~287--306, 1994.
 
 \bibitem{sharpley1990} A. N. Sharpley and J. R. Williams, ``EPIC---Erosion/Productivity Impact Calculator: 1. Model
 documentation,'' USDA Technical Bulletin 1768, 1990.
 
-\bibitem{poggio2021} L. Poggio \emph{et al.}, ``SoilGrids 2.0: producing soil information for the globe with quantified
-spatial uncertainty,'' \emph{SOIL}, vol. 7, pp. 217--240, 2021.
+\bibitem{moore1986} I. D. Moore and G. J. Burch, ``Physical basis of the length-slope factor in the Universal Soil Loss
+Equation,'' \emph{Soil Sci. Soc. Am. J.}, vol.~50, pp.~1294--1298, 1986.
 
-\bibitem{funk2015} C. Funk \emph{et al.}, ``The climate hazards infrared precipitation with stations---a new environmental
-record for monitoring extremes,'' \emph{Sci. Data}, vol. 2, 150066, 2015.
-
-\bibitem{mapbiomas2025} MapBiomas Chile, ``Colección 2.0 de los mapas anuales de cobertura y uso del suelo de Chile,''
-chile.mapbiomas.org, 2025.
-
-\bibitem{morris2025} D. Morris and D. Purves, ``Natural forests of the world: A 2020 baseline for deforestation and
-degradation monitoring,'' EarthArXiv, doi:10.31223/X5ZX6P, 2025.
-
-\bibitem{bosque2024} ``Efectos de las plantaciones forestales sobre la exportación de nutrientes, erosión del suelo,
-transporte de sedimentos y macro-invertebrados en el centro-sur de Chile: una revisión,'' \emph{Bosque (Valdivia)},
-vol. 45, no. 1, 2024.
+\bibitem{odena2016} A. Odena, V. Dumoulin, and C. Olah, ``Deconvolution and checkerboard artifacts,'' \emph{Distill},
+2016.
 
 \end{thebibliography}
 
