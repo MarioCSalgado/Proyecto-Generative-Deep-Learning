@@ -1,6 +1,6 @@
 # Detección generativa de degradación del terreno forestal con Sentinel-2
 
-Proyecto del curso **Generative Deep Learning** (Universidad de Concepción) — Mario Salgado Orellana.
+Proyecto del curso **Generative Deep Learning** (Universidad de Concepción) — Mario Salgado.
 
 Modelos generativos (VAE, MemAE, VQ-VAE con prior transformer, difusión y un VAE condicional temporal) se entrenan
 **solo con parches de bosque sano** vistos por Sentinel-2. Lo que el modelo no logra reconstruir se usa como **puntaje
