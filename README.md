@@ -1,12 +1,14 @@
 # Detección generativa de degradación del terreno forestal con Sentinel-2
 
-Proyecto del curso **Generative Deep Learning** (Universidad de Concepción) — Mario Salgado.
+Proyecto del curso **Generative Deep Learning** (Universidad de Concepción) — Mario Salgado Orellana.
 
 Modelos generativos (VAE, MemAE, VQ-VAE con prior transformer, difusión y un VAE condicional temporal) se entrenan
 **solo con parches de bosque sano** vistos por Sentinel-2. Lo que el modelo no logra reconstruir se usa como **puntaje
 de daño**. Se valida con los incendios de febrero de 2023 en el Biobío y, sin reentrenar, en una segunda zona de la
 Araucanía. Con esas capas se arma un mapa de degradación al estilo del indicador ODS 15.3.1 y se estima el riesgo de
 erosión.
+
+**Tecnologías:** Python, PyTorch, Google Earth Engine, rasterio, scikit-learn, pandas y Matplotlib.
 
 ## Resultados
 
