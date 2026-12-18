@@ -1,6 +1,11 @@
 # Post-proyecto: mejoras generativas (desde el 13-dic)
 
 ## Para retomar (handoff del 17-dic)
+- **Leer primero:** la sección "Actualización del 17-dic (leer primero)" al inicio de
+  `privado/reports/Estado del arte degradación forestal.md`. Reúne lo nuevo (otros idiomas, CONAF, E16) y el plan de
+  6 pasos que reemplaza los órdenes anteriores. Mañana hay que decidir con el usuario por cuál paso empezar; el primero
+  propuesto es rotación vs. degradación.
+- **Rama de trabajo:** `post-proyecto`, local y en GitHub. `main` está igual al remoto (`2a8282c`).
 - **Hecho hasta el 17-dic:** D1, D2, D1c y D3 (línea de difusión cerrada el 14-dic). El 17-dic, además:
   - **Revisión bibliográfica** en dos informes locales, no se suben:
     - `privado/reports/Estado del arte degradación forestal.md`: inglés y español.
