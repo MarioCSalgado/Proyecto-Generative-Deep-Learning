@@ -1,0 +1,23 @@
+analisis,rasgo_o_puntaje,subconjunto,n_pino_test,n_euca_test,auroc_val,auroc_test,ic_lo,ic_hi,fa_pino,fa_pino_lo,fa_pino_hi,fa_euca,fa_euca_lo,fa_euca_hi
+RF,preV (6 rasgos),sanos,101.0,59.0,0.648,0.788,0.714,0.858,,,,,,
+índice suelto,preV NDVI media (−),sanos,101.0,59.0,0.57,0.768,0.69,0.839,,,,,,
+RF,9 fechas (54 rasgos),sanos,100.0,58.0,0.606,0.834,0.769,0.894,,,,,,
+índice suelto,otoO24 BSI desv (+),sanos,100.0,58.0,0.694,0.531,0.435,0.63,,,,,,
+detector,MemAE una fecha (MAPA3),sanos,101.0,59.0,0.635,0.627,0.53,0.718,,,,,,
+detector,−NDVI una fecha (MAPA3),sanos,101.0,59.0,0.582,0.785,0.713,0.853,,,,,,
+detector,cambio T2ns calibrado,sanos,101.0,59.0,0.464,0.658,0.565,0.745,,,,,,
+detector,atipicidad KL de referencia,sanos,101.0,59.0,0.604,0.642,0.546,0.728,,,,,,
+detector,MemAE media E14 (6 fechas),sanos,100.0,58.0,0.489,0.52,0.42,0.618,,,,,,
+detector,VAE media E14 (6 fechas),sanos,100.0,58.0,0.489,0.584,0.48,0.683,,,,,,
+detector,−NDVI media E14 (6 fechas),sanos,100.0,58.0,0.44,0.694,0.609,0.775,,,,,,
+detector,MemAE una fecha (MAPA3),sanos adultos,68.0,47.0,0.675,0.579,0.47,0.683,,,,,,
+detector,−NDVI una fecha (MAPA3),sanos adultos,68.0,47.0,0.74,0.754,0.658,0.837,,,,,,
+detector,cambio T2ns calibrado,sanos adultos,68.0,47.0,0.553,0.586,0.479,0.689,,,,,,
+detector,atipicidad KL de referencia,sanos adultos,68.0,47.0,0.61,0.62,0.515,0.725,,,,,,
+detector,MemAE media E14 (6 fechas),sanos adultos,67.0,46.0,0.491,0.46,0.351,0.574,,,,,,
+detector,VAE media E14 (6 fechas),sanos adultos,67.0,46.0,0.535,0.526,0.403,0.643,,,,,,
+detector,−NDVI media E14 (6 fechas),sanos adultos,67.0,46.0,0.473,0.661,0.552,0.757,,,,,,
+falsa alarma MAPA3,MemAE una fecha,sanos val+test,,,,,,,0.0537,0.0244,0.0878,0.1429,0.0816,0.2143
+falsa alarma MAPA3,−NDVI una fecha,sanos val+test,,,,,,,0.0341,0.0098,0.0634,0.2041,0.1224,0.2857
+falsa alarma MAPA3,cambio T2ns calibrado,sanos val+test,,,,,,,0.0829,0.0439,0.122,0.1327,0.0714,0.2041
+falsa alarma MAPA3,atipicidad KL,sanos val+test,,,,,,,0.0341,0.0098,0.0634,0.1429,0.0714,0.2143

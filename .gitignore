@@ -28,3 +28,8 @@ Thumbs.db
 desktop.ini
 
 runs/experimentos.csv
+
+# Material privado (guiones, guia de estudio, notas, versiones y respaldos): nunca se sube
+privado/
+CLAUDE.md
+.claude/
